@@ -10,7 +10,7 @@ function disposeAppScenes(){appRouteGeneration++;for(const scene of appScenes){t
 function addAppScene(root,preset="hero-machine",className="app-scene"){
  const wrap=el("div",{class:className});wrap.setAttribute("role","img");wrap.setAttribute("aria-label","Animated illustration of shared factory equipment");const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");canvas.className="app-scene-canvas";wrap.append(canvas);root.append(wrap);
  const generation=appRouteGeneration;let cancelled=false,timeout=0;
- const load=import("./scene-lib.js?v=3").then(({mountScene})=>{if(cancelled||generation!==appRouteGeneration)return;const instance=mountScene(canvas,preset);if(cancelled||generation!==appRouteGeneration){instance.dispose();return;}appScenes.add(instance);if(matchMedia("(prefers-reduced-motion: reduce)").matches){const play=document.createElement("button");play.type="button";play.className="ss3d-play";play.textContent="▶ Play 3D";play.addEventListener("click",()=>{instance.play();play.remove();});wrap.append(play);}});
+ const load=import("./scene-lib.js?v=4").then(({mountScene})=>{if(cancelled||generation!==appRouteGeneration)return;const instance=mountScene(canvas,preset);if(cancelled||generation!==appRouteGeneration){instance.dispose();return;}appScenes.add(instance);if(matchMedia("(prefers-reduced-motion: reduce)").matches){const play=document.createElement("button");play.type="button";play.className="ss3d-play";play.textContent="▶";play.setAttribute("aria-label","Play 3D animation");play.addEventListener("click",()=>{instance.play();play.remove();});wrap.append(play);}});
  Promise.race([load,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error("3D startup timeout")),6000);})]).catch(error=>{cancelled=true;if(generation!==appRouteGeneration)return;console.warn("[ShilpoShare app 3D]",error);const img=document.createElement("img");img.src="assets/factories/sewing-line.svg";img.alt="Isometric factory machine";wrap.replaceChildren(img);}).finally(()=>clearTimeout(timeout));
  return wrap;
 }
@@ -65,7 +65,7 @@ async function home(root){
  ]);
  const heading=el("div",{class:"page-heading"},[el("span",{class:"eyebrow",text:"LIVE DEMO DATA"}),el("h2",{text:language()==="bn"?"ডেমো নেটওয়ার্ক":"Demo network"}),el("p",{text:language()==="bn"?"এই browser-এর IndexedDB থেকে live demo data দেখানো হচ্ছে।":"Live demo data stored in this browser's IndexedDB."})]);
  const grid=el("div",{class:"dashboard-grid"},[
-  stat(language()==="bn"?"কারখানা":"Factories",factories.length),stat("ব্যবহারকারী",stats.users),stat("বুকিং",stats.bookings)
+  stat(language()==="bn"?"কারখানা":"Factories",factories.length),stat(language()==="bn"?"ব্যবহারকারী":"Users",stats.users),stat(language()==="bn"?"বুকিং":"Bookings",stats.bookings)
  ]);
  const quick=el("div",{class:"inline-links"},[el("a",{href:"#/login",text:"Demo login"}),el("a",{href:"#/signup",text:"Create account"}),el("a",{href:"#/factories",text:"Factory directory"})]);
  root.append(hero,heading,grid);addAppScene(root,"hero-machine","app-scene app-home-scene");
@@ -101,7 +101,7 @@ route("/factory/:id",async(root,p)=>{
   factoryImg(m.image||"assets/factories/industrial-sewing.svg",m.type,{type:m.type}),
   el("div",{class:"factory-card-details"},[
    el("h3",{text:language()==="bn"?(m.typeBn||m.type):m.type}),
-   el("p",{text:m.specs||"Maintained production equipment"}),
+   el("p",{text:m.specs||"Well-maintained production equipment"}),
    el("strong",{class:"machine-rate",text:"৳"+m.hourlyRate+" / "+(language()==="bn"?"ঘণ্টা":"hour")})
   ])
  ]))));
