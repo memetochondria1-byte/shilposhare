@@ -8,7 +8,11 @@ const STORY=[
  const canvas=document.getElementById("ss3d-canvas");if(!canvas)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const mobile=matchMedia("(max-width:767px)").matches;
- let scene=null,disposed=false,timeoutId=0,stage=null;
+ let scene=null,disposed=false,timeoutId=0;
+ const stage=document.createElement("div");stage.id="ss3d-stage";stage.setAttribute("aria-label","Interactive ShilpoShare 3D story");
+ const hint=document.createElement("div");hint.className="ss3d-hint";hint.textContent="↔ ঘুরিয়ে দেখুন · Drag to rotate";
+ const tooltip=document.createElement("div");tooltip.className="ss3d-stage-label";tooltip.textContent="SHARED FACTORY NETWORK";
+ stage.append(canvas,tooltip,hint);document.body.append(stage);
  const showFallback=()=>{
   document.body.classList.remove("ss3d-ready");document.body.classList.add("ss3d-fallback");
   canvas.remove();const svg=document.querySelector(".visual .machine-svg");
@@ -27,10 +31,6 @@ const STORY=[
   }
   if(disposed){scene?.dispose();return;}
   clearTimeout(timeoutId);
-  stage=document.createElement("div");stage.id="ss3d-stage";stage.setAttribute("aria-label","Interactive ShilpoShare 3D story");
-  const hint=document.createElement("div");hint.className="ss3d-hint";hint.textContent="↔ ঘুরিয়ে দেখুন · Drag to rotate";
-  const tooltip=document.createElement("div");tooltip.className="ss3d-stage-label";tooltip.textContent="SHARED FACTORY NETWORK";
-  stage.append(canvas,tooltip,hint);document.body.append(stage);
   document.body.classList.add("ss3d-ready");
   if(reduced){
    const play=document.createElement("button");play.type="button";play.className="ss3d-play";play.textContent="▶ Play 3D";stage.append(play);
