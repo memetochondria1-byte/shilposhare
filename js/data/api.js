@@ -27,6 +27,7 @@ export const machines={
 };
 export const photos={
   async upload(file){if(!file||!file.type.startsWith("image/"))throw Error("শুধু image file আপলোড করুন।");if(file.size>5*1024*1024)throw Error("ছবির সাইজ সর্বোচ্চ ৫MB হতে পারবে।");const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.8));if(!blob)throw Error("ছবি প্রসেস করা যায়নি।");const row={id:crypto.randomUUID(),blob,type:"image/jpeg",createdAt:new Date().toISOString()};await adapter.saveStore("photos",row);return {...row,url:URL.createObjectURL(blob)};},
+  async get(id){return adapter.getStore("photos",id);},
   async remove(id){await adapter.deleteStore("photos",id);return true;}
 };
 function crud(name){return {
