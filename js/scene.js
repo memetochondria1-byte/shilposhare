@@ -124,6 +124,53 @@ const CONFIG = {
     const led = new THREE.Mesh(new THREE.SphereGeometry(.09,8,8),mats.orange); led.position.set(1.2,.9,1.03); hero.add(led);
     const paperRoll = new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.7,12),mats.paper); paperRoll.rotation.z=Math.PI/2; paperRoll.position.set(0,-.55,1.2); hero.add(paperRoll);
 
+    // Precision drive train: paired gears, motor housing and illuminated control nodes.
+    const driveTrain = new THREE.Group(); driveTrain.position.set(1.15,.15,-1.18); hero.add(driveTrain);
+    const makeGear = (parent, radius, teeth, material, x, y, z) => {
+      const gear = new THREE.Group(); gear.position.set(x,y,z); parent.add(gear);
+      const core = new THREE.Mesh(new THREE.CylinderGeometry(radius*.72,radius*.72,.16,24),material);
+      core.rotation.x=Math.PI/2; gear.add(core);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(radius*.76,.075,8,32),mats.darkOrange);
+      gear.add(rim);
+      for(let i=0;i<teeth;i++){
+        const tooth=makeBox(gear,[.13,.19,.13],[Math.cos(i*Math.PI*2/teeth)*radius,Math.sin(i*Math.PI*2/teeth)*radius,0],material,false);
+        tooth.rotation.z=i*Math.PI*2/teeth;
+      }
+      const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.2,16),mats.black);hub.rotation.x=Math.PI/2;gear.add(hub);
+      return gear;
+    };
+    const gearA=makeGear(driveTrain,.52,12,mats.orange,-.38,0,0);
+    const gearB=makeGear(driveTrain,.34,10,mats.grey,.48,.1,.03);
+    const motor=makeBox(driveTrain,[.72,.65,.72],[.85,-.68,-.05],mats.black);
+    makeBox(driveTrain,[.76,.12,.76],[.85,-.32,-.05],mats.darkOrange);
+    const motorLed=new THREE.Mesh(new THREE.SphereGeometry(.075,12,12),mats.orange);
+    motorLed.position.set(.85,-.68,.33);driveTrain.add(motorLed);
+
+    // Conveyor rollers turn under the moving product boxes.
+    const rollers=[];
+    for(let i=0;i<7;i++){
+      const roller=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.82,12),i%2?mats.grey:mats.darkOrange);
+      roller.rotation.z=Math.PI/2;roller.position.set(-1.28+i*.43,-.24,2.12);hero.add(roller);rollers.push(roller);
+    }
+    // Compact robotic pick-and-place arm with two articulated joints.
+    const robotBase=new THREE.Group();robotBase.position.set(-1.65,.02,-.88);hero.add(robotBase);
+    const baseCylinder=new THREE.Mesh(new THREE.CylinderGeometry(.34,.4,.22,16),mats.black);baseCylinder.position.y=-.12;robotBase.add(baseCylinder);
+    const shoulder=new THREE.Group();shoulder.position.y=.12;robotBase.add(shoulder);
+    makeBox(shoulder,[.22,.95,.22],[0,.42,0],mats.orange);
+    const elbow=new THREE.Group();elbow.position.set(0,.88,0);shoulder.add(elbow);
+    const upperArm=makeBox(elbow,[.18,.78,.2],[.28,.28,0],mats.darkOrange);upperArm.rotation.z=-.62;
+    const wrist=new THREE.Group();wrist.position.set(.55,.55,0);elbow.add(wrist);
+    makeBox(wrist,[.15,.48,.16],[.08,-.17,0],mats.black);
+    makeBox(wrist,[.58,.1,.16],[.28,-.43,0],mats.orange);
+    const clawA=makeBox(wrist,[.1,.32,.12],[.55,-.59,.02],mats.darkOrange);
+    const clawB=makeBox(wrist,[.1,.32,.12],[.55,-.59,-.15],mats.darkOrange);
+    // Fine status lights and a soft floating work indicator.
+    const statusLights=[];
+    for(let i=0;i<4;i++){
+      const light=new THREE.Mesh(new THREE.SphereGeometry(.055,10,10),i===0?mats.orange:mats.paper);
+      light.position.set(-.95+i*.18,.78,1.04);hero.add(light);statusLights.push(light);
+    }
+
     // Problem: two separated industrial platforms
     const problem=makeGroup('problem',[0,-.2,0]);
     makeBox(problem,[2.3,.55,2],[ -1.8,-.2,0],mats.grey);
@@ -140,6 +187,10 @@ const CONFIG = {
     const bridge=new THREE.Mesh(new THREE.TubeGeometry(bridgeCurve,36,.055,8,false),mats.orange);solution.add(bridge);
     const signal=new THREE.Mesh(new THREE.SphereGeometry(.12,10,10),mats.paper);solution.add(signal);
 
+    const solutionPulse=new THREE.Mesh(new THREE.SphereGeometry(.09,12,12),mats.orange);solution.add(solutionPulse);
+    const solutionNodes=[new THREE.Vector3(-1.5,.5,.04),new THREE.Vector3(-.7,1,.04),new THREE.Vector3(.7,1,.04),new THREE.Vector3(1.5,.5,.04)];
+    const solutionNodeMeshes=solutionNodes.map((p,i)=>{const node=new THREE.Mesh(new THREE.SphereGeometry(.13,12,12),i%2?mats.paper:mats.orange);node.position.copy(p);solution.add(node);return node;});
+
     // How it works: five stations
     const how=makeGroup('how',[0,-.1,0]);
     const stationNames=['Listing','Booking','NDA','Production','Payment'];
@@ -150,6 +201,14 @@ const CONFIG = {
     });
     makeBox(how,[7,.16,1.15],[0,-.45,0],mats.black);
     const product=makeBox(how,[.42,.38,.42],[-2.8,-.08,.15],mats.orange);
+
+    const stationLights=[];
+    for(let i=0;i<5;i++){
+      const light=new THREE.Mesh(new THREE.SphereGeometry(.075,10,10),mats.orange);
+      light.position.set((i-2)*1.45,.62,.48);how.add(light);stationLights.push(light);
+    }
+    const processTrack=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(-3,-.32,.65),new THREE.Vector3(3,-.32,.65)]),24,.025,6,false),mats.darkOrange);
+    how.add(processTrack);
 
     // Comparison towers
     const comparison=makeGroup('comparison',[0,-.2,0]);
@@ -170,6 +229,10 @@ const CONFIG = {
     const gearGroup=new THREE.Group();gearGroup.position.set(-1.2,.1,0);impact.add(gearGroup);
     for(let i=0;i<10;i++){const tooth=makeBox(gearGroup,[.22,.22,.22],[Math.cos(i*Math.PI/5)*.8,Math.sin(i*Math.PI/5)*.8,0],mats.orange);tooth.rotation.z=i*Math.PI/5;}
     const gearCore=new THREE.Mesh(new THREE.TorusGeometry(.62,.16,8,24),mats.darkOrange);gearGroup.add(gearCore);
+
+    const impactGearB=new THREE.Group();impactGearB.position.set(.25,-.35,.1);impact.add(impactGearB);
+    const impactGearRing=new THREE.Mesh(new THREE.TorusGeometry(.38,.11,8,20),mats.grey);impactGearB.add(impactGearRing);
+    for(let i=0;i<8;i++)makeBox(impactGearB,[.13,.18,.16],[Math.cos(i*Math.PI/4)*.48,Math.sin(i*Math.PI/4)*.48,0],mats.grey,false);
     const sdg=makeBox(impact,[1.15,1.15,1.15],[1.45,.25,0],mats.orange);
     const nineTextureCanvas=document.createElement('canvas');nineTextureCanvas.width=256;nineTextureCanvas.height=256;
     const ctx=nineTextureCanvas.getContext('2d');ctx.fillStyle='#D97757';ctx.fillRect(0,0,256,256);ctx.fillStyle='#0E0E0E';ctx.font='bold 180px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('9',128,132);
@@ -192,11 +255,19 @@ const CONFIG = {
     }
 
     const storyNames=['hero','problem','solution','how','comparison','revenue','impact','trust','finale'];
+    let currentScene='hero';
     const setScene = name => {
+      if(!name||!groups[name]||currentScene===name)return;
       storyNames.forEach(key => { groups[key].visible = key === name; });
+      currentScene=name;
+      const activeGroup=groups[name];
+      if(!reducedMotion&&window.gsap){
+        activeGroup.scale.setScalar(.88);
+        window.gsap.to(activeGroup.scale,{x:1,y:1,z:1,duration:.65,ease:'back.out(1.35)',overwrite:true});
+        window.gsap.fromTo(activeGroup.rotation,{y:-.22},{y:0,duration:.7,ease:'power2.out',overwrite:true});
+      }
       if (sideRail && name === 'hero') chart.visible = false;
       if (sideRail && name === 'how') groups.how.scale.setScalar(.86);
-      else groups.how.scale.setScalar(1);
     };
     storyNames.forEach(name=>{groups[name].visible=name==='hero';});
     if (sideRail) {
@@ -260,8 +331,22 @@ const CONFIG = {
         const t=(now-clockStart)/1000;
         if(!mobile)cursorLight.position.set(pointer.x*4,pointer.y*2.5,3);
         dial.rotation.z=t*CONFIG.motion.gear;
+        gearA.rotation.z=t*.62;
+        gearB.rotation.z=-t*.78;
+        robotBase.rotation.y=Math.sin(t*.65)*.18;
+        shoulder.rotation.z=Math.sin(t*1.1)*.12;
+        elbow.rotation.z=-.18+Math.sin(t*.85)*.2;
+        wrist.rotation.z=Math.sin(t*1.25)*.13;
+        rollers.forEach((roller,i)=>{roller.rotation.x=Math.PI/2;roller.rotation.y=t*1.5+(i%2)*Math.PI;});
+        motorLed.scale.setScalar(.8+.25*(.5+.5*Math.sin(t*5)));
+        statusLights.forEach((light,i)=>{light.material=(Math.floor(t*2+i)%4===0)?mats.orange:mats.paper;});
         coins.position.y=-.1+Math.sin(t*CONFIG.motion.float)*.07;
         conveyorBoxes.forEach((box,i)=>{box.position.x+=.012;if(box.position.x>1.25)box.position.x=-1.1;});
+        solutionPulse.position.copy(solutionNodes[(Math.floor(t*1.3)%solutionNodes.length)]);
+        solutionNodeMeshes.forEach((node,i)=>node.scale.setScalar(.85+.2*(.5+.5*Math.sin(t*3-i))));
+        stationLights.forEach((light,i)=>light.scale.setScalar(.8+.35*(.5+.5*Math.sin(t*2.4-i*.7))));
+        impactGearB.rotation.z=-t*.55;
+        gearGroup.rotation.z=t*.38;
         chartBars.forEach((bar,i)=>{const h=[.7,1.2,1.7][i]*(.72+.28*(.5+.5*Math.sin(t*1.2+i)));bar.scale.y=h/[.7,1.2,1.7][i];bar.position.y=-.3+h/2;});
         led.material=mats.orange;led.scale.setScalar(.85+Math.sin(t*4)*.2);
         particles.forEach((p,i)=>{p.position.y=.5+Math.sin(t*1.4+i)*.55;p.rotation.y=t*.25+i;});
