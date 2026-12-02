@@ -138,10 +138,8 @@ html[data-theme="light"] .empty-state{color:#625a54}
 #ss3d-stage{position:fixed;z-index:5;right:0;top:14vh;width:50vw;height:72vh;max-height:780px;display:grid;place-items:center;pointer-events:none;isolation:isolate;opacity:1;transform-origin:60% 50%;background:radial-gradient(ellipse at 58% 54%,rgba(217,119,87,.12),transparent 62%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 100%)}
 #ss3d-stage canvas{width:100%;height:100%;display:block;pointer-events:auto;touch-action:pan-y;cursor:grab;outline:0}
 #ss3d-stage canvas.is-dragging{cursor:grabbing}
-.ss3d-hint{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.04em;color:rgba(244,241,236,.76);white-space:nowrap;pointer-events:none;text-shadow:0 2px 8px #0E0E0E}
-.ss3d-stage-label{position:absolute;z-index:2;top:7%;left:18%;font:700 10px/1.2 "Space Grotesk",sans-serif;letter-spacing:.18em;color:#D97757;pointer-events:none;text-shadow:0 2px 8px #0E0E0E}
-.ss3d-tooltip{position:absolute;z-index:3;right:12%;top:22%;padding:8px 12px;background:#F4F1EC;color:#0E0E0E;font-size:11px;font-weight:700;border-left:3px solid #D97757;box-shadow:0 8px 22px rgba(0,0,0,.25)}
-.ss3d-play{position:absolute;bottom:12%;right:12%;pointer-events:auto;border:1px solid #D97757;background:#0E0E0E;color:#F4F1EC;padding:9px 14px;font:700 11px "Space Grotesk",sans-serif}
+.ss3d-hint{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);font-size:22px;line-height:1;color:rgba(244,241,236,.76);pointer-events:none;text-shadow:0 2px 8px #0E0E0E;transition:opacity .45s ease}.ss3d-hint.is-hidden{opacity:0}
+.ss3d-play{position:absolute;bottom:12%;right:12%;pointer-events:auto;border:1px solid #D97757;background:#0E0E0E;color:#F4F1EC;width:38px;height:38px;padding:0;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif}
 body.ss3d-ready .visual .machine-svg{opacity:0;visibility:hidden}
 body.ss3d-ready .visual{min-height:0}
 body.ss3d-fallback .visual .machine-svg{opacity:1;visibility:visible;display:block}
@@ -152,11 +150,9 @@ body.ss3d-fallback .ss-machine-fallback [class*="gear"],body.ss3d-fallback .ss-m
 @media(max-width:1099px){#ss3d-stage{right:0;width:52vw;height:56vh;top:22vh;opacity:.9}}
 @media(max-width:767px){
  #ss3d-stage{top:auto;bottom:3vh;left:0;right:0;width:100vw;height:34vh;max-height:310px;opacity:.94;background:radial-gradient(ellipse at center,rgba(217,119,87,.12),transparent 70%);-webkit-mask-image:none;mask-image:none}
- .ss3d-stage-label{top:2%;left:8%;font-size:8px}
- .ss3d-hint{bottom:2%;font-size:9px}
- .ss3d-tooltip{top:12%;right:8%}
+ .ss3d-hint{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);font-size:22px;line-height:1;color:rgba(244,241,236,.76);pointer-events:none;text-shadow:0 2px 8px #0E0E0E;transition:opacity .45s ease}.ss3d-hint.is-hidden{opacity:0}
 }
-@media(prefers-reduced-motion:reduce){#ss3d-stage{transition:none}.ss3d-hint{opacity:.9}}
+@media(prefers-reduced-motion:reduce){#ss3d-stage{transition:none}.ss3d-hint{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);font-size:22px;line-height:1;color:rgba(244,241,236,.76);pointer-events:none;text-shadow:0 2px 8px #0E0E0E;transition:opacity .45s ease}.ss3d-hint.is-hidden{opacity:0}}
 
 @media(min-width:1100px){
  main .wrap{width:min(630px,calc(46vw - 30px));margin-left:clamp(32px,4vw,72px);margin-right:auto}
@@ -164,6 +160,4 @@ body.ss3d-fallback .ss-machine-fallback [class*="gear"],body.ss3d-fallback .ss-m
  .hero .visual{display:none}
 }
 
-.ss3d-tooltip{position:absolute;z-index:4;top:21%;right:10%;padding:8px 12px;background:#F4F1EC;color:#0E0E0E;border-left:3px solid #D97757;font-size:11px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.3);pointer-events:none}
 @media(max-width:1099px){.hero .visual{display:none!important}}
-@media(max-width:767px){.ss3d-tooltip{top:13%;right:8%;font-size:10px}}
