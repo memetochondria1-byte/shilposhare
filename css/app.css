@@ -151,3 +151,18 @@ html[data-theme="light"] .account-menu a:hover{background:#f0ebe5}
  .factory-card-grid,.factory-card-grid.compact{grid-template-columns:1fr}
  .factory-card-details{padding:16px}
 }
+
+
+/* Embedded 3D scenes inside the demo application */
+.app-scene{position:relative;display:grid;place-items:center;min-height:270px;margin:22px 0 30px;overflow:hidden;border:1px solid rgba(217,119,87,.24);background:radial-gradient(ellipse at center,rgba(217,119,87,.12),rgba(14,14,14,.04) 68%);isolation:isolate}
+.app-scene-canvas{display:block;width:100%;height:100%;min-height:270px;touch-action:pan-y;cursor:grab}
+.app-scene-canvas.is-dragging{cursor:grabbing}
+.app-scene img{width:min(100%,540px);max-height:320px;object-fit:contain}
+.app-home-scene{min-height:340px}
+.auth-scene{min-height:220px}
+.factory-scene-strip{min-height:190px}
+.factory-detail-scene{min-height:300px}
+.earnings-scene{min-height:210px}
+.booking-scene{min-height:250px}
+.app-scene .ss3d-tooltip{position:absolute;top:12px;right:14px;padding:7px 10px;background:#F4F1EC;color:#0E0E0E;border-left:3px solid #D97757;font-size:11px;font-weight:700}
+@media(max-width:760px){.app-scene{min-height:220px;margin:16px 0 22px}.app-scene-canvas{min-height:220px}.app-home-scene{min-height:260px}}
