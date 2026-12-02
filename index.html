@@ -170,6 +170,25 @@ body.ss3d-ready .visual:before{opacity:.55}
 @media(max-width:760px){.brand-logo{height:40px;max-width:36px}.footer-brand-logo{height:36px;max-width:29px}.visual{min-height:340px!important;height:min(92vw,430px);padding:0;margin-top:8px}#ss3d-canvas{opacity:.98}}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="stylesheet" href="css/3d.css?v=2">
+
+<style>
+/* ShilpoShare factory image showcase */
+.factory-gallery{padding:92px 0 104px;background:#11100f;border-top:1px solid rgba(244,241,236,.12);border-bottom:1px solid rgba(244,241,236,.12)}
+.factory-gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.factory-gallery-head .ss-kicker{margin-bottom:14px}
+.factory-gallery-head .ss-heading{margin-bottom:12px}
+.factory-gallery-head .ss-sub{margin:0;max-width:620px}
+.factory-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.factory-gallery-card{min-width:0;background:#191817;border:1px solid rgba(244,241,236,.16);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.factory-gallery-card:hover{transform:translateY(-5px);border-color:#D97757;box-shadow:6px 6px 0 rgba(217,119,87,.6)}
+.factory-gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#D8D2CA}
+.factory-gallery-caption{padding:17px 18px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.factory-gallery-caption strong{font-size:14px;color:#F4F1EC}
+.factory-gallery-caption span{font:10px/1.4 "Space Grotesk",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#D97757;text-align:right}
+@media(max-width:760px){.factory-gallery{padding:62px 0}.factory-gallery-head{display:block}.factory-gallery-grid{grid-template-columns:1fr 1fr;gap:12px}.factory-gallery-caption{padding:12px;display:block}.factory-gallery-caption strong{display:block;font-size:12px}.factory-gallery-caption span{display:block;text-align:left;margin-top:6px}}
+@media(max-width:420px){.factory-gallery-grid{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body>
 
@@ -302,6 +321,27 @@ body.ss3d-ready .visual:before{opacity:.55}
   </form>
  </div>
 </section>
+
+<section class="factory-gallery" id="factory-gallery">
+ <div class="wrap">
+  <div class="factory-gallery-head">
+   <div>
+    <div class="ss-kicker" data-bn="উৎপাদনের জায়গা / FACTORY SPACES" data-en="FACTORY SPACES / উৎপাদনের জায়গা">উৎপাদনের জায়গা / FACTORY SPACES</div>
+    <h2 class="ss-heading" data-bn="মেশিন আছে। <span>সম্ভাবনাও আছে।</span>" data-en="Machines ready. <span>Possibilities open.</span>">মেশিন আছে। <span>সম্ভাবনাও আছে।</span></h2>
+    <p class="ss-sub" data-bn="সেলাই, প্রিন্টিং, প্যাকেজিং থেকে CNC কাটিং—আপনার পণ্যের জন্য দরকারি উৎপাদন সক্ষমতা এক জায়গায়।" data-en="From sewing and printing to packaging and CNC cutting, find the production capacity your product needs.">সেলাই, প্রিন্টিং, প্যাকেজিং থেকে CNC কাটিং—আপনার পণ্যের জন্য দরকারি উৎপাদন সক্ষমতা এক জায়গায়।</p>
+   </div>
+  </div>
+  <div class="factory-gallery-grid">
+   <article class="factory-gallery-card"><img src="assets/factories/sewing-line.svg" alt="Garment sewing production line" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="গার্মেন্টস সেলাই লাইন" data-en="Garment sewing line">গার্মেন্টস সেলাই লাইন</strong><span>Textile</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/printing-press.svg" alt="Digital printing press" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="ডিজিটাল প্রিন্টিং" data-en="Digital printing">ডিজিটাল প্রিন্টিং</strong><span>Printing</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/packaging-line.svg" alt="Industrial packaging line" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="প্যাকেজিং লাইন" data-en="Packaging line">প্যাকেজিং লাইন</strong><span>Packaging</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/cnc-cutter.svg" alt="CNC cutting machine" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="CNC কাটিং মেশিন" data-en="CNC cutting machine">CNC কাটিং মেশিন</strong><span>Engineering</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/embroidery.svg" alt="Industrial embroidery machine" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="এমব্রয়ডারি মেশিন" data-en="Embroidery machine">এমব্রয়ডারি মেশিন</strong><span>Textile</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/leather-cutting.svg" alt="Leather cutting workstation" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="লেদার কাটিং" data-en="Leather cutting">লেদার কাটিং</strong><span>Leather</span></div></article>
+  </div>
+ </div>
+</section>
+
 <section class="ss-cta-band">
  <div class="wrap ss-cta-inner"><div class="ss-reveal"><h2 data-bn="আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।" data-en="Make your next product <br>happen here.">আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।</h2><p data-bn="কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।" data-en="Share factory capacity. Move your own brand forward.">কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।</p></div><a class="ss-cta-link ss-reveal" href="#owners"><span data-bn="ShilpoShare-এর সঙ্গে যুক্ত হোন" data-en="Get started with ShilpoShare">ShilpoShare-এর সঙ্গে যুক্ত হোন</span><strong>↗</strong></a></div>
 </section>
