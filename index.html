@@ -356,6 +356,7 @@ body.ss3d-ready .visual:before{opacity:.55}
  function setLang(next){
   lang=next;
   document.documentElement.lang=lang;
+  document.dispatchEvent(new CustomEvent("ss:language",{detail:lang}));
   document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang];});
   document.querySelectorAll('[data-placeholder-bn][data-placeholder-en]').forEach(el=>{el.placeholder=el.dataset[lang==='bn'?'placeholderBn':'placeholderEn'];});
   toggle.innerHTML=lang==='bn'?'<strong>BN</strong> | EN':'BN | <strong>EN</strong>';
