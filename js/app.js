@@ -8,7 +8,7 @@ import {mountLayout} from "./layout.js";
 const appScenes=new Set();let appRouteGeneration=0;
 function disposeAppScenes(){appRouteGeneration++;for(const scene of appScenes){try{scene.dispose();}catch{}}appScenes.clear();}
 function addAppScene(root,preset="hero-machine",className="app-scene"){
- const wrap=el("div",{class:className});const canvas=document.createElement("canvas");canvas.setAttribute("aria-label","Interactive 3D factory illustration");canvas.className="app-scene-canvas";wrap.append(canvas);root.append(wrap);
+ const wrap=el("div",{class:className});wrap.setAttribute("role","img");wrap.setAttribute("aria-label","Animated illustration of shared factory equipment");const canvas=document.createElement("canvas");canvas.setAttribute("aria-hidden","true");canvas.className="app-scene-canvas";wrap.append(canvas);root.append(wrap);
  const generation=appRouteGeneration;let cancelled=false,timeout=0;
  const load=import("./scene-lib.js?v=3").then(({mountScene})=>{if(cancelled||generation!==appRouteGeneration)return;const instance=mountScene(canvas,preset);if(cancelled||generation!==appRouteGeneration){instance.dispose();return;}appScenes.add(instance);if(matchMedia("(prefers-reduced-motion: reduce)").matches){const play=document.createElement("button");play.type="button";play.className="ss3d-play";play.textContent="▶ Play 3D";play.addEventListener("click",()=>{instance.play();play.remove();});wrap.append(play);}});
  Promise.race([load,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error("3D startup timeout")),6000);})]).catch(error=>{cancelled=true;if(generation!==appRouteGeneration)return;console.warn("[ShilpoShare app 3D]",error);const img=document.createElement("img");img.src="assets/factories/sewing-line.svg";img.alt="Isometric factory machine";wrap.replaceChildren(img);}).finally(()=>clearTimeout(timeout));
@@ -42,7 +42,7 @@ function factorySection(factories,{compact=false}={}){
  const section=el("section",{class:"factory-showcase"},[
   el("div",{class:"factory-showcase-heading"},[
    el("div",{},[
-    el("span",{class:"eyebrow",text:"SHARED PRODUCTION NETWORK"}),
+    el("span",{class:"eyebrow",text:"ShilpoShare Factory Network"}),
     el("h2",{text:language()==="bn"?"কারখানা ও মেশিন দেখুন":"Explore factories & machines"}),
     el("p",{text:language()==="bn"?"বাস্তব উৎপাদন সক্ষমতার জন্য তৈরি ডেমো কারখানাগুলো দেখুন।":"Browse demo production spaces with machines ready for your next product."})
    ]),
@@ -55,7 +55,7 @@ function factorySection(factories,{compact=false}={}){
 async function home(root){
  const [factories,stats]=await Promise.all([loadFactoryCards(),api.admin.stats()]);
  const hero=el("section",{class:"hero-panel"},[
-  el("div",{class:"eyebrow",text:"SHARED FACTORY NETWORK · DEMO"}),
+  el("div",{class:"eyebrow",text:"ShilpoShare · Demo"}),
   el("h1",{text:language()==="bn"?"কারখানা নেই? সমস্যা নেই।":"No factory? No problem."}),
   el("p",{text:language()==="bn"?"অব্যবহৃত মেশিন ও কর্মক্ষেত্র ভাড়া নিয়ে নিজের ব্র্যান্ডের পণ্য তৈরি করুন।":"Rent idle machines and workspace to manufacture products for your own brand."}),
   el("div",{class:"hero-actions"},[
