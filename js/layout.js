@@ -10,7 +10,7 @@ export async function mountLayout(){
  const links=[["/","হোম","Home"],["/factories",t("factories"),"Factories"],["/post-factory","কারখানা তালিকাভুক্ত করুন","List your factory"]];
  links.forEach(([href,bn,en])=>nav.append(el("a",{"data-route":"","href:"#"+href,"data-bn":bn,"data-en":en,text:language()==="bn"?bn:en})));
  const right=el("div",{class:"nav-right"});
- const lang=button(language()==="bn"?"BN | EN":"BN | EN","ghost",{id:"languageToggle","aria-label":"Switch language"});
+ const lang=button("BN | EN","ghost",{id:"languageToggle",class:"lang-toggle","aria-label":"Switch language"});
  const cta=el("a",{class:"nav-cta",href:"#/factories","data-bn":"বুকিং শুরু করুন ↗","data-en":"Start booking ↗",text:language()==="bn"?"বুকিং শুরু করুন ↗":"Start booking ↗"});
  const account=el("div",{id:"accountNav",class:"account-nav"});
  const menu=button("☰","ghost",{class:"menu",id:"appMenuBtn","aria-expanded":"false","aria-controls":"navLinks","aria-label":"Open menu"});
