@@ -24,7 +24,22 @@ export async function init(){
   if(!marker || marker.value!==SEED_VERSION){
     for(const u of DEMO_USERS){const old=(await all("users")).find(x=>x.email===u.email);if(!old||!old.passwordHash)await put("users",u);}
     const existing=await all("factories");
-    if(!existing.length){for(const f of makeSeedFactories()){const {machines,...factory}=f;await put("factories",factory);for(const m of machines)await put("machines",m);}}
+    const seeded=makeSeedFactories();
+    if(!existing.length){
+      for(const f of seeded){const {machines,...factory}=f;await put("factories",factory);for(const m of machines)await put("machines",m);}
+    }else if(marker?.value===2){
+      // Refresh only the bundled demo records; leave user-created factories untouched.
+      for(const f of seeded){
+        const old=existing.find(row=>row.id===f.id&&row.ownerId==="user-owner");
+        if(!old)continue;
+        const {machines,...factory}=f;
+        await put("factories",{...old,photos:factory.photos,coverPhoto:factory.coverPhoto});
+        for(const machine of machines){
+          const previous=await get("machines",machine.id);
+          if(previous)await put("machines",{...previous,image:machine.image});
+        }
+      }
+    }
     await put("meta",{id:"seed-version",value:SEED_VERSION});
   }
 }
