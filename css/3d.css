@@ -129,3 +129,7 @@ html[data-theme="light"] .empty-state{color:#625a54}
   max-width:440px;margin:18px auto 0;opacity:1!important;visibility:visible!important;
  }
 }
+
+/* Static isometric illustration used when WebGL is unavailable. */
+@media(min-width:1100px){.ss3d-fallback .ss-machine-fallback{position:fixed!important;right:clamp(18px,3.2vw,64px);top:50%;transform:translateY(-50%);width:min(48vw,660px);max-width:660px;height:auto;z-index:1;display:block!important;opacity:1!important;visibility:visible!important;pointer-events:none}}
+@media(max-width:1099px){.ss3d-fallback .hero .visual{display:grid!important;min-height:340px}.ss3d-fallback .hero .machine-svg{width:100%;max-width:100%;opacity:1!important;visibility:visible!important;display:block!important}}
