@@ -7,13 +7,13 @@ export const CONFIG={
  speed:{gear:.55,conveyor:.65,float:.7,coin:.9},
  colors:{orange:0xD97757,darkOrange:0xCC785C,lightOrange:0xE8956F,paper:0xF4F1EC,grey:0xD8D2CA,black:0x0E0E0E},
  quality:{maxPixelRatio:1.25,desktopPixelRatio:1.65,maxActiveCanvases:2,mobileWidth:768},
- interaction:{maxTilt:14,dragLimit:0.72,hoverColor:0xD97757}
+ interaction:{maxTilt:14,dragLimit:0.24,hoverColor:0xD97757}
 };
 const activeInstances=new Set();
 const mat=(c)=>new THREE.MeshToonMaterial({color:c});
 function makeBox(parent,size,pos,color,interactive=false){
  const g=new THREE.BoxGeometry(...size),m=new THREE.Mesh(g,mat(color)),edge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:CONFIG.colors.black}));
- m.position.set(...pos);m.userData.interactive=interactive;m.userData.baseColor=color;parent.add(m);edge.position.copy(m.position);edge.scale.copy(m.scale);parent.add(edge);return m;
+ m.position.set(...pos);m.userData.interactive=interactive;m.userData.baseColor=color;m.userData.baseX=pos[0];parent.add(m);edge.position.copy(m.position);edge.scale.copy(m.scale);parent.add(edge);return m;
 }
 function makeGear(parent,x,y,z,r=.65,color=CONFIG.colors.orange){
  const group=new THREE.Group();group.position.set(x,y,z);parent.add(group);
@@ -23,7 +23,7 @@ function makeGear(parent,x,y,z,r=.65,color=CONFIG.colors.orange){
  group.userData.spin=true;return group;
 }
 function makeCoin(parent,x,y,z,color=CONFIG.colors.orange){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,18),mat(color));m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.userData.spin=true;m.userData.interactive=true;parent.add(m);return m;
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,18),mat(color));m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.userData.spin=true;m.userData.interactive=true;m.userData.baseY=y;parent.add(m);return m;
 }
 function buildPreset(scene,preset,mobile){
  const root=new THREE.Group();scene.add(root);const orange=CONFIG.colors.orange,grey=CONFIG.colors.grey,black=CONFIG.colors.black,paper=CONFIG.colors.paper,dark=CONFIG.colors.darkOrange;
@@ -92,13 +92,13 @@ export function mountScene(canvas,preset="hero-machine",options={}){
  const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(CONFIG.colors.paper,CONFIG.colors.grey,2));
  const key=new THREE.DirectionalLight(CONFIG.colors.paper,2.1);key.position.set(-4,8,7);scene.add(key);
  const camera=new THREE.OrthographicCamera(-4.7,4.7,4.7,-4.7,.1,100);camera.position.set(...CONFIG.camera.position);camera.zoom=CONFIG.camera.zoom/7.2;camera.lookAt(...CONFIG.camera.target);camera.updateProjectionMatrix();
- let current=null,raf=0,disposed=false,active=false,progress=0,clock=0,hover=null,dragging=false,last={x:0,y:0},tilt={x:0,y:0},targetTilt={x:0,y:0},pointer=new THREE.Vector2(),tapTimer=0;
+ let current=null,raf=0,disposed=false,active=false,playing=!reduced,progress=0,clock=0,hover=null,dragging=false,last={x:0,y:0},tilt={x:0,y:0},targetTilt={x:0,y:0},pointer=new THREE.Vector2(),tapTimer=0;
  const raycaster=new THREE.Raycaster(),tooltip=document.createElement("span");tooltip.className="ss3d-tooltip";tooltip.textContent="Verified";tooltip.hidden=true;canvas.parentElement?.append(tooltip);
  const draw=(name)=>{if(current){scene.remove(current.root);current.root.traverse(o=>{o.geometry?.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});}current=buildPreset(scene,name,mobile);preset=name;canvas.dataset.preset=name;};
- const build=()=>draw(preset);build();
+ const build=()=>draw(preset);build();if(reduced)current.root.position.y=1.2;
  const resize=()=>{const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),a=w/h;camera.left=-4.7*a/1.3;camera.right=4.7*a/1.3;camera.top=4.7;camera.bottom=-4.7;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
  const setProgress=p=>{progress=Math.max(0,Math.min(1,p));if(current)current.root.scale.setScalar(.88+.12*progress);};
- const update=t=>{clock=t??clock+.016;if(!current)return;current.gears.forEach((g,i)=>g.rotation.z=clock*CONFIG.speed.gear*(i%2?-1:1));current.coins.forEach((c,i)=>{c.rotation.y=clock*CONFIG.speed.coin+i*.15;c.position.y+=Math.sin(clock*CONFIG.speed.float+i)*.0008;});current.boxes.forEach((b,i)=>{if(b.isMesh){b.position.x+=Math.sin(clock*CONFIG.speed.conveyor+i)*.0006;}else if(b.userData.station!==undefined)b.children.forEach(c=>{if(c.isMesh)c.material.color.setHex(b.userData.station===Math.floor(progress*4.99)?CONFIG.colors.orange:CONFIG.colors.grey);});});if(current.root.userData.signal)current.root.userData.signal.position.x=Math.sin(clock)*1.2;tilt.x+=(targetTilt.x-tilt.x)*.09;tilt.y+=(targetTilt.y-tilt.y)*.09;current.root.rotation.x=tilt.y;current.root.rotation.y=tilt.x;};
+ const update=t=>{clock=t??clock+.016;if(!current||!playing)return;current.root.position.y=Math.max(0,1.2*(1-Math.min(1,clock/1.2)));current.gears.forEach((g,i)=>g.rotation.z=clock*CONFIG.speed.gear*(i%2?-1:1));current.coins.forEach((c,i)=>{c.rotation.y=clock*CONFIG.speed.coin+i*.15;c.position.y=c.userData.baseY+Math.sin(clock*CONFIG.speed.float+i)*.055;});current.boxes.forEach((b,i)=>{if(b.isMesh){b.position.x=b.userData.baseX+Math.sin(clock*CONFIG.speed.conveyor+i)*.12;}else if(b.userData.station!==undefined)b.children.forEach(c=>{if(c.isMesh)c.material.color.setHex(b.userData.station===Math.floor(progress*4.99)?CONFIG.colors.orange:CONFIG.colors.grey);});});if(current.root.userData.signal)current.root.userData.signal.position.x=Math.sin(clock)*1.2;tilt.x+=(targetTilt.x-tilt.x)*.09;tilt.y+=(targetTilt.y-tilt.y)*.09;current.root.rotation.x=tilt.y;current.root.rotation.y=tilt.x;};
  const render=()=>{raf=0;if(disposed||!active||document.hidden)return;update();renderer.render(scene,camera);raf=requestAnimationFrame(render);};
  const start=()=>{if(disposed||active)return;active=true;resize();raf=requestAnimationFrame(render);};
  const pause=()=>{active=false;if(raf)cancelAnimationFrame(raf);raf=0;};
@@ -113,5 +113,5 @@ export function mountScene(canvas,preset="hero-machine",options={}){
  resize();window.addEventListener("resize",resize,{passive:true});activeInstances.add(canvas);
  const setPreset=name=>{if(!name||name===preset)return;const old=current?.root;draw(name);if(old){current.root.scale.setScalar(.72);const begin=performance.now();const intro=()=>{if(disposed)return;const p=Math.min(1,(performance.now()-begin)/520);current.root.scale.setScalar(.72+.28*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(intro);};requestAnimationFrame(intro);}};
  const play=()=>{reduced?start():null;};
- return {build,update,setProgress,setPreset,play,dispose(){if(disposed)return;disposed=true;pause();observer.disconnect();document.removeEventListener("visibilitychange",onVisibility);window.removeEventListener("resize",resize);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("click",click);tooltip.remove();scene.traverse(o=>{o.geometry?.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});renderer.dispose();activeInstances.delete(canvas);}};
+ return {build,update,setProgress,setPreset,play(){playing=true;start();},dispose(){if(disposed)return;disposed=true;pause();observer.disconnect();document.removeEventListener("visibilitychange",onVisibility);window.removeEventListener("resize",resize);canvas.removeEventListener("pointerdown",down);canvas.removeEventListener("pointermove",move);canvas.removeEventListener("pointerup",up);canvas.removeEventListener("pointercancel",up);canvas.removeEventListener("click",click);tooltip.remove();scene.traverse(o=>{o.geometry?.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose());}});renderer.dispose();activeInstances.delete(canvas);}};
 }
