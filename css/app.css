@@ -174,3 +174,7 @@ html[data-theme="light"] .account-menu a:hover{background:#f0ebe5}
 }
 @media(max-width:899px){.app-view:has(.auth-scene){display:flex;flex-direction:column}.app-view:has(.auth-scene) .auth-scene{width:100%}}
 .factory-detail-scene:before{content:"3D দেখুন · Drag to rotate";position:absolute;z-index:2;top:12px;left:14px;color:#D97757;font-size:11px;font-weight:800;pointer-events:none}
+
+.app-scene img{animation:app-machine-float 4s ease-in-out infinite}
+@keyframes app-machine-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:reduce){.app-scene img{animation:none}}
