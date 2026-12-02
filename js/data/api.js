@@ -1,7 +1,7 @@
 import * as local from "./local-adapter.js";
 // Future migration: change DATA_MODE to "supabase" and provide the same async contract.
 export const DATA_MODE="local";
-let adapter=local;
+const adapter = DATA_MODE === "supabase" ? await import("./supabase-adapter.js") : local;
 export async function initialize(){await adapter.init();}
 export const auth={
   async signUp(input){const email=String(input.email||"").trim().toLowerCase();if((await adapter.listStore("users")).some(u=>u.email===email))throw Error("এই ইমেইলে অ্যাকাউন্ট আছে।");const user={id:crypto.randomUUID(),name:input.name.trim(),email,phone:input.phone,role:input.role,avatar:"",language:"bn",passwordHash:input.passwordHash,salt:input.salt,createdAt:new Date().toISOString()};await adapter.saveStore("users",user);await adapter.setSession(user);const {passwordHash,...publicUser}=user;return publicUser;},
