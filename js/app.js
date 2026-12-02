@@ -83,7 +83,7 @@ route("/factories",async root=>{
   el("h1",{text:language()==="bn"?"কারখানা খুঁজুন":"Find a factory"}),
   el("p",{text:language()==="bn"?"আপনার পণ্যের জন্য উপযুক্ত মেশিন ও উৎপাদন স্পেস বেছে নিন।":"Find production spaces and machines for your next product."})
  ]));
- addAppScene(root,"factory-mini","app-scene factory-scene-strip");
+ addAppScene(root,factories.length?"factory-mini":"empty-state-box","app-scene factory-scene-strip");
  if(factories.length)root.append(factorySection(factories));
  else root.append(el("div",{class:"content-card"},el("p",{text:language()==="bn"?"এখনো কোনো অনুমোদিত কারখানা নেই।":"No approved factories yet."})));
 });
