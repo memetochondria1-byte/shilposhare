@@ -212,16 +212,18 @@ const CONFIG = {
 
     // Comparison towers
     const comparison=makeGroup('comparison',[0,-.2,0]);
-    for(let i=0;i<8;i++) makeCoin(comparison,-1.6,-.15+i*.22,0,mats.grey);
-    for(let i=0;i<3;i++) makeCoin(comparison,1.6,-.15+i*.22,0,mats.orange);
+    const comparisonCoins=[];
+    for(let i=0;i<8;i++) comparisonCoins.push(makeCoin(comparison,-1.6,-.15+i*.22,0,mats.grey));
+    for(let i=0;i<3;i++) comparisonCoins.push(makeCoin(comparison,1.6,-.15+i*.22,0,mats.orange));
     makeBox(comparison,[.35,.35,.35],[-1.6,1.85,0],mats.grey);
     makeBox(comparison,[.35,.35,.35],[1.6,.75,0],mats.orange);
 
     // Revenue: three receiving boxes
     const revenue=makeGroup('revenue',[0,0,0]);
+    const revenueCoins=[];
     for(let i=0;i<3;i++){
       makeBox(revenue,[1.35,.85,1.15],[(i-1)*1.75,-.2,0],i===1?mats.orange:mats.grey);
-      makeCoin(revenue,(i-1)*1.75,.55,0,mats.darkOrange);
+      revenueCoins.push(makeCoin(revenue,(i-1)*1.75,.55,0,mats.darkOrange));
     }
 
     // Impact: gear cluster and SDG 9 cube
@@ -242,7 +244,8 @@ const CONFIG = {
     // Trust: padlock and shield
     const trust=makeGroup('trust',[0,0,0]);
     makeBox(trust,[1.55,1.2,.4],[0,-.1,0],mats.grey);
-    const shackle=new THREE.Mesh(new THREE.TorusGeometry(.48,.12,8,20,Math.PI),mats.orange);shackle.position.y=.65;trust.add(shackle);
+    const shacklePivot=new THREE.Group();shacklePivot.position.set(0,.65,0);trust.add(shacklePivot);
+    const shackle=new THREE.Mesh(new THREE.TorusGeometry(.48,.12,8,20,Math.PI),mats.orange);shackle.position.y=.08;shacklePivot.add(shackle);
     const keyhole=new THREE.Mesh(new THREE.CircleGeometry(.12,12),mats.black);keyhole.position.set(0,-.12,.22);trust.add(keyhole);
     makeBox(trust,[.48,.75,.08],[1.35,.05,.25],mats.orange);
 
@@ -347,6 +350,9 @@ const CONFIG = {
         stationLights.forEach((light,i)=>light.scale.setScalar(.8+.35*(.5+.5*Math.sin(t*2.4-i*.7))));
         impactGearB.rotation.z=-t*.55;
         gearGroup.rotation.z=t*.38;
+        comparisonCoins.forEach((coin,i)=>{coin.rotation.y=t*.55+i*.12;});
+        revenueCoins.forEach((coin,i)=>{coin.rotation.y=t*.8+i*.7;coin.position.y=.55+.09*Math.sin(t*2+i);});
+        shacklePivot.rotation.z=Math.sin(t*.8)*.09;
         chartBars.forEach((bar,i)=>{const h=[.7,1.2,1.7][i]*(.72+.28*(.5+.5*Math.sin(t*1.2+i)));bar.scale.y=h/[.7,1.2,1.7][i];bar.position.y=-.3+h/2;});
         led.material=mats.orange;led.scale.setScalar(.85+Math.sin(t*4)*.2);
         particles.forEach((p,i)=>{p.position.y=.5+Math.sin(t*1.4+i)*.55;p.rotation.y=t*.25+i;});
