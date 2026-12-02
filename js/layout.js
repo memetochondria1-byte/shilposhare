@@ -8,7 +8,7 @@ export async function mountLayout(){
  const brand=el("a",{class:"brand",href:"index.html","aria-label":"ShilpoShare home"},[el("img",{class:"brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{class:"brand-name",text:"ShilpoShare"})]);
  const nav=el("nav",{class:"nav-links",id:"navLinks","aria-label":"Main navigation"});
  const links=[["/",language()==="bn"?"হোম":"Home","Home"],["/factories",t("factories"),"Factories"],["/post-factory",language()==="bn"?"কারখানা তালিকাভুক্ত করুন":"List your factory","List your factory"]];
- links.forEach(([href,bn,en])=>nav.append(el("a",{"data-route":"","href:"#"+href,"data-bn":bn,"data-en":en,text:language()==="bn"?bn:en})));
+ links.forEach(([href,bn,en])=>nav.append(el("a",{"data-route":"",href:"#"+href,"data-bn":bn,"data-en":en,text:language()==="bn"?bn:en})));
  const right=el("div",{class:"nav-right"});
  const lang=button("BN | EN","ghost",{id:"languageToggle",class:"lang-toggle","aria-label":"Switch language"});
  const theme=button("☀ Light","ghost",{"data-theme-toggle":"",class:"theme-toggle","aria-label":"Switch to light mode"});
@@ -20,13 +20,13 @@ export async function mountLayout(){
  const fInner=el("div",{class:"wrap ss-footer-inner"});
  const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand"},[el("img",{class:"footer-brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{text:"ShilpoShare"})]),el("small",{text:language()==="bn"?"কারখানার সক্ষমতা, সবার জন্য।":"Access the factory capacity you need."})]);
  const footerLinks=el("div",{class:"ss-footer-links"},[el("a",{href:"index.html",text:language()==="bn"?"হোম":"Home"}),el("a",{href:"#/factories",text:language()==="bn"?"কারখানা":"Factories"}),el("a",{href:"#/post-factory",text:language()==="bn"?"মালিক":"Owners"})]);
- const demo=el("div",{class:"footer-demo"},[el("span",{class:"demo-badge",text:"DEMO MODE"}),button("Reset demo data","ghost",{id:"resetDemo",class:"text-button"})]);
+ const demo=el("div",{class:"footer-demo"},[el("span",{class:"demo-badge",text:language()==="bn"?"ডেমো মোড":"DEMO MODE"}),button(language()==="bn"?"ডেমো ডেটা রিসেট":"Reset demo data","ghost",{id:"resetDemo",class:"text-button"})]);
  fInner.append(brandBlock,footerLinks,demo);footer.append(fInner);
  if(oldHeader)oldHeader.replaceWith(header);else document.body.prepend(header);
  if(oldFooter)oldFooter.replaceWith(footer);else document.body.append(footer);
  const menuBtn=header.querySelector("#appMenuBtn");
  menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuBtn.setAttribute("aria-expanded",String(open));});
  nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("is-open");menuBtn.setAttribute("aria-expanded","false");}});
- document.addEventListener("ss:language",()=>{nav.querySelectorAll("[data-bn][data-en]").forEach(a=>a.textContent=a.dataset[language()]);cta.textContent=cta.dataset[language()];});
+ document.addEventListener("ss:language",()=>{nav.querySelectorAll("[data-bn][data-en]").forEach(a=>a.textContent=a.dataset[language()]);cta.textContent=cta.dataset[language()];theme.textContent=language()==="bn"?"☀ লাইট":"☀ Light";theme.setAttribute("aria-label",language()==="bn"?"থিম পরিবর্তন করুন":"Switch theme");demo.querySelector(".demo-badge").textContent=language()==="bn"?"ডেমো মোড":"DEMO MODE";demo.querySelector("#resetDemo").textContent=language()==="bn"?"ডেমো ডেটা রিসেট":"Reset demo data";});
  return {header,footer};
 }
