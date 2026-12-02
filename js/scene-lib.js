@@ -85,6 +85,7 @@ function buildPreset(scene,preset,mobile){
   const question=new THREE.Mesh(new THREE.TorusGeometry(.3,.08,8,20),mat(dark));question.position.set(0,1.15,0);root.add(question);
  }
  if(preset==="hero-machine"||preset==="factory-mini")root.scale.setScalar(mobile?.84:1);
+ coins.forEach(coin=>{if(!interactive.includes(coin))interactive.push(coin);});
  return {root,gears,boxes,coins,interactive};
 }
 export function mountScene(canvas,preset="hero-machine",options={}){
