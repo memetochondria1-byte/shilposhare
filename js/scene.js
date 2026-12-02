@@ -183,15 +183,8 @@ const CONFIG = {
     const mouseMove=e=>{pointer.x=(e.clientX/window.innerWidth)*2-1;pointer.y=-(e.clientY/window.innerHeight)*2+1;};
     window.addEventListener('pointermove',mouseMove,{passive:true});
 
-    let gsap=null,ScrollTrigger=null;
-    if(!reducedMotion){
-      try{
-        await import('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
-        await import('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
-        gsap=window.gsap;ScrollTrigger=window.ScrollTrigger;
-      }catch(_){gsap=null;}
-    }
-    if(gsap&&ScrollTrigger){
+    const gsap=window.gsap,ScrollTrigger=window.ScrollTrigger;
+    if(!reducedMotion&&gsap&&ScrollTrigger){
       gsap.registerPlugin(ScrollTrigger);
       const ids=['top','problem','solution','how','comparison','revenue','impact','faq'];
       const targets=ids.map(id=>document.getElementById(id)).filter(Boolean);
@@ -211,9 +204,9 @@ const CONFIG = {
         const next=poses[i+1];
         if(i===0)scrollTimeline.set(groups[pose.name],{visible:true});
         if(next){
-          scrollTimeline.to(groups[pose.name],{autoAlpha:0,duration:1},i);
-          scrollTimeline.set(groups[next.name],{visible:true,autoAlpha:0},i+.98);
-          scrollTimeline.to(groups[next.name],{autoAlpha:1,duration:.3},i+1);
+          scrollTimeline.set(groups[pose.name],{visible:false},i+.96);
+          scrollTimeline.set(groups[next.name],{visible:true},i+1);
+          scrollTimeline.fromTo(groups[next.name].scale,{x:.88,y:.88,z:.88},{x:1,y:1,z:1,duration:.28},i+1);
           scrollTimeline.to(camera,{zoom:pose.zoom/10,duration:1,onUpdate:()=>camera.updateProjectionMatrix()},i);
         }
       });
@@ -233,7 +226,7 @@ const CONFIG = {
       parts.forEach((part,i)=>{part.position.y+=1.5;window.gsap.to(part.position,{y:part.position.y-1.5,duration:.65,delay:i*.045,ease:'bounce.out'});});
     }
 
-    let active=true, lastFrame=0;
+    let active=true, hoveredObject=null;
     const visibilityObserver=new IntersectionObserver(entries=>{
       active=entries.some(entry=>entry.isIntersecting)&&!document.hidden;
       if(active&&!raf)raf=requestAnimationFrame(render);
@@ -261,13 +254,14 @@ const CONFIG = {
         if(!mobile){hero.rotation.y+=(pointer.x*CONFIG.motion.parallax-hero.rotation.y)*.025;hero.rotation.x+=(-pointer.y*CONFIG.motion.parallax-hero.rotation.x)*.025;}
         raycaster.setFromCamera(pointer,camera);
         const hit=raycaster.intersectObjects(interactive,false)[0];
-        canvas.style.cursor=hit&&hoverable.has(hit.object)?'pointer':'default';
+        hoveredObject=hit&&hoverable.has(hit.object)?hit.object:null;
       }
       renderer.render(scene,camera);
       if(!document.hidden&&active)raf=requestAnimationFrame(render);
     };
     document.body.classList.add('ss3d-ready');
-    canvas.addEventListener('click',()=>{
+    document.addEventListener('click',()=>{
+      if(!hoveredObject)return;
       if(!reducedMotion&&window.gsap){window.gsap.fromTo(hero.scale,{x:1,y:1,z:1},{x:1.035,y:1.035,z:1.035,duration:.18,yoyo:true,repeat:1});}
       tablet.userData.flash=true;
     });
