@@ -35,6 +35,14 @@ const CONFIG = {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
 
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      document.body.classList.remove('ss3d-ready');
+      document.body.classList.add('ss3d-fallback');
+      canvas.remove();
+      const fallback = document.querySelector('.hero .machine-svg');
+      if (fallback) { fallback.style.opacity = '1'; fallback.style.visibility = 'visible'; fallback.style.display = 'block'; }
+    }, { once: true });
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? CONFIG.mobile.maxPixelRatio : 1.75));
     const stageRect=canvas.getBoundingClientRect();
