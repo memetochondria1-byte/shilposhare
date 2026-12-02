@@ -1,0 +1,11 @@
+/* Fixed industrial scene layer */
+#ss3d-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+body.ss3d-ready:before{z-index:-1}
+body.ss3d-ready main{position:relative;z-index:1}
+body.ss3d-ready>.nav{position:sticky;z-index:20}
+body.ss3d-ready .hero .visual{isolation:isolate}
+body.ss3d-ready .machine-svg{opacity:0;visibility:hidden}
+body.ss3d-ready .visual:before{opacity:.45}
+.ss3d-fallback .machine-svg{opacity:1;visibility:visible}
+@media(max-width:767px){#ss3d-canvas{opacity:.82}}
+@media(prefers-reduced-motion:reduce){#ss3d-canvas{opacity:.55}}
