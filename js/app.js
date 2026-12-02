@@ -3,10 +3,48 @@ import * as api from "./data/api.js";
 import {initI18n,t,setLanguage,language} from "./i18n.js";
 import {route,startRouter,navigate} from "./router.js";
 import {renderLogin,renderSignup,renderNavbar,requireUser} from "./auth-ui.js";
-import {el,button,toast} from "./ui.js";
+import {el,button,toast,factoryImg} from "./ui.js";
 import {mountLayout} from "./layout.js";
+
+async function loadFactoryCards(){
+ const rows=await api.factories.list({status:"approved"});
+ return Promise.all(rows.map(async row=>await api.factories.get(row.id)||row));
+}
+function factoryCard(factory){
+ const bn=language()==="bn";
+ const firstMachine=factory.machines?.[0];
+ const image=factory.coverPhoto||factory.photos?.[0]||firstMachine?.image||"assets/factories/sewing-line.svg";
+ const photo=factoryImg(image,{bn:factory.name,en:factory.name},{type:firstMachine?.type||factory.area});
+ const details=el("div",{class:"factory-card-details"},[
+  el("div",{class:"factory-card-top"},[
+   el("span",{class:"factory-card-area",text:factory.area||"Bangladesh"}),
+   el("span",{class:"factory-card-rating",text:"★ "+Number(factory.rating||4.8).toFixed(1)})
+  ]),
+  el("h3",{text:factory.name}),
+  el("p",{text:factory.descriptionBn&&bn?factory.descriptionBn:(factory.description||"Shared production space for growing brands.")}),
+  el("div",{class:"factory-card-bottom"},[
+   el("span",{text:(factory.machines?.length||0)+" "+(bn?"টি মেশিন":"machines")}),
+   el("a",{href:"#/factory/"+encodeURIComponent(factory.id),text:bn?"বিস্তারিত দেখুন ↗":"View details ↗"})
+  ])
+ ]);
+ return el("article",{class:"factory-card"},[photo,details]);
+}
+function factorySection(factories,{compact=false}={}){
+ const section=el("section",{class:"factory-showcase"},[
+  el("div",{class:"factory-showcase-heading"},[
+   el("div",{},[
+    el("span",{class:"eyebrow",text:"SHARED PRODUCTION NETWORK"}),
+    el("h2",{text:language()==="bn"?"কারখানা ও মেশিন দেখুন":"Explore factories & machines"}),
+    el("p",{text:language()==="bn"?"বাস্তব উৎপাদন সক্ষমতার জন্য তৈরি ডেমো কারখানাগুলো দেখুন।":"Browse demo production spaces with machines ready for your next product."})
+   ]),
+   el("a",{class:"factory-view-all",href:"#/factories",text:language()==="bn"?"সব কারখানা দেখুন ↗":"View all factories ↗"})
+  ]),
+  el("div",{class:"factory-card-grid"+(compact?" compact":"")},factories.map(factoryCard))
+ ]);
+ return section;
+}
 async function home(root){
- const [factories,stats]=await Promise.all([api.factories.list({status:"approved"}),api.admin.stats()]);
+ const [factories,stats]=await Promise.all([loadFactoryCards(),api.admin.stats()]);
  const hero=el("section",{class:"hero-panel"},[
   el("div",{class:"eyebrow",text:"SHARED FACTORY NETWORK · DEMO"}),
   el("h1",{text:language()==="bn"?"কারখানা নেই? সমস্যা নেই।":"No factory? No problem."}),
@@ -21,15 +59,43 @@ async function home(root){
   stat("কারখানা",factories.length),stat("ব্যবহারকারী",stats.users),stat("বুকিং",stats.bookings)
  ]);
  const quick=el("div",{class:"inline-links"},[el("a",{href:"#/login",text:"Demo login"}),el("a",{href:"#/signup",text:"Create account"}),el("a",{href:"#/factories",text:"Factory directory"})]);
- root.append(hero,heading,grid,quick);
+ root.append(hero,heading,grid);
+ root.append(factorySection(factories.slice(0,3),{compact:true}),quick);
 }
 function stat(label,value){return el("div",{class:"stat-card"},[el("strong",{text:String(value)}),el("span",{text:label})]);}
 function simplePage(title,description){return root=>root.append(el("div",{class:"page-heading"},[el("span",{class:"eyebrow",text:"SHILPOSHARE"}),el("h1",{text:title}),el("p",{text:description})]),el("div",{class:"content-card"},[el("p",{text:"এই পেজটি পরবর্তী phase-এ চালু হবে। Demo data ও authentication foundation প্রস্তুত।"}),el("a",{href:"#/",text:"← Home"})]));}
 route("/",home);
 route("/login",renderLogin);
 route("/signup",renderSignup);
-route("/factories",simplePage("কারখানা খুঁজুন","Phase 3-এ search, filters এবং factory details যোগ হবে।"));
-route("/factory/:id",(root,p)=>root.append(el("h1",{text:"Factory "+p.id}),el("p",{text:"Factory detail page Phase 3-এ আসছে।"})));
+route("/factories",async root=>{
+ const factories=await loadFactoryCards();
+ root.append(el("div",{class:"page-heading"},[
+  el("span",{class:"eyebrow",text:"SHARED PRODUCTION NETWORK"}),
+  el("h1",{text:language()==="bn"?"কারখানা খুঁজুন":"Find a factory"}),
+  el("p",{text:language()==="bn"?"আপনার পণ্যের জন্য উপযুক্ত মেশিন ও উৎপাদন স্পেস বেছে নিন।":"Find production spaces and machines for your next product."})
+ ]));
+ if(factories.length)root.append(factorySection(factories));
+ else root.append(el("div",{class:"content-card"},el("p",{text:language()==="bn"?"এখনো কোনো অনুমোদিত কারখানা নেই।":"No approved factories yet."})));
+});
+route("/factory/:id",async(root,p)=>{
+ const factory=await api.factories.get(p.id);
+ if(!factory){root.append(el("h1",{text:language()==="bn"?"কারখানা পাওয়া যায়নি":"Factory not found"}));return;}
+ root.append(el("div",{class:"page-heading"},[
+  el("span",{class:"eyebrow",text:factory.area||"SHILPOSHARE"}),
+  el("h1",{text:factory.name}),
+  el("p",{text:factory.descriptionBn&&language()==="bn"?factory.descriptionBn:factory.description||""})
+ ]));
+ root.append(factoryImg(factory.coverPhoto||factory.photos?.[0]||factory.machines?.[0]?.image,factory.name,{type:factory.machines?.[0]?.type,eager:true}));
+ if(factory.machines?.length)root.append(el("div",{class:"factory-card-grid"},factory.machines.map(m=>el("article",{class:"factory-card machine-card"},[
+  factoryImg(m.image||"assets/factories/industrial-sewing.svg",m.type,{type:m.type}),
+  el("div",{class:"factory-card-details"},[
+   el("h3",{text:language()==="bn"?(m.typeBn||m.type):m.type}),
+   el("p",{text:m.specs||"Maintained production equipment"}),
+   el("strong",{class:"machine-rate",text:"৳"+m.hourlyRate+" / "+(language()==="bn"?"ঘণ্টা":"hour")})
+  ])
+ ]))));
+ root.append(el("a",{class:"btn btn-outline",href:"#/factories",text:language()==="bn"?"← সব কারখানা":"← All factories"}));
+});
 route("/post-factory",async root=>{const user=await requireUser();if(!user)return;root.append(el("h1",{text:"কারখানা তালিকাভুক্ত করুন"}),el("p",{text:"Factory wizard Phase 2-এ আসছে।"}));});
 route("/dashboard",async root=>{const user=await requireUser();if(!user)return;const stats=await api.admin.stats();root.append(el("div",{class:"page-heading"},[el("span",{class:"eyebrow",text:user.role.toUpperCase()}),el("h1",{text:"স্বাগতম, "+user.name}),el("p",{text:"আপনার ShilpoShare ডেমো ড্যাশবোর্ড।"})]),el("div",{class:"dashboard-grid"},[stat("কারখানা", (await api.factories.list({ownerId:user.id})).length),stat("মোট বুকিং",stats.bookings),stat("অ্যাকাউন্ট",user.role)]));if(user.role==="owner")root.append(el("p",{class:"muted",text:"আপনার কারখানা পোস্ট করার wizard Phase 2-এ যুক্ত হবে।"}));if(user.role==="admin")root.append(el("a",{href:"#/admin",text:"Admin review queue →"}));});
 route("/bookings",async root=>{const user=await requireUser();if(!user)return;const rows=await api.bookings.listMine(user.id);root.append(el("h1",{text:"আমার বুকিং"}),el("p",{text:rows.length?rows.length+"টি বুকিং":"এখনো কোনো বুকিং নেই।"}));});
