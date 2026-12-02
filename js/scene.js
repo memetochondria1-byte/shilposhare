@@ -31,7 +31,9 @@ const CONFIG = {
 
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? CONFIG.mobile.maxPixelRatio : 1.75));
-    const stage=canvas.parentElement;\n    const stageRect=stage.getBoundingClientRect();\n    renderer.setSize(Math.max(1,stageRect.width),Math.max(1,stageRect.height),false);
+    const stage=canvas.parentElement;
+    const stageRect=stage.getBoundingClientRect();
+    renderer.setSize(Math.max(1,stageRect.width),Math.max(1,stageRect.height),false);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
