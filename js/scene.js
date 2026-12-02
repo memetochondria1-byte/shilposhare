@@ -41,18 +41,13 @@ const STORY=[
    gsap.registerPlugin(ScrollTrigger);
    STORY.forEach(([preset,id],index)=>{
     const trigger=document.getElementById(id);if(!trigger)return;
-    ScrollTrigger.create({
-     trigger,start:"top 68%",end:"bottom 32%",scrub:1,
-     onEnter:()=>{scene.setPreset(preset);tooltip.textContent=preset.replaceAll("-"," ").toUpperCase();},
-     onEnterBack:()=>{scene.setPreset(preset);tooltip.textContent=preset.replaceAll("-"," ").toUpperCase();},
-     onUpdate:self=>scene.setProgress(self.progress)
-    });
-   });
-   const storySections=STORY.map(x=>document.getElementById(x[1])).filter(Boolean);
-   if(storySections.length>1){
-    const master=gsap.timeline({scrollTrigger:{trigger:document.querySelector("main"),start:"top top",end:"bottom bottom",scrub:1}});
-    storySections.forEach((section,i)=>master.to(stage,{opacity:1,scale:1,duration:1,ease:"power2.inOut"},i));
-   }
+    const transition=()=>{scene.setPreset(preset);tooltip.textContent=preset.replaceAll("-"," ").toUpperCase();gsap.fromTo(stage,{scale:.94,opacity:.78},{scale:1,opacity:1,duration:.7,ease:"power2.inOut",overwrite:true});};
+   const progress={value:0};
+   gsap.to(progress,{value:1,duration:1,ease:"power2.inOut",scrollTrigger:{
+    trigger,start:"top 68%",end:"bottom 32%",scrub:1,
+    onEnter:transition,onEnterBack:transition,
+    onUpdate:self=>scene.setProgress(self.progress)
+   }});
   }else{
    const observer=new IntersectionObserver(entries=>{
     const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
