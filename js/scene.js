@@ -31,7 +31,7 @@ const CONFIG = {
 
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? CONFIG.mobile.maxPixelRatio : 1.75));
-    renderer.setSize(window.innerWidth, window.innerHeight, false);
+    const stage=canvas.parentElement;\n    const stageRect=stage.getBoundingClientRect();\n    renderer.setSize(Math.max(1,stageRect.width),Math.max(1,stageRect.height),false);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
@@ -199,45 +199,7 @@ const CONFIG = {
     };
     window.addEventListener('pointermove',mouseMove,{passive:true});
 
-    await new Promise(resolve=>{const deadline=Date.now()+2200;const check=()=>{if((window.gsap&&window.ScrollTrigger)||Date.now()>deadline)resolve();else setTimeout(check,40);};check();});
-    const gsap=window.gsap,ScrollTrigger=window.ScrollTrigger;
-    if(!reducedMotion&&gsap&&ScrollTrigger){
-      gsap.registerPlugin(ScrollTrigger);
-      const ids=['top','problem','solution','how','comparison','revenue','impact','faq'];
-      const targets=ids.map(id=>document.getElementById(id)).filter(Boolean);
-      scrollTimeline=gsap.timeline({scrollTrigger:{trigger:document.querySelector('main'),start:'top top',end:'bottom bottom',scrub:CONFIG.motion.scrollScrub}});
-      const poses=[
-        {name:'hero',x:2.3,y:0,z:0,zoom:7.6},
-        {name:'problem',x:0,y:0,z:0,zoom:6.5},
-        {name:'solution',x:0,y:0,z:0,zoom:6.7},
-        {name:'how',x:0,y:0,z:0,zoom:5.6},
-        {name:'comparison',x:0,y:0,z:0,zoom:6.3},
-        {name:'revenue',x:0,y:0,z:0,zoom:6.7},
-        {name:'impact',x:0,y:0,z:0,zoom:6.7},
-        {name:'trust',x:0,y:0,z:0,zoom:6.7},
-        {name:'finale',x:0,y:0,z:0,zoom:7}
-      ];
-      poses.forEach((pose,i)=>{
-        const next=poses[i+1];
-        if(i===0)scrollTimeline.set(groups[pose.name],{visible:true});
-        if(next){
-          scrollTimeline.set(groups[pose.name],{visible:false},i+.96);
-          scrollTimeline.set(groups[next.name],{visible:true},i+1);
-          scrollTimeline.fromTo(groups[next.name].scale,{x:.88,y:.88,z:.88},{x:1,y:1,z:1,duration:.28},i+1);
-          scrollTimeline.to(camera,{zoom:pose.zoom/10,duration:1,onUpdate:()=>camera.updateProjectionMatrix()},i);
-        }
-      });
-      scrollTimeline.to(hero.rotation,{y:Math.PI*.12,duration:1},0);
-      scrollTimeline.to(question.rotation,{z:Math.PI*2,duration:1},1);
-      scrollTimeline.to(signal.position,{x:1.4,duration:1,ease:'none'},2);
-      scrollTimeline.to(product.position,{x:2.8,duration:4,ease:'none'},3);
-      scrollTimeline.to(comparison.scale,{y:1.15,duration:1},4);
-      scrollTimeline.to(gearGroup.rotation,{z:Math.PI*2,duration:1},6);
-    } else {
-      groups.hero.visible=true;
-    }
-
-    // Assemble the hero from a compact initial pose.
+    // Keep the animated industrial scene in the hero's dedicated visual area.\n    // Scroll-driven section swaps are intentionally disabled to prevent overlap with page copy.\n    groups.hero.visible=true;\n\n    // Assemble the hero from a compact initial pose.
     if(!reducedMotion&&window.gsap){
       const parts=hero.children.filter(child=>child.isMesh||child.isGroup);
       parts.forEach((part,i)=>{part.position.y+=1.5;window.gsap.to(part.position,{y:part.position.y-1.5,duration:.65,delay:i*.045,ease:'bounce.out'});});
@@ -252,13 +214,14 @@ const CONFIG = {
     const onVisibility=()=>{active=!document.hidden&&canvas.getBoundingClientRect().bottom>0&&canvas.getBoundingClientRect().top<window.innerHeight;if(active&&!raf)raf=requestAnimationFrame(render);};
     document.addEventListener('visibilitychange',onVisibility);
     const resize=()=>{
-      const w=window.innerWidth,h=window.innerHeight;
+      const rect=canvas.parentElement.getBoundingClientRect();
+      const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
       renderer.setSize(w,h,false);
       const aspect=w/h,frustum=8;
       camera.left=-frustum*aspect/2;camera.right=frustum*aspect/2;camera.top=frustum/2;camera.bottom=-frustum/2;camera.updateProjectionMatrix();
     };
     window.addEventListener('resize',resize,{passive:true});
-    resizeObserver=new ResizeObserver(resize);resizeObserver.observe(document.documentElement);
+    resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
 
     const render=now=>{
       raf=0;if(disposed||!active)return;
