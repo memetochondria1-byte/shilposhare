@@ -6,3 +6,50 @@ body.ss3d-ready .visual:before{opacity:.55}
 .ss3d-fallback .visual .machine-svg{opacity:1;visibility:visible}
 @media(max-width:767px){#ss3d-canvas{opacity:.98}}
 @media(prefers-reduced-motion:reduce){#ss3d-canvas{opacity:.65}}
+
+/* Desktop: a reserved right-side machine stage. Page content never sits underneath it. */
+.ss-scene-rail{position:fixed;z-index:4;right:22px;top:50%;transform:translateY(-46%);width:clamp(260px,28vw,370px);height:min(70vh,620px);min-height:420px;overflow:hidden;isolation:isolate;pointer-events:none;border:1px solid rgba(217,119,87,.35);background:radial-gradient(ellipse at 50% 48%,rgba(217,119,87,.12),transparent 68%),linear-gradient(135deg,rgba(255,255,255,.035),transparent 60%);box-shadow:0 18px 60px rgba(0,0,0,.18)}
+.ss-scene-rail:before{content:"";position:absolute;inset:12px;border:1px solid rgba(217,119,87,.14);pointer-events:none}
+.ss-scene-rail-label{position:absolute;z-index:2;top:22px;left:22px;color:var(--orange);font:700 9px/1.4 "Space Grotesk",sans-serif;letter-spacing:1.6px}
+.ss-scene-rail #ss3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media(min-width:1100px){
+ main{padding-right:clamp(280px,30vw,410px)}
+ .hero{min-height:calc(100vh - 82px);display:block;padding-top:clamp(60px,9vh,110px)}
+ .hero .copy{max-width:780px}
+ .hero .visual{display:none}
+ .ss-problem-grid,.ss-revenue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ss-steps{grid-template-columns:1fr 32px 1fr 32px 1fr;gap:8px}
+}
+@media(max-width:1099px){.ss-scene-rail{display:none}}
+@media(max-width:767px){#ss3d-canvas{opacity:.98}.visual{min-height:340px!important;height:min(92vw,430px);padding:0;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){#ss3d-canvas{opacity:.65}.ss-scene-rail{box-shadow:none}}
+/* Theme control */
+.theme-toggle{border:1px solid rgba(244,241,236,.25);background:transparent;color:var(--paper);padding:8px 11px;font-size:11px;white-space:nowrap;transition:background .2s,border-color .2s}
+.theme-toggle:hover{border-color:var(--orange);color:var(--orange)}
+/* Landing light theme */
+html[data-theme="light"] body{background:#f4f1ec;color:#171716}
+html[data-theme="light"] body:before{background-image:linear-gradient(rgba(14,14,14,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(14,14,14,.055) 1px,transparent 1px)}
+html[data-theme="light"] .nav{background:rgba(244,241,236,.92);border-bottom-color:rgba(14,14,14,.13)}
+html[data-theme="light"] .nav-links,html[data-theme="light"] .lang{color:#625a54}
+html[data-theme="light"] .lang strong,html[data-theme="light"] .brand-name{color:#171716}
+html[data-theme="light"] .theme-toggle{color:#171716;border-color:rgba(14,14,14,.25)}
+html[data-theme="light"] .english,html[data-theme="light"] .trust{color:#625a54}
+html[data-theme="light"] .btn-outline{color:#171716;border-color:rgba(14,14,14,.35)}
+html[data-theme="light"] .search-card,html[data-theme="light"] .ss-card,html[data-theme="light"] .factory-card,html[data-theme="light"] .waitlist-form{background:#fff;color:#171716;border-color:rgba(14,14,14,.16)}
+html[data-theme="light"] .field label,html[data-theme="light"] .ss-card p,html[data-theme="light"] .ss-timeline-copy p,html[data-theme="light"] .ss-impact-point,html[data-theme="light"] .factory-meta,html[data-theme="light"] .factory-rate,html[data-theme="light"] .waitlist-form label{color:#625a54}
+html[data-theme="light"] .field select,html[data-theme="light"] .waitlist-form input{color:#171716}
+html[data-theme="light"] .field select option{background:#fff;color:#171716}
+html[data-theme="light"] .ss-section{border-top-color:rgba(14,14,14,.12)}
+html[data-theme="light"] .ss-solution{background:#e9e3dc;color:#171716}
+html[data-theme="light"] .ss-timeline:before{background:rgba(14,14,14,.2)}
+html[data-theme="light"] .ss-timeline-dot{background:#f4f1ec}
+html[data-theme="light"] .ss-pills span,html[data-theme="light"] .ss-compare-wrap,html[data-theme="light"] .ss-compare th,html[data-theme="light"] .ss-compare td{border-color:rgba(14,14,14,.16)}
+html[data-theme="light"] .ss-compare thead th{background:#e9e3dc;color:#625a54}
+html[data-theme="light"] .ss-compare tbody th{color:#625a54}
+html[data-theme="light"] .ss-compare th:last-child,html[data-theme="light"] .ss-compare td:last-child,html[data-theme="light"] .ss-sdg-badge,html[data-theme="light"] .ss-cta-band,html[data-theme="light"] .btn-primary,html[data-theme="light"] .search-btn{color:#171716}
+html[data-theme="light"] .ss-footer{background:#e9e3dc;color:#171716;border-top-color:rgba(14,14,14,.15)}
+html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-links{color:#625a54}
+html[data-theme="light"] .ss-faq details{border-color:rgba(14,14,14,.18)}
+html[data-theme="light"] .ss-faq details p{color:#625a54}
+html[data-theme="light"] .empty-state{color:#625a54}
+html[data-theme="light"] .ss-scene-rail{background:radial-gradient(ellipse at 50% 48%,rgba(217,119,87,.15),transparent 68%),linear-gradient(135deg,rgba(14,14,14,.035),transparent 60%);box-shadow:0 18px 60px rgba(14,14,14,.08)}
