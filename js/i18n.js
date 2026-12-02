@@ -5,6 +5,6 @@ export const messages={
 };
 let current="bn";
 export function language(){return current;}
-export function t(key){return messages[current]?.[key]||messages.bn[key]||key;}
+export function t(key){return messages[current]?.[key]??key;}
 export async function setLanguage(next){current=await api.setLanguage(next);document.documentElement.lang=current;document.dispatchEvent(new CustomEvent("ss:language",{detail:current}));return current;}
 export async function initI18n(){current=await api.getLanguage();document.documentElement.lang=current;return current;}
