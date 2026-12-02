@@ -14,14 +14,10 @@ const CONFIG = {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = window.matchMedia('(max-width: 767px)').matches;
   const sideRail = window.matchMedia('(min-width: 1100px)').matches;
-  let rail = null;
   if (sideRail) {
-    rail = document.createElement('aside');
-    rail.className = 'ss-scene-rail';
-    rail.setAttribute('aria-label', 'ShilpoShare animated machine illustrations');
-    rail.innerHTML = '<div class="ss-scene-rail-label">INDUSTRIAL PROCESS / 3D VIEW</div>';
-    document.body.append(rail);
-    rail.append(canvas);
+    canvas.classList.add('ss-scene-floating');
+    const main = document.querySelector('main');
+    if (main) main.append(canvas);
   }
   let renderer, scene, camera, raf = 0, disposed = false;
   let resizeObserver, scrollTimeline, raycaster, pointer = { x: 0, y: 0 };
@@ -41,8 +37,7 @@ const CONFIG = {
 
     renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !mobile, powerPreference: 'low-power' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? CONFIG.mobile.maxPixelRatio : 1.75));
-    const stage=canvas.parentElement;
-    const stageRect=stage.getBoundingClientRect();
+    const stageRect=canvas.getBoundingClientRect();
     renderer.setSize(Math.max(1,stageRect.width),Math.max(1,stageRect.height),false);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -250,14 +245,14 @@ const CONFIG = {
     const onVisibility=()=>{active=!document.hidden&&canvas.getBoundingClientRect().bottom>0&&canvas.getBoundingClientRect().top<window.innerHeight;if(active&&!raf)raf=requestAnimationFrame(render);};
     document.addEventListener('visibilitychange',onVisibility);
     const resize=()=>{
-      const rect=canvas.parentElement.getBoundingClientRect();
+      const rect=canvas.getBoundingClientRect();
       const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
       renderer.setSize(w,h,false);
       const aspect=w/h,frustum=sideRail?Math.max(8,8/aspect*.86):8;
       camera.left=-frustum*aspect/2;camera.right=frustum*aspect/2;camera.top=frustum/2;camera.bottom=-frustum/2;camera.updateProjectionMatrix();
     };
     window.addEventListener('resize',resize,{passive:true});
-    resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas.parentElement);
+    resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
 
     const render=now=>{
       raf=0;if(disposed||!active)return;
