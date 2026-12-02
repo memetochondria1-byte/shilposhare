@@ -119,3 +119,35 @@ html[data-theme="light"] .account-menu{background:#fff;color:#171716;border-colo
 html[data-theme="light"] .account-menu a{color:#171716}
 html[data-theme="light"] .account-menu a:hover{background:#f0ebe5}
 @media(max-width:700px){.app-nav .nav-right{gap:6px}.app-nav .theme-toggle{padding:7px 8px;font-size:10px}}
+
+
+/* Visible factory photography and machine cards */
+.factory-showcase{margin:58px 0 28px}
+.factory-showcase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.factory-showcase-heading .eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;color:var(--orange)}
+.factory-showcase-heading h2{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:9px 0;color:var(--paper)}
+.factory-showcase-heading p{color:var(--muted);font-size:13px;line-height:1.7;margin:0;max-width:600px}
+.factory-view-all{color:var(--orange);font-size:12px;font-weight:800;white-space:nowrap;padding-bottom:4px}
+.factory-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.factory-card{min-width:0;overflow:hidden;background:#171716;border:1px solid rgba(244,241,236,.16);transition:transform .2s,border-color .2s,box-shadow .2s}
+.factory-card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:5px 5px 0 rgba(217,119,87,.55)}
+.factory-image{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;background:#D8D2CA;margin:0}
+.factory-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.factory-card-details{padding:18px}
+.factory-card-top,.factory-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.factory-card-area{font-size:10px;color:#b5ada5;letter-spacing:.04em}
+.factory-card-rating{font-size:11px;color:var(--orange)}
+.factory-card h3{font-size:18px;line-height:1.35;color:var(--paper);margin:12px 0 8px}
+.factory-card p{font-size:12px;line-height:1.7;color:#aaa49d;margin:0 0 18px}
+.factory-card-bottom{border-top:1px solid rgba(244,241,236,.12);padding-top:13px;font-size:11px;color:#aaa49d}
+.factory-card-bottom a{color:var(--orange);font-weight:800}
+.factory-card-grid.compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.factory-card-grid:not(.compact){margin:28px 0}
+.machine-card .factory-card-details h3{margin-top:0}
+.machine-rate{display:block;color:var(--orange);font-size:14px;margin-top:12px}
+@media(max-width:760px){
+ .factory-showcase{margin:42px 0 20px}
+ .factory-showcase-heading{align-items:flex-start;flex-direction:column;gap:10px}
+ .factory-card-grid,.factory-card-grid.compact{grid-template-columns:1fr}
+ .factory-card-details{padding:16px}
+}
