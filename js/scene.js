@@ -8,7 +8,7 @@ const STORY=[
  const canvas=document.getElementById("ss3d-canvas");if(!canvas)return;
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const mobile=matchMedia("(max-width:767px)").matches;
- let scene=null,disposed=false,timeoutId=0;
+ let scene=null,disposed=false;
  const stage=document.createElement("div");stage.id="ss3d-stage";stage.setAttribute("aria-label","Interactive ShilpoShare 3D story");
  const hint=document.createElement("div");hint.className="ss3d-hint";hint.textContent="↔ ঘুরিয়ে দেখুন · Drag to rotate";
  const tooltip=document.createElement("div");tooltip.className="ss3d-stage-label";tooltip.textContent="SHARED FACTORY NETWORK";
@@ -19,18 +19,19 @@ const STORY=[
   if(svg){svg.classList.add("ss-machine-fallback");svg.style.opacity="1";svg.style.visibility="visible";svg.style.display="block";if(stage)stage.append(svg);}
   if(stage){stage.classList.add("is-fallback");}
  };
- const load=async()=>{
-  const lib=await import("./scene-lib.js");
-  return lib.mountScene(canvas,"hero-machine",{mobile});
+ const load=async(cancelled)=>{const lib=await import("./scene-lib.js");if(cancelled())throw new Error("3D load attempt cancelled");return lib.mountScene(canvas,"hero-machine",{mobile});};
+ const loadWithTimeout=async()=>{
+  let cancelled=false,timer=0;
+  try{return await Promise.race([load(()=>cancelled),new Promise((_,reject)=>{timer=setTimeout(()=>{cancelled=true;reject(new Error("3D boot timeout"));},6000);})]);}
+  finally{clearTimeout(timer);}
  };
  try{
   let loaded=false;
   for(let attempt=0;attempt<2&&!loaded;attempt++){
-   try{scene=await Promise.race([load(),new Promise((_,reject)=>setTimeout(()=>reject(new Error("3D boot timeout")),6000))]);loaded=true;}
+   try{scene=await loadWithTimeout();loaded=true;}
    catch(error){if(attempt===1)throw error;await new Promise(r=>setTimeout(r,250));}
   }
   if(disposed){scene?.dispose();return;}
-  clearTimeout(timeoutId);
   document.body.classList.add("ss3d-ready");
   if(reduced){
    const play=document.createElement("button");play.type="button";play.className="ss3d-play";play.textContent="▶ Play 3D";stage.append(play);
@@ -48,6 +49,7 @@ const STORY=[
     onEnter:transition,onEnterBack:transition,
     onUpdate:self=>scene.setProgress(self.progress)
    }});
+   });
   }else{
    const observer=new IntersectionObserver(entries=>{
     const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
