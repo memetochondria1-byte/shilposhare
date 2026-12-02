@@ -25,7 +25,7 @@ const CONFIG = {
     scene = new THREE.Scene();
     camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 100);
     camera.position.set(CONFIG.camera.x, CONFIG.camera.y, CONFIG.camera.z);
-    camera.zoom = CONFIG.camera.zoom / 10;
+    camera.zoom = CONFIG.camera.zoom / 100;
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
 
@@ -191,7 +191,12 @@ const CONFIG = {
     raycaster=new THREE.Raycaster();
     const interactive=[dialRing,sdg,finished];
     const hoverable=new Set(interactive);
-    const mouseMove=e=>{pointer.x=(e.clientX/window.innerWidth)*2-1;pointer.y=-(e.clientY/window.innerHeight)*2+1;};
+    const originalMaterials=new Map(interactive.map(object=>[object,object.material]));
+    const mouseMove=e=>{
+      pointer.x=(e.clientX/window.innerWidth)*2-1;
+      pointer.y=-(e.clientY/window.innerHeight)*2+1;
+      cursorLight.position.set(pointer.x*4,pointer.y*3,3);
+    };
     window.addEventListener('pointermove',mouseMove,{passive:true});
 
     await new Promise(resolve=>{const deadline=Date.now()+2200;const check=()=>{if((window.gsap&&window.ScrollTrigger)||Date.now()>deadline)resolve();else setTimeout(check,40);};check();});
@@ -269,7 +274,12 @@ const CONFIG = {
         if(!mobile){hero.rotation.y+=(pointer.x*CONFIG.motion.parallax-hero.rotation.y)*.025;hero.rotation.x+=(-pointer.y*CONFIG.motion.parallax-hero.rotation.x)*.025;}
         raycaster.setFromCamera(pointer,camera);
         const hit=raycaster.intersectObjects(interactive,false)[0];
-        hoveredObject=hit&&hoverable.has(hit.object)?hit.object:null;
+        const nextHover=hit&&hoverable.has(hit.object)?hit.object:null;
+        if(hoveredObject!==nextHover){
+          if(hoveredObject)hoveredObject.material=originalMaterials.get(hoveredObject);
+          hoveredObject=nextHover;
+          if(hoveredObject)hoveredObject.material=mats.orange;
+        }
       }
       renderer.render(scene,camera);
       if(!document.hidden&&active)raf=requestAnimationFrame(render);
