@@ -65,8 +65,7 @@ function buildPreset(scene,preset,mobile){
  }else if(preset==="sdg-gears"){
   addGear(root,-1,.15,0,.8,orange);addGear(root,.25,-.35,.1,.48,grey);
   const cube=add(makeBox(root,[1.35,1.35,1.35],[1.65,.3,0],orange,true));cube.userData.action="burst";
-  const canvas=document.createElement("canvas");canvas.width=256;canvas.height=256;const ctx=canvas.getContext("2d");ctx.fillStyle="#D97757";ctx.fillRect(0,0,256,256);ctx.fillStyle="#0E0E0E";ctx.font="bold 180px Arial";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("9",128,132);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(1.1,1.1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas)}));face.position.set(1.65,.3,.69);root.add(face);
+
  }else if(preset==="lock-shield"){
   makeBox(root,[1.5,1.15,.35],[0,-.25,0],grey);
   const arc=new THREE.Mesh(new THREE.TorusGeometry(.48,.13,8,24,Math.PI),mat(orange));arc.position.set(0,.45,0);root.add(arc);
