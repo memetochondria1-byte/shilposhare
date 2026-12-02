@@ -1,4 +1,4 @@
-@font-face{font-family:"Ador";src:url("../fonts/ador-regular.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
+@font-face{font-family:"Ador";src:url("../fonts/ador-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
 :root{
  --orange:#D97757;--orange-dark:#CC785C;--orange-light:#E8956F;--black:#0E0E0E;--ink:#1A1A1A;--paper:#F4F1EC;--grey-line:#2A2A2A;--white:#fff;--muted:#aaa49d;--line:rgba(244,241,236,.14);--max:1240px;
  --paper-muted:#625a54;--paper-soft:#e9e3dc;--paper-hover:#e7ded5;--paper-line:#c8beb5;--paper-input-line:#b9b1aa;--paper-contrast:#59534e;--footer-black:#090909;--footer-muted:#b8b2ac;--footer-link:#b8b1a9;--surface-white:#fff;--nav-muted:#c9c3bd;--font-sans:"Ador","Space Grotesk",system-ui,sans-serif;--font-mono:"Space Grotesk",ui-monospace,monospace;
