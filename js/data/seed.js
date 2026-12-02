@@ -1,4 +1,4 @@
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
 const image = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
 const places = [
   ["Mirpur","ঢাকা, মিরপুর"],["Gazipur","গাজীপুর"],["Narayanganj","নারায়ণগঞ্জ"]
