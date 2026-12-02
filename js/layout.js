@@ -18,7 +18,7 @@ export async function mountLayout(){
  right.append(lang,theme,cta,account,menu);inner.append(brand,nav,right);header.append(inner);
  const footer=el("footer",{class:"ss-footer"});
  const fInner=el("div",{class:"wrap ss-footer-inner"});
- const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand"},[el("img",{class:"footer-brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{text:"ShilpoShare"})]),el("small",{text:"কারখানার সক্ষমতা, সবার জন্য। · Factory capacity, within everyone's reach."})]);
+ const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand"},[el("img",{class:"footer-brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{text:"ShilpoShare"})]),el("small",{text:language()==="bn"?"কারখানার সক্ষমতা, সবার জন্য।":"Access the factory capacity you need."})]);
  const footerLinks=el("div",{class:"ss-footer-links"},[el("a",{href:"index.html",text:language()==="bn"?"হোম":"Home"}),el("a",{href:"#/factories",text:language()==="bn"?"কারখানা":"Factories"}),el("a",{href:"#/post-factory",text:language()==="bn"?"মালিক":"Owners"})]);
  const demo=el("div",{class:"footer-demo"},[el("span",{class:"demo-badge",text:"DEMO MODE"}),button("Reset demo data","ghost",{id:"resetDemo",class:"text-button"})]);
  fInner.append(brandBlock,footerLinks,demo);footer.append(fInner);
