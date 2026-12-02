@@ -19,7 +19,7 @@ const STORY=[
   if(svg){svg.classList.add("ss-machine-fallback");svg.style.opacity="1";svg.style.visibility="visible";svg.style.display="block";if(stage)stage.append(svg);}
   if(stage){stage.classList.add("is-fallback");}
  };
- const load=async(cancelled)=>{const lib=await import("./scene-lib.js?v=2");if(cancelled())throw new Error("3D load attempt cancelled");return lib.mountScene(canvas,"hero-machine",{mobile});};
+ const load=async(cancelled)=>{const lib=await import("./scene-lib.js?v=3");if(cancelled())throw new Error("3D load attempt cancelled");return lib.mountScene(canvas,"hero-machine",{mobile});};
  const loadWithTimeout=async()=>{
   let cancelled=false,timer=0;
   try{return await Promise.race([load(()=>cancelled),new Promise((_,reject)=>{timer=setTimeout(()=>{cancelled=true;reject(new Error("3D boot timeout"));},6000);})]);}
