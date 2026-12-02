@@ -15,7 +15,6 @@ const CONFIG = {
   const mobile = window.matchMedia('(max-width: 767px)').matches;
   let renderer, scene, camera, raf = 0, disposed = false;
   let resizeObserver, scrollTimeline, raycaster, pointer = { x: 0, y: 0 };
-  const disposables = [];
   const groups = {};
   const clockStart = performance.now();
 
@@ -42,13 +41,15 @@ const CONFIG = {
     const keyLight = new THREE.DirectionalLight(CONFIG.colors.paper, 1.1);
     keyLight.position.set(-5, 9, 7);
     scene.add(keyLight);
+    const cursorLight = new THREE.PointLight(CONFIG.colors.orange, mobile ? 0 : 0.7, 8);
+    cursorLight.position.set(0, 2, 3);
+    if (!mobile) scene.add(cursorLight);
 
     const mat = (color, extra = {}) => new THREE.MeshToonMaterial({ color, ...extra });
     const mats = {
       orange: mat(CONFIG.colors.orange), darkOrange: mat(CONFIG.colors.darkOrange),
       black: mat(CONFIG.colors.black), paper: mat(CONFIG.colors.paper),
-      grey: mat(CONFIG.colors.grey), line: new THREE.LineBasicMaterial({ color: CONFIG.colors.black }),
-      grid: new THREE.LineBasicMaterial({ color: CONFIG.colors.orange, transparent: true, opacity: 0.06 })
+      grey: mat(CONFIG.colors.grey)
     };
     const boxGeo = new THREE.BoxGeometry(1, 1, 1);
     const cylinderGeo = new THREE.CylinderGeometry(0.5, 0.5, 0.18, 12);
@@ -123,12 +124,10 @@ const CONFIG = {
     // How it works: five stations
     const how=makeGroup('how',[0,-.1,0]);
     const stationNames=['Listing','Booking','NDA','Production','Payment'];
-    const stations=[];
     stationNames.forEach((name,i)=>{
       const station=new THREE.Group();station.position.set((i-2)*1.45,0,0);how.add(station);
       makeBox(station,[.92,.65,.9],[0,0,0],i===0?mats.orange:mats.grey);
       makeBox(station,[.5,.18,.5],[0,.43,0],mats.black);
-      stations.push(station);
     });
     makeBox(how,[7,.16,1.15],[0,-.45,0],mats.black);
     const product=makeBox(how,[.42,.38,.42],[-2.8,-.08,.15],mats.orange);
@@ -183,6 +182,7 @@ const CONFIG = {
     const mouseMove=e=>{pointer.x=(e.clientX/window.innerWidth)*2-1;pointer.y=-(e.clientY/window.innerHeight)*2+1;};
     window.addEventListener('pointermove',mouseMove,{passive:true});
 
+    await new Promise(resolve=>{const deadline=Date.now()+2200;const check=()=>{if((window.gsap&&window.ScrollTrigger)||Date.now()>deadline)resolve();else setTimeout(check,40);};check();});
     const gsap=window.gsap,ScrollTrigger=window.ScrollTrigger;
     if(!reducedMotion&&gsap&&ScrollTrigger){
       gsap.registerPlugin(ScrollTrigger);
@@ -247,6 +247,7 @@ const CONFIG = {
       raf=0;if(disposed||!active)return;
       if(!reducedMotion){
         const t=(now-clockStart)/1000;
+        if(!mobile)cursorLight.position.set(pointer.x*4,pointer.y*2.5,3);
         dial.rotation.z=t*CONFIG.motion.gear;
         coins.position.y=-.1+Math.sin(t*CONFIG.motion.float)*.07;
         led.material=mats.orange;led.scale.setScalar(.85+Math.sin(t*4)*.2);
