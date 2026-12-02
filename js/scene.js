@@ -389,13 +389,15 @@ const CONFIG = {
     },{once:true});
   }catch(error){
     console.error('[ShilpoShare 3D] Scene could not start:', error);
+    document.body.classList.remove('ss3d-ready');
     document.body.classList.add('ss3d-fallback');
     canvas.remove();
     const fallback=document.querySelector('.hero .machine-svg');
-    const main=document.querySelector('main');
-    if(fallback&&main){
+    if(fallback){
       fallback.classList.add('ss-machine-fallback');
-      main.append(fallback);
+      fallback.style.opacity='1';
+      fallback.style.visibility='visible';
+      fallback.style.display='block';
     }
   }
 })();
