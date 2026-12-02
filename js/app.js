@@ -73,8 +73,8 @@ async function home(root){
 function stat(label,value){return el("div",{class:"stat-card"},[el("strong",{text:String(value)}),el("span",{text:label})]);}
 function simplePage(title,description){return root=>root.append(el("div",{class:"page-heading"},[el("span",{class:"eyebrow",text:"SHILPOSHARE"}),el("h1",{text:title}),el("p",{text:description})]),el("div",{class:"content-card"},[el("p",{text:"এই পেজটি পরবর্তী phase-এ চালু হবে। Demo data ও authentication foundation প্রস্তুত।"}),el("a",{href:"#/",text:"← Home"})]));}
 route("/",home);
-route("/login",renderLogin);
-route("/signup",renderSignup);
+route("/login",root=>{addAppScene(root,"hero-machine","app-scene auth-scene");renderLogin(root);});
+route("/signup",root=>{addAppScene(root,"hero-machine","app-scene auth-scene");renderSignup(root);});
 route("/factories",async root=>{
  const factories=await loadFactoryCards();
  root.append(el("div",{class:"page-heading"},[
@@ -82,7 +82,8 @@ route("/factories",async root=>{
   el("h1",{text:language()==="bn"?"কারখানা খুঁজুন":"Find a factory"}),
   el("p",{text:language()==="bn"?"আপনার পণ্যের জন্য উপযুক্ত মেশিন ও উৎপাদন স্পেস বেছে নিন।":"Find production spaces and machines for your next product."})
  ]));
- addAppScene(root,"factory-mini","app-scene factory-scene-strip");\n if(factories.length)root.append(factorySection(factories));
+ addAppScene(root,"factory-mini","app-scene factory-scene-strip");
+ if(factories.length)root.append(factorySection(factories));
  else root.append(el("div",{class:"content-card"},el("p",{text:language()==="bn"?"এখনো কোনো অনুমোদিত কারখানা নেই।":"No approved factories yet."})));
 });
 route("/factory/:id",async(root,p)=>{
@@ -93,7 +94,8 @@ route("/factory/:id",async(root,p)=>{
   el("h1",{text:factory.name}),
   el("p",{text:factory.descriptionBn&&language()==="bn"?factory.descriptionBn:factory.description||""})
  ]));
- root.append(factoryImg(factory.coverPhoto||factory.photos?.[0]||factory.machines?.[0]?.image,factory.name,{type:factory.machines?.[0]?.type,eager:true}));\n addAppScene(root,"factory-mini","app-scene factory-detail-scene");
+ root.append(factoryImg(factory.coverPhoto||factory.photos?.[0]||factory.machines?.[0]?.image,factory.name,{type:factory.machines?.[0]?.type,eager:true}));
+ addAppScene(root,"factory-mini","app-scene factory-detail-scene");
  if(factory.machines?.length)root.append(el("div",{class:"factory-card-grid"},factory.machines.map(m=>el("article",{class:"factory-card machine-card"},[
   factoryImg(m.image||"assets/factories/industrial-sewing.svg",m.type,{type:m.type}),
   el("div",{class:"factory-card-details"},[
@@ -114,6 +116,7 @@ async function boot(){
  document.querySelector("#languageToggle").addEventListener("click",async()=>{await setLanguage(language()==="bn"?"en":"bn");document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";window.dispatchEvent(new Event("hashchange"));await renderNavbar();});
  document.querySelector("#resetDemo").addEventListener("click",async()=>{if(!confirm("সব local demo data reset হবে। চালিয়ে যাবেন?"))return;await api.resetDemoData();await renderNavbar();toast("ডেমো ডেটা রিসেট হয়েছে।","success");navigate("/");});
  document.addEventListener("ss:language",()=>{document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";});
- window.addEventListener("hashchange",disposeAppScenes);window.addEventListener("pagehide",disposeAppScenes,{once:true});\n startRouter();window.addEventListener("hashchange",()=>renderNavbar());
+ window.addEventListener("hashchange",disposeAppScenes);window.addEventListener("pagehide",disposeAppScenes,{once:true});
+ startRouter();window.addEventListener("hashchange",()=>renderNavbar());
 }
 boot().catch(err=>{console.error(err);document.querySelector("#appView").textContent="App load failed: "+err.message;});
