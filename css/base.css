@@ -1,0 +1,47 @@
+@font-face{font-family:"Ador";src:url("../fonts/ador-regular.ttf") format("truetype");font-style:normal;font-weight:400 900;font-display:swap}
+:root{
+ --orange:#D97757;--orange-dark:#CC785C;--orange-light:#E8956F;--black:#0E0E0E;--ink:#1A1A1A;--paper:#F4F1EC;--grey-line:#2A2A2A;--white:#fff;--muted:#aaa49d;--line:rgba(244,241,236,.14);--max:1240px;
+ --font-sans:"Ador","Space Grotesk",system-ui,sans-serif;--font-mono:"Space Grotesk",ui-monospace,monospace;
+ --space-1:8px;--space-2:16px;--space-3:24px;--space-4:32px;--space-5:40px;--space-6:48px;--space-7:56px;--space-8:64px;
+ --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--border:2px solid var(--grey-line);--border-light:1px solid rgba(244,241,236,.16);--shadow-hard:4px 4px 0 var(--black);
+ --z-base:1;--z-sticky:10;--z-nav:30;--z-overlay:50;--z-toast:100;--ease:cubic-bezier(.2,.7,.2,1);--transition:150ms var(--ease);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font-sans);font-synthesis:weight style;text-rendering:optimizeLegibility}
+img,svg,video,canvas{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+::selection{background:var(--orange);color:var(--black)}
+h1,h2,h3,h4,h5,h6,p{margin-top:0}
+h1{font-size:clamp(2.25rem,5vw,4.5rem);line-height:1.15}
+h2{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.2}
+h3{font-size:clamp(1.35rem,2.5vw,2rem);line-height:1.25}
+h4{font-size:1.25rem;line-height:1.3}
+h5{font-size:1.1rem;line-height:1.35}
+h6{font-size:1rem;line-height:1.4}
+body,p,li,label,input,select,textarea{line-height:1.55}
+small,.small{font-size:.82rem;line-height:1.5}
+.container{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.btn{min-height:48px;padding:12px 20px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:2px solid var(--orange);border-radius:var(--radius-sm);background:var(--orange);color:var(--black);font-weight:700;text-decoration:none;transition:transform var(--transition),background var(--transition),border-color var(--transition),box-shadow var(--transition)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--orange)}
+.btn-primary{background:var(--orange);color:var(--black)}
+.btn-outline{background:transparent;color:var(--paper);border-color:var(--grey-line)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--paper)}
+.card{background:var(--paper);color:var(--ink);border:2px solid var(--black);border-radius:var(--radius-sm);box-shadow:var(--shadow-hard)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid currentColor;border-radius:2px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+input,select,textarea{width:100%;min-height:48px;padding:11px 14px;border:2px solid var(--grey-line);border-radius:var(--radius-sm);background:var(--paper);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:3px solid color-mix(in srgb,var(--orange) 25%,transparent);outline-offset:1px}
+.toast-host{position:fixed;right:16px;bottom:16px;z-index:var(--z-toast);display:grid;gap:8px}
+.toast{padding:13px 17px;background:var(--black);color:var(--paper);border:1px solid var(--orange);box-shadow:var(--shadow-hard)}
+.modal-backdrop{position:fixed;inset:0;z-index:var(--z-overlay);display:grid;place-items:center;padding:20px;background:#000b}
+.modal{width:min(560px,100%);max-height:min(85vh,800px);overflow:auto;padding:24px;background:var(--paper);color:var(--ink);border:2px solid var(--black);box-shadow:6px 6px 0 var(--orange)}
+.skeleton{background:linear-gradient(90deg,#292929 25%,#3b3b3b 37%,#292929 63%);background-size:400% 100%;animation:skeleton 1.3s ease infinite}
+@keyframes skeleton{to{background-position:-100% 0}}
+.grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+@media(max-width:700px){.container{width:min(100% - 32px,var(--max))}.grid-12{grid-template-columns:1fr;gap:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
