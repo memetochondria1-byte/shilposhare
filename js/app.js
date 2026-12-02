@@ -10,7 +10,7 @@ function disposeAppScenes(){appRouteGeneration++;for(const scene of appScenes){t
 function addAppScene(root,preset="hero-machine",className="app-scene"){
  const wrap=el("div",{class:className});const canvas=document.createElement("canvas");canvas.setAttribute("aria-label","Interactive 3D factory illustration");canvas.className="app-scene-canvas";wrap.append(canvas);root.append(wrap);
  const generation=appRouteGeneration;let cancelled=false,timeout=0;
- const load=import("./scene-lib.js").then(({mountScene})=>{if(cancelled||generation!==appRouteGeneration)return;const instance=mountScene(canvas,preset);if(cancelled||generation!==appRouteGeneration){instance.dispose();return;}appScenes.add(instance);});
+ const load=import("./scene-lib.js?v=2").then(({mountScene})=>{if(cancelled||generation!==appRouteGeneration)return;const instance=mountScene(canvas,preset);if(cancelled||generation!==appRouteGeneration){instance.dispose();return;}appScenes.add(instance);});
  Promise.race([load,new Promise((_,reject)=>{timeout=setTimeout(()=>reject(new Error("3D startup timeout")),6000);})]).catch(error=>{cancelled=true;if(generation!==appRouteGeneration)return;console.warn("[ShilpoShare app 3D]",error);const img=document.createElement("img");img.src="assets/factories/sewing-line.svg";img.alt="Isometric factory machine";wrap.replaceChildren(img);}).finally(()=>clearTimeout(timeout));
  return wrap;
 }
