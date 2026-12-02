@@ -166,3 +166,11 @@ html[data-theme="light"] .account-menu a:hover{background:#f0ebe5}
 .booking-scene{min-height:250px}
 .app-scene .ss3d-tooltip{position:absolute;top:12px;right:14px;padding:7px 10px;background:#F4F1EC;color:#0E0E0E;border-left:3px solid #D97757;font-size:11px;font-weight:700}
 @media(max-width:760px){.app-scene{min-height:220px;margin:16px 0 22px}.app-scene-canvas{min-height:220px}.app-home-scene{min-height:260px}}
+
+@media(min-width:900px){
+ .app-view:has(.auth-scene){display:grid;grid-template-columns:minmax(220px,.9fr) minmax(320px,1fr);align-items:center;column-gap:32px}
+ .app-view:has(.auth-scene) .auth-scene{grid-column:1;grid-row:1}
+ .app-view:has(.auth-scene) .auth-form{grid-column:2;grid-row:1}
+}
+@media(max-width:899px){.app-view:has(.auth-scene){display:flex;flex-direction:column}.app-view:has(.auth-scene) .auth-scene{width:100%}}
+.factory-detail-scene:before{content:"3D দেখুন · Drag to rotate";position:absolute;z-index:2;top:12px;left:14px;color:#D97757;font-size:11px;font-weight:800;pointer-events:none}
