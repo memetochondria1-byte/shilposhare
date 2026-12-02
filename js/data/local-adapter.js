@@ -22,7 +22,7 @@ export async function init(){
   await openDB();
   const marker=await get("meta","seed-version");
   if(!marker || marker.value!==SEED_VERSION){
-    for(const u of DEMO_USERS){const old=(await all("users")).find(x=>x.email===u.email);if(!old)await put("users",u);}
+    for(const u of DEMO_USERS){const old=(await all("users")).find(x=>x.email===u.email);if(!old||!old.passwordHash)await put("users",u);}
     const existing=await all("factories");
     if(!existing.length){for(const f of makeSeedFactories()){const {machines,...factory}=f;await put("factories",factory);for(const m of machines)await put("machines",m);}}
     await put("meta",{id:"seed-version",value:SEED_VERSION});
