@@ -13,6 +13,16 @@ const CONFIG = {
   if (!canvas) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = window.matchMedia('(max-width: 767px)').matches;
+  const sideRail = window.matchMedia('(min-width: 1100px)').matches;
+  let rail = null;
+  if (sideRail) {
+    rail = document.createElement('aside');
+    rail.className = 'ss-scene-rail';
+    rail.setAttribute('aria-label', 'ShilpoShare animated machine illustrations');
+    rail.innerHTML = '<div class="ss-scene-rail-label">INDUSTRIAL PROCESS / 3D VIEW</div>';
+    document.body.append(rail);
+    rail.append(canvas);
+  }
   let renderer, scene, camera, raf = 0, disposed = false;
   let resizeObserver, scrollTimeline, raycaster, pointer = { x: 0, y: 0 };
   const groups = {};
@@ -78,7 +88,7 @@ const CONFIG = {
     grid.material.transparent = true; grid.material.opacity = 0.06; scene.add(grid);
 
     // Hero machine assembly
-    const hero = makeGroup('hero', [2.5, 0, 0]);
+    const hero = makeGroup('hero', [sideRail ? -1.25 : 2.5, 0, 0]);
     makeBox(hero,[3.5,.55,2.5],[0,-.55,0],mats.black);
     makeBox(hero,[2.65,1.55,1.9],[0,.45,0],mats.grey);
     makeBox(hero,[2.85,.22,2.1],[0,1.35,0],mats.darkOrange);
@@ -187,7 +197,31 @@ const CONFIG = {
     }
 
     const storyNames=['hero','problem','solution','how','comparison','revenue','impact','trust','finale'];
+    const setScene = name => {
+      storyNames.forEach(key => { groups[key].visible = key === name; });
+      if (sideRail && name === 'hero') chart.visible = false;
+      if (sideRail && name === 'how') groups.how.scale.setScalar(.86);
+      else groups.how.scale.setScalar(1);
+    };
     storyNames.forEach(name=>{groups[name].visible=name==='hero';});
+    if (sideRail) {
+      setScene('hero');
+      const sectionScenes = new Map([
+        ['problem','problem'],['solution','solution'],['how','how'],
+        ['comparison','comparison'],['revenue','revenue'],['impact','impact'],
+        ['faq','trust'],['owners','finale']
+      ]);
+      const sceneObserver = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting)
+          .sort((a,b) => b.intersectionRatio-a.intersectionRatio)[0];
+        if (visible) setScene(sectionScenes.get(visible.target.id));
+      }, {rootMargin:'-36% 0px -42% 0px',threshold:[0,.15,.35,.6]});
+      sectionScenes.forEach((sceneName,id) => {
+        const section = document.getElementById(id);
+        if (section) sceneObserver.observe(section);
+      });
+      window.addEventListener('pagehide',()=>sceneObserver.disconnect(),{once:true});
+    }
     if(mobile){chart.visible=false;coins.visible=false;particles.splice(8);}
 
     raycaster=new THREE.Raycaster();
@@ -201,7 +235,7 @@ const CONFIG = {
     };
     window.addEventListener('pointermove',mouseMove,{passive:true});
 
-    // Keep the animated industrial scene in the hero's dedicated visual area.\n    // Scroll-driven section swaps are intentionally disabled to prevent overlap with page copy.\n    groups.hero.visible=true;\n\n    // Assemble the hero from a compact initial pose.
+    // Assemble the hero from a compact initial pose.
     if(!reducedMotion&&window.gsap){
       const parts=hero.children.filter(child=>child.isMesh||child.isGroup);
       parts.forEach((part,i)=>{part.position.y+=1.5;window.gsap.to(part.position,{y:part.position.y-1.5,duration:.65,delay:i*.045,ease:'bounce.out'});});
@@ -219,7 +253,7 @@ const CONFIG = {
       const rect=canvas.parentElement.getBoundingClientRect();
       const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
       renderer.setSize(w,h,false);
-      const aspect=w/h,frustum=8;
+      const aspect=w/h,frustum=sideRail?Math.max(8,8/aspect*.86):8;
       camera.left=-frustum*aspect/2;camera.right=frustum*aspect/2;camera.top=frustum/2;camera.bottom=-frustum/2;camera.updateProjectionMatrix();
     };
     window.addEventListener('resize',resize,{passive:true});
