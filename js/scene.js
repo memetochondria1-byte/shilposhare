@@ -2,7 +2,7 @@
 const STORY=[
  ["hero-machine","top"],["problem-split","problem"],["connected-cable","solution"],
  ["conveyor-stations","how"],["coin-towers","comparison"],["revenue-streams","revenue"],
- ["sdg-gears","impact"],["lock-shield","faq"],["booking-ticket","owners"]
+ ["sdg-gears","impact"],["lock-shield","faq"],["final-product","owners"]
 ];
 (async()=>{
  const canvas=document.getElementById("ss3d-canvas");if(!canvas)return;
