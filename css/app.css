@@ -92,3 +92,30 @@
 .ss-footer-brand{display:flex;align-items:center;gap:12px}
 .footer-brand-logo{height:40px;width:auto;max-width:32px;object-fit:contain}
 @media(max-width:700px){.app-nav .brand-logo{height:38px;max-width:31px}.footer-brand-logo{height:36px;max-width:28px}}
+
+/* Light theme for the demo application */
+.theme-toggle{border:1px solid var(--grey-line);background:transparent;color:var(--paper);padding:8px 11px;font-size:11px;white-space:nowrap;cursor:pointer}
+.theme-toggle:hover{border-color:var(--orange);color:var(--orange)}
+html[data-theme="light"] .app-page{background:#f4f1ec;color:#171716;background-image:linear-gradient(rgba(14,14,14,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(14,14,14,.045) 1px,transparent 1px)}
+html[data-theme="light"] .app-page:before{border-color:rgba(14,14,14,.1)}
+html[data-theme="light"] .app-nav{background:rgba(244,241,236,.94);border-bottom-color:rgba(14,14,14,.14)}
+html[data-theme="light"] .app-nav .brand,html[data-theme="light"] .app-nav .nav-links a,html[data-theme="light"] .app-nav .lang-toggle,html[data-theme="light"] .app-nav .menu,html[data-theme="light"] .account-nav>a{color:#171716}
+html[data-theme="light"] .app-nav .nav-links a{color:#625a54}
+html[data-theme="light"] .app-nav .nav-links a:hover,html[data-theme="light"] .app-nav .nav-links a.active{color:#b85d43}
+html[data-theme="light"] .app-nav .lang-toggle,html[data-theme="light"] .theme-toggle{border-color:rgba(14,14,14,.25);color:#171716}
+html[data-theme="light"] .app-view>.page-heading{border-bottom-color:rgba(14,14,14,.2)}
+html[data-theme="light"] .app-view .page-heading h1,html[data-theme="light"] .app-view h1{color:#171716}
+html[data-theme="light"] .app-view .page-heading p,html[data-theme="light"] .app-view>.muted,html[data-theme="light"] .muted{color:#625a54}
+html[data-theme="light"] .hero-panel,html[data-theme="light"] .stat-card,html[data-theme="light"] .content-card,html[data-theme="light"] .auth-form{background:#fff;color:#171716;border-color:#171716}
+html[data-theme="light"] .hero-panel h1,html[data-theme="light"] .auth-form h1{color:#171716}
+html[data-theme="light"] .hero-panel p,html[data-theme="light"] .stat-card span{color:#625a54}
+html[data-theme="light"] .auth-form .field input,html[data-theme="light"] .auth-form .field select{background:#fff;color:#171716;border-color:#c8beb5}
+html[data-theme="light"] .demo-login{background:#f0ebe5;border-color:#d6cec6}
+html[data-theme="light"] .demo-login p{color:#625a54}
+html[data-theme="light"] .demo-login .btn{color:#171716}
+html[data-theme="light"] .ss-footer{background:#e9e3dc;color:#171716;border-top-color:rgba(14,14,14,.15)}
+html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-links{color:#625a54}
+html[data-theme="light"] .account-menu{background:#fff;color:#171716;border-color:#171716}
+html[data-theme="light"] .account-menu a{color:#171716}
+html[data-theme="light"] .account-menu a:hover{background:#f0ebe5}
+@media(max-width:700px){.app-nav .nav-right{gap:6px}.app-nav .theme-toggle{padding:7px 8px;font-size:10px}}
