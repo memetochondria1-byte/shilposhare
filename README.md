@@ -1,7 +1,7 @@
 # ShilpoShare
 
 **শিল্পশেয়ার — কারখানা ছাড়াই নিজের ব্র্যান্ড তৈরি করুন।**  
-Rent factory machines and workspace by the hour or day to make products for your own brand.
+Rent factory machines and workspace by the hour or day. Make products for your own brand without owning a factory.
 
 **Live:** https://memetochondria1-byte.github.io/shilposhare/
 
@@ -19,7 +19,7 @@ Open http://localhost:8000 in your browser.
 
 ## Demo mode
 
-Open `app.html` (or visit `https://memetochondria1-byte.github.io/shilposhare/app.html`) to use the browser-only demo app. The first visit seeds 12 sample factories and their machines into IndexedDB. Demo accounts:
+Open `app.html` (or visit `https://memetochondria1-byte.github.io/shilposhare/app.html`) to explore the browser-based demo app. On first visit, the app adds 12 sample factories and their machines to IndexedDB. Demo accounts:
 
 | Role | Email | Password |
 |---|---|---|
