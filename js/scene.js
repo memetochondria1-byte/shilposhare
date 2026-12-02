@@ -25,7 +25,7 @@ const CONFIG = {
   const clockStart = performance.now();
 
   try {
-    const THREE = await import('three');
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
     if (disposed) return;
 
     scene = new THREE.Scene();
@@ -388,8 +388,14 @@ const CONFIG = {
       window.removeEventListener('pointermove',mouseMove);window.removeEventListener('resize',resize);document.removeEventListener('visibilitychange',onVisibility);
     },{once:true});
   }catch(error){
+    console.error('[ShilpoShare 3D] Scene could not start:', error);
     document.body.classList.add('ss3d-fallback');
     canvas.remove();
-    // Keep the existing SVG illustration visible when WebGL is unavailable.
+    const fallback=document.querySelector('.hero .machine-svg');
+    const main=document.querySelector('main');
+    if(fallback&&main){
+      fallback.classList.add('ss-machine-fallback');
+      main.append(fallback);
+    }
   }
 })();
