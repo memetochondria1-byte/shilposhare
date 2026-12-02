@@ -5,7 +5,7 @@ export async function mountLayout(){
  const oldHeader=document.querySelector("#sharedHeader"),oldFooter=document.querySelector("#sharedFooter");
  const header=el("header",{class:"nav app-nav"});
  const inner=el("div",{class:"wrap nav-inner"});
- const brand=el("a",{class:"brand",href:"index.html","aria-label":"ShilpoShare home"},[el("span",{class:"brand-mark",text:"SS"}),el("span",{class:"brand-name",text:"ShilpoShare"})]);
+ const brand=el("a",{class:"brand",href:"index.html","aria-label":"ShilpoShare home"},[el("img",{class:"brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{class:"brand-name",text:"ShilpoShare"})]);
  const nav=el("nav",{class:"nav-links",id:"navLinks","aria-label":"Main navigation"});
  const links=[["/","হোম","Home"],["/factories",t("factories"),"Factories"],["/post-factory","কারখানা তালিকাভুক্ত করুন","List your factory"]];
  links.forEach(([href,bn,en])=>nav.append(el("a",{"data-route":"","href:"#"+href,"data-bn":bn,"data-en":en,text:language()==="bn"?bn:en})));
@@ -17,7 +17,7 @@ export async function mountLayout(){
  right.append(lang,cta,account,menu);inner.append(brand,nav,right);header.append(inner);
  const footer=el("footer",{class:"ss-footer"});
  const fInner=el("div",{class:"wrap ss-footer-inner"});
- const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand",text:"ShilpoShare"}),el("small",{text:"কারখানার সক্ষমতা, সবার জন্য। · Factory capacity, within everyone's reach."})]);
+ const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand"},[el("img",{class:"footer-brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{text:"ShilpoShare"})]),el("small",{text:"কারখানার সক্ষমতা, সবার জন্য। · Factory capacity, within everyone's reach."})]);
  const footerLinks=el("div",{class:"ss-footer-links"},[el("a",{href:"index.html",text:"হোম · Home"}),el("a",{href:"#/factories",text:"কারখানা · Factories"}),el("a",{href:"#/post-factory",text:"মালিক · Owners"})]);
  const demo=el("div",{class:"footer-demo"},[el("span",{class:"demo-badge",text:"DEMO MODE"}),button("Reset demo data","ghost",{id:"resetDemo",class:"text-button"})]);
  fInner.append(brandBlock,footerLinks,demo);footer.append(fInner);
