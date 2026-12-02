@@ -9,3 +9,5 @@ body.ss3d-ready .visual:before{opacity:.45}
 .ss3d-fallback .machine-svg{opacity:1;visibility:visible}
 @media(max-width:767px){#ss3d-canvas{opacity:.82}}
 @media(prefers-reduced-motion:reduce){#ss3d-canvas{opacity:.55}}
+
+body.ss3d-ready > .ss-footer{position:relative;z-index:1}
