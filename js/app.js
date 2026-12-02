@@ -26,11 +26,11 @@ function factoryCard(factory){
  const photo=factoryImg(image,{bn:factory.name,en:factory.name},{type:firstMachine?.type||factory.area});
  const details=el("div",{class:"factory-card-details"},[
   el("div",{class:"factory-card-top"},[
-   el("span",{class:"factory-card-area",text:factory.area||"Bangladesh"}),
+   el("span",{class:"factory-card-area",text:bn?(factory.areaBn||factory.area||"বাংলাদেশ"):(factory.area||"Bangladesh")}),
    el("span",{class:"factory-card-rating",text:"★ "+Number(factory.rating||4.8).toFixed(1)})
   ]),
   el("h3",{text:factory.name}),
-  el("p",{text:factory.descriptionBn&&bn?factory.descriptionBn:(factory.description||"Shared production space for growing brands.")}),
+  el("p",{text:factory.descriptionBn&&bn?factory.descriptionBn:(factory.description||(bn?"উদ্যোক্তাদের জন্য উৎপাদনের জায়গা।":"Shared production space for growing brands."))}),
   el("div",{class:"factory-card-bottom"},[
    el("span",{text:(factory.machines?.length||0)+" "+(bn?"টি মেশিন":"machines")}),
    el("a",{href:"#/factory/"+encodeURIComponent(factory.id),text:bn?"বিস্তারিত দেখুন ↗":"View details ↗"})
@@ -101,7 +101,7 @@ route("/factory/:id",async(root,p)=>{
   factoryImg(m.image||"assets/factories/industrial-sewing.svg",m.type,{type:m.type}),
   el("div",{class:"factory-card-details"},[
    el("h3",{text:language()==="bn"?(m.typeBn||m.type):m.type}),
-   el("p",{text:m.specs||"Well-maintained production equipment"}),
+   el("p",{text:language()==="bn"?(m.specsBn||"নিয়মিত রক্ষণাবেক্ষণ করা মেশিন"):(m.specs||"Well-maintained production equipment")}),
    el("strong",{class:"machine-rate",text:"৳"+m.hourlyRate+" / "+(language()==="bn"?"ঘণ্টা":"hour")})
   ])
  ]))));
