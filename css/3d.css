@@ -149,6 +149,7 @@ body.ss3d-fallback .ss-machine-fallback [class*="gear"],body.ss3d-fallback .ss-m
 @keyframes ss-gear-turn{to{transform:rotate(360deg)}}
 @media(max-width:1099px){#ss3d-stage{right:0;width:52vw;height:56vh;top:22vh;opacity:.9}}
 @media(max-width:767px){
+ .ss3d-hint{display:none!important}
  #ss3d-stage{top:auto;bottom:3vh;left:0;right:0;width:100vw;height:34vh;max-height:310px;opacity:.94;background:radial-gradient(ellipse at center,rgba(217,119,87,.12),transparent 70%);-webkit-mask-image:none;mask-image:none}
  .ss3d-hint{position:absolute;z-index:2;bottom:4%;left:50%;transform:translateX(-50%);font-size:22px;line-height:1;color:rgba(244,241,236,.76);pointer-events:none;text-shadow:0 2px 8px #0E0E0E;transition:opacity .45s ease}.ss3d-hint.is-hidden{opacity:0}
 }
