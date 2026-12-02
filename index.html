@@ -23,6 +23,92 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opac
 @media(max-width:760px){.wrap{width:min(100% - 36px,var(--max))}.nav{height:70px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-links a{font-size:13px}.menu{display:block}.nav-cta{padding:10px 12px;font-size:10px}.brand-mark{width:36px;height:36px}.brand-name{font-size:14px}.nav-right{gap:10px}.hero{min-height:auto;grid-template-columns:1fr;padding:54px 0 40px;gap:18px}.sdg{margin-bottom:20px;font-size:9px}h1{font-size:clamp(39px,10vw,56px);letter-spacing:-1.8px;line-height:1.18;margin-bottom:16px}.english{font-size:15px;margin-bottom:22px}.actions{display:grid;grid-template-columns:1fr}.actions a{justify-content:center}.trust{gap:10px 15px;font-size:10px;margin-top:20px}.search-card{margin-top:24px;grid-template-columns:1fr 1fr;padding:8px}.field{border-right:0;border-bottom:1px solid var(--line);padding:8px}.field:nth-child(2){border-bottom:1px solid var(--line)}.search-btn{min-height:44px;grid-column:1/-1}.visual{min-height:0;padding:0 0 10px;margin-top:4px}.machine-svg{max-width:540px;width:108%}.blueprint-note{font-size:7px}.note-a{top:8%;right:0}.note-b{bottom:10%}.stats{grid-template-columns:1fr 1fr;padding:24px 0;row-gap:22px}.stat{padding:0 14px;border-right:1px solid var(--line)}.stat:nth-child(2){border:0}.stat:first-child{padding-left:0}.stat:nth-child(3){padding-left:0}.stat strong{font-size:27px}.stat:first-child strong{font-size:22px}.stat span{font-size:10px}.ticker{font-size:11px;padding:12px 0}}
 @media(max-width:390px){.nav-cta{display:none}.wrap{width:calc(100% - 28px)}.lang{font-size:11px}h1{font-size:39px}.search-card{gap:2px}.field select{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{animation:none;opacity:1}}
+
+/* SHILPOSHARE — extended landing sections */
+.ss-section{padding:104px 0;border-top:1px solid rgba(244,241,236,.1);position:relative}
+.ss-kicker{display:flex;align-items:center;gap:10px;color:var(--orange);font:700 10px/1.4 "Space Grotesk",sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.ss-kicker:before{content:"";width:26px;height:2px;background:var(--orange)}
+.ss-heading{font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 16px;max-width:780px}
+.ss-heading span{color:var(--orange)}
+.ss-sub{max-width:650px;color:#a9a39c;font-size:14px;line-height:1.9;margin:0 0 44px}
+.ss-problem-pair{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;gap:18px;margin:42px 0 58px}
+.ss-person{background:var(--paper);color:var(--black);padding:30px;min-height:190px;border:1px solid #000;box-shadow:8px 8px 0 var(--orange);position:relative}
+.ss-person small{font:700 10px "Space Grotesk",sans-serif;letter-spacing:1.4px;color:#777}
+.ss-person h3{font-size:25px;margin:15px 0 9px;line-height:1.25}
+.ss-person p{font-size:12px;line-height:1.8;color:#555;margin:0;max-width:340px}
+.ss-connector{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#ef766a;text-align:center;font-size:12px;font-weight:800}
+.ss-connector .line{width:100%;height:2px;border-top:2px dashed #ef766a;position:relative}
+.ss-connector .line:before,.ss-connector .line:after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#ef766a}
+.ss-connector .line:before{left:0}.ss-connector .line:after{right:0}
+.ss-problem-grid,.ss-revenue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ss-card{border:1px solid rgba(244,241,236,.18);background:#171716;padding:26px;min-height:230px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.ss-card:hover{transform:translate(-5px,-5px);box-shadow:7px 7px 0 var(--black),10px 10px 0 var(--orange);border-color:var(--orange)}
+.ss-icon{width:72px;height:68px;margin-bottom:22px;display:block}
+.ss-card h3{font-size:19px;margin:0 0 10px;line-height:1.4}
+.ss-card p{font-size:12px;line-height:1.9;color:#aaa49d;margin:0}
+.ss-solution{background:var(--paper);color:var(--black);padding:86px 0}
+.ss-solution .ss-kicker{color:#a44f35}.ss-solution .ss-kicker:before{background:#a44f35}
+.ss-solution .ss-sub{color:#68615b}
+.ss-steps{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:center;gap:12px;margin-top:42px}
+.ss-step{min-height:190px;border:1px solid rgba(14,14,14,.25);padding:24px;position:relative;background:rgba(255,255,255,.35)}
+.ss-step .num{font:800 clamp(42px,5vw,66px)/1 "Space Grotesk",sans-serif;color:var(--orange);letter-spacing:-4px;display:block;margin-bottom:26px}
+.ss-step h3{font-size:19px;line-height:1.5;margin:0;max-width:230px}
+.ss-step-arrow{font-size:30px;color:var(--orange);text-align:center;font-weight:800}
+.ss-timeline{max-width:850px;margin:48px auto 0;position:relative}
+.ss-timeline:before{content:"";position:absolute;left:27px;top:18px;bottom:18px;width:1px;background:rgba(244,241,236,.25)}
+.ss-timeline-item{display:grid;grid-template-columns:56px 1fr;gap:22px;position:relative;padding:0 0 30px}
+.ss-timeline-item:last-child{padding-bottom:0}
+.ss-timeline-dot{width:56px;height:56px;border:1px solid var(--orange);background:var(--black);color:var(--orange);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;z-index:1}
+.ss-timeline-copy{padding:8px 0 0}
+.ss-timeline-copy h3{font-size:19px;margin:0 0 7px}
+.ss-timeline-copy p{font-size:12px;line-height:1.9;color:#a9a39c;margin:0;max-width:650px}
+.ss-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ss-pills span{border:1px solid rgba(244,241,236,.25);padding:6px 10px;font-size:10px;color:var(--orange)}
+.ss-compare-wrap{overflow-x:auto;margin-top:38px;border:1px solid rgba(244,241,236,.18)}
+.ss-compare{width:100%;min-width:620px;border-collapse:collapse;text-align:left}
+.ss-compare th,.ss-compare td{padding:19px 22px;border-bottom:1px solid rgba(244,241,236,.12);font-size:13px}
+.ss-compare thead th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#aaa49d;background:#171716}
+.ss-compare th:last-child,.ss-compare td:last-child{background:var(--orange);color:var(--black);font-weight:800}
+.ss-compare tbody th{font-size:12px;color:#aaa49d;font-weight:600}
+.ss-compare tbody tr:last-child th,.ss-compare tbody tr:last-child td{border-bottom:0}
+.ss-revenue-grid{margin-top:40px}
+.ss-revenue-card{background:var(--paper);color:var(--black);padding:28px;min-height:225px;box-shadow:6px 6px 0 var(--orange)}
+.ss-revenue-card .metric{font:800 clamp(28px,4vw,42px)/1.1 "Space Grotesk",sans-serif;color:#b85d43;letter-spacing:-1.5px;margin:18px 0}
+.ss-revenue-card h3{font-size:17px;margin:0}
+.ss-revenue-card p{font-size:12px;line-height:1.8;color:#5f5a55;margin:10px 0 0}
+.ss-impact{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.ss-sdg-badge{background:var(--orange);color:var(--black);padding:28px;display:flex;align-items:center;gap:20px;box-shadow:8px 8px 0 var(--paper);max-width:400px}
+.ss-sdg-badge strong{font:800 42px/1 "Space Grotesk",sans-serif}
+.ss-sdg-badge span{font-size:12px;font-weight:800;line-height:1.6}
+.ss-impact-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.ss-impact-point{border-top:1px solid rgba(244,241,236,.22);padding:14px 0;font-size:12px;color:#c5beb6;line-height:1.8}
+.ss-faq{max-width:900px;margin:40px auto 0}
+.ss-faq details{border-top:1px solid rgba(244,241,236,.2);padding:22px 0}
+.ss-faq details:last-child{border-bottom:1px solid rgba(244,241,236,.2)}
+.ss-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:17px;font-weight:700}
+.ss-faq summary::-webkit-details-marker{display:none}
+.ss-faq summary:after{content:"+";font:400 27px "Space Grotesk",sans-serif;color:var(--orange)}
+.ss-faq details[open] summary:after{content:"−"}
+.ss-faq details p{max-width:760px;color:#aaa49d;font-size:13px;line-height:2;margin:18px 40px 0 0}
+.ss-faq .faq-tag{display:inline-block;margin-top:12px;color:var(--orange);font-size:10px;border:1px solid rgba(217,119,87,.5);padding:6px 9px}
+.ss-cta-band{background:var(--orange);color:var(--black);padding:76px 0}
+.ss-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.ss-cta-band h2{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.7px;margin:0;max-width:700px}
+.ss-cta-band p{font-size:13px;line-height:1.8;max-width:540px;margin:16px 0 0}
+.ss-cta-link{display:inline-flex;align-items:center;gap:22px;background:var(--black);color:var(--paper);padding:17px 22px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid var(--black);transition:transform .2s,box-shadow .2s}
+.ss-cta-link:hover{transform:translate(-4px,-4px);box-shadow:5px 5px 0 var(--paper)}
+.ss-footer{padding:38px 0;background:#090909;border-top:1px solid rgba(244,241,236,.12)}
+.ss-footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.ss-footer-brand{font-weight:900;font-size:18px;letter-spacing:-.5px}
+.ss-footer-brand span{color:var(--orange)}
+.ss-footer small{color:#888;font-size:10px;line-height:1.8}
+.ss-footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#b8b1a9}
+.ss-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ss-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.ss-problem-pair{grid-template-columns:1fr;gap:18px}.ss-connector{min-height:52px}.ss-connector .line{width:2px;height:42px;border-top:0;border-left:2px dashed #ef766a}.ss-connector .line:before{left:-5px;top:0}.ss-connector .line:after{right:auto;left:-5px;top:auto;bottom:0}.ss-problem-grid,.ss-revenue-grid{grid-template-columns:1fr 1fr}.ss-steps{grid-template-columns:1fr;gap:10px}.ss-step{min-height:0}.ss-step-arrow{transform:rotate(90deg);font-size:26px}.ss-impact{grid-template-columns:1fr}.ss-cta-inner{align-items:flex-start;flex-direction:column}.ss-cta-link{width:100%;justify-content:space-between}}
+@media(max-width:560px){.ss-section{padding:70px 0}.ss-solution{padding:70px 0}.ss-problem-grid,.ss-revenue-grid{grid-template-columns:1fr}.ss-card{min-height:0}.ss-person{padding:24px}.ss-impact-points{grid-template-columns:1fr}.ss-timeline{margin-top:35px}.ss-timeline-item{grid-template-columns:46px 1fr;gap:15px}.ss-timeline-dot{width:46px;height:46px}.ss-timeline:before{left:22px}.ss-timeline-copy h3{font-size:17px}.ss-faq summary{font-size:15px}.ss-cta-band{padding:60px 0}.ss-footer-inner{align-items:flex-start;flex-direction:column}.ss-footer-links{gap:12px}.ss-sdg-badge{padding:20px}.ss-sdg-badge strong{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.ss-reveal{opacity:1;transform:none;transition:none}.ss-card,.ss-cta-link{transition:none}}
+
 </style></head>
 <body>
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top" aria-label="ShilpoShare home"><span class="brand-mark">SF</span><span class="brand-name">Shared Factory<small>SHILPOSHARE</small></span></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#factories" data-bn="কারখানা" data-en="Factories">কারখানা</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#entrepreneurs" data-bn="উদ্যোক্তা" data-en="Entrepreneurs">উদ্যোক্তা</a><a href="#owners" data-bn="মালিক" data-en="Owners">মালিক</a></nav><div class="nav-right"><button class="lang" id="langToggle" aria-label="Switch language"><strong>BN</strong> | EN</button><a class="nav-cta" href="#search" data-bn="বুকিং শুরু করুন ↗" data-en="Start Booking ↗">বুকিং শুরু করুন ↗</a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button></div></div></header>
@@ -49,6 +135,97 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opac
 </svg></div></section>
 <div class="hazard" aria-hidden="true"></div><section class="wrap stats" aria-label="Platform highlights"><div class="stat"><strong><em>১০–৫০ লাখ</em> → ২,০০০ টাকা</strong><span data-bn="নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া" data-en="Factory setup cost vs. starting with a rental">নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া</span></div><div class="stat"><strong data-count="1">১ দিনে</strong><span data-bn="উৎপাদন শুরু করুন" data-en="Start production">উৎপাদন শুরু করুন</span></div><div class="stat"><strong data-count="3">৩ এলাকা</strong><span data-bn="মিরপুর · গাজীপুর · নারায়ণগঞ্জ" data-en="Mirpur · Gazipur · Narayanganj">মিরপুর · গাজীপুর · নারায়ণগঞ্জ</span></div><div class="stat"><strong data-count="10">১০%</strong><span data-bn="স্বচ্ছ প্ল্যাটফর্ম কমিশন" data-en="Transparent platform commission">স্বচ্ছ প্ল্যাটফর্ম কমিশন</span></div></section>
 <div class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
+
+<section class="ss-section" id="problem">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="সমস্যা / THE PROBLEM" data-en="THE PROBLEM / সমস্যা">সমস্যা / THE PROBLEM</div>
+  <h2 class="ss-heading ss-reveal" data-bn="সম্ভাবনা আছে। <span>সংযোগ নেই।</span>" data-en="The potential is there. <span>The connection is not.</span>">সম্ভাবনা আছে। <span>সংযোগ নেই।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।" data-en="New entrepreneurs need machinery and production access. Meanwhile, factory owners have idle capacity—with no simple way to connect the two.">একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।</p>
+  <div class="ss-problem-pair ss-reveal">
+   <article class="ss-person"><small>01 / ENTREPRENEUR</small><h3 data-bn="নতুন উদ্যোক্তা" data-en="New entrepreneur">নতুন উদ্যোক্তা</h3><p data-bn="নিজের ব্র্যান্ড শুরু করতে চান, কিন্তু মেশিন, জায়গা ও প্রাথমিক বিনিয়োগের অভাবে আটকে যান।" data-en="Wants to launch a product brand but gets blocked by machinery, space, and high upfront investment.">নিজের ব্র্যান্ড শুরু করতে চান, কিন্তু মেশিন, জায়গা ও প্রাথমিক বিনিয়োগের অভাবে আটকে যান।</p></article>
+   <div class="ss-connector"><span class="line"></span><strong data-bn="যোগাযোগ নেই" data-en="NO CONNECTION">যোগাযোগ নেই</strong><span class="line"></span></div>
+   <article class="ss-person"><small>02 / FACTORY OWNER</small><h3 data-bn="কারখানার মালিক" data-en="Factory owner">কারখানার মালিক</h3><p data-bn="মেশিন ও কর্মক্ষেত্রের কিছু সময় অব্যবহৃত থাকে। সেই সক্ষমতা থেকে আয় করার সহজ ব্যবস্থা নেই।" data-en="Has machines and workspace sitting idle for part of the day, with no easy way to earn from that capacity.">মেশিন ও কর্মক্ষেত্রের কিছু সময় অব্যবহৃত থাকে। সেই সক্ষমতা থেকে আয় করার সহজ ব্যবস্থা নেই।</p></article>
+  </div>
+  <div class="ss-problem-grid">
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" fill="none" aria-hidden="true"><path d="M10 27 40 10l30 17-30 17L10 27Z" fill="#D97757"/><path d="M10 27v25l30 17V44L10 27Z" fill="#A84F36"/><path d="M70 27v25L40 69V44l30-17Z" fill="#E8956F"/><path d="M25 35v13m10-7v13m20-19v14" stroke="#0E0E0E" stroke-width="3"/></svg><h3 data-bn="বড় প্রাথমিক বিনিয়োগ" data-en="High upfront investment">বড় প্রাথমিক বিনিয়োগ</h3><p data-bn="মেশিন কেনা, জায়গা ভাড়া ও সেটআপে শুরুতেই বড় অঙ্কের টাকা আটকে যায়।" data-en="Buying machines, renting space, and setting up production ties up capital from day one.">মেশিন কেনা, জায়গা ভাড়া ও সেটআপে শুরুতেই বড় অঙ্কের টাকা আটকে যায়।</p></article>
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" fill="none" aria-hidden="true"><path d="M40 8 70 25 40 42 10 25 40 8Z" fill="#E8956F"/><path d="M10 25v27l30 17V42L10 25Z" fill="#A84F36"/><path d="M70 25v27L40 69V42l30-17Z" fill="#D97757"/><path d="M29 29h22M29 35h22" stroke="#0E0E0E" stroke-width="2.5"/><path d="M37 18v8" stroke="#0E0E0E" stroke-width="2"/></svg><h3 data-bn="অব্যবহৃত মেশিন" data-en="Idle machinery">অব্যবহৃত মেশিন</h3><p data-bn="কারখানার উৎপাদন সক্ষমতার একটি অংশ ফাঁকা থাকে, অথচ তা থেকে আয় করা সম্ভব।" data-en="A portion of factory capacity stays unused, even though it could generate additional income.">কারখানার উৎপাদন সক্ষমতার একটি অংশ ফাঁকা থাকে, অথচ তা থেকে আয় করা সম্ভব।</p></article>
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" fill="none" aria-hidden="true"><path d="m40 8 30 17-30 17L10 25 40 8Z" fill="#D97757"/><path d="M10 25v27l30 17V42L10 25Z" fill="#E8956F"/><path d="M70 25v27L40 69V42l30-17Z" fill="#A84F36"/><path d="M27 26h26v13H27z" fill="#F4F1EC" stroke="#0E0E0E" stroke-width="2"/><path d="M32 30h16m-16 5h10" stroke="#0E0E0E" stroke-width="2"/></svg><h3 data-bn="বিশ্বস্ত নেটওয়ার্কের অভাব" data-en="Lack of a trusted network">বিশ্বস্ত নেটওয়ার্কের অভাব</h3><p data-bn="কোথায় কোন মেশিন পাওয়া যাবে, দাম কত, নিরাপত্তা কেমন—সব তথ্য ছড়িয়ে-ছিটিয়ে।" data-en="Machine availability, pricing, and trust information are scattered and hard to verify.">কোথায় কোন মেশিন পাওয়া যাবে, দাম কত, নিরাপত্তা কেমন—সব তথ্য ছড়িয়ে-ছিটিয়ে।</p></article>
+  </div>
+ </div>
+</section>
+<section class="ss-solution" id="solution">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="আমাদের সমাধান / OUR SOLUTION" data-en="OUR SOLUTION / আমাদের সমাধান">আমাদের সমাধান / OUR SOLUTION</div>
+  <h2 class="ss-heading ss-reveal" data-bn="একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span>" data-en="One platform. <span>Three simple steps.</span>">একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।" data-en="ShilpoShare turns idle factory capacity into accessible production opportunities for entrepreneurs.">ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।</p>
+  <div class="ss-steps">
+   <article class="ss-step ss-reveal"><span class="num">01</span><h3 data-bn="মালিক মেশিন ভাড়ায় দেন" data-en="Owner lists a machine for rent">মালিক মেশিন ভাড়ায় দেন</h3></article><div class="ss-step-arrow" aria-hidden="true">→</div>
+   <article class="ss-step ss-reveal"><span class="num">02</span><h3 data-bn="উদ্যোক্তা অনলাইনে বুক করেন" data-en="Entrepreneur books online">উদ্যোক্তা অনলাইনে বুক করেন</h3></article><div class="ss-step-arrow" aria-hidden="true">→</div>
+   <article class="ss-step ss-reveal"><span class="num">03</span><h3 data-bn="নিজের ব্র্যান্ডের পণ্য তৈরি" data-en="Makes products for their own brand">নিজের ব্র্যান্ডের পণ্য তৈরি</h3></article>
+  </div>
+ </div>
+</section>
+<section class="ss-section" id="how">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="কীভাবে কাজ করে / HOW IT WORKS" data-en="HOW IT WORKS / কীভাবে কাজ করে">কীভাবে কাজ করে / HOW IT WORKS</div>
+  <h2 class="ss-heading ss-reveal" data-bn="আইডিয়া থেকে <span>উৎপাদন।</span>" data-en="From idea to <span>production.</span>">আইডিয়া থেকে <span>উৎপাদন।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="শুরু থেকে শেষ পর্যন্ত একটি পরিষ্কার ও সহজ প্রক্রিয়া।" data-en="A clear, straightforward process from discovery to production.">শুরু থেকে শেষ পর্যন্ত একটি পরিষ্কার ও সহজ প্রক্রিয়া।</p>
+  <div class="ss-timeline">
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">01</span><div class="ss-timeline-copy"><h3>Factory Listing</h3><p data-bn="কারখানার মালিক মেশিন, সুবিধা, অবস্থান, সময় ও ভাড়ার তথ্যসহ লিস্টিং তৈরি করেন।" data-en="Factory owners create listings with machine details, facilities, location, available slots, and rental rates.">কারখানার মালিক মেশিন, সুবিধা, অবস্থান, সময় ও ভাড়ার তথ্যসহ লিস্টিং তৈরি করেন।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">02</span><div class="ss-timeline-copy"><h3>Easy Booking</h3><p data-bn="উদ্যোক্তা নিজের প্রয়োজন অনুযায়ী সময় বেছে নিয়ে অনলাইনে বুকিং রিকোয়েস্ট পাঠান।" data-en="Entrepreneurs choose a time slot that fits their production needs and submit a booking request online.">উদ্যোক্তা নিজের প্রয়োজন অনুযায়ী সময় বেছে নিয়ে অনলাইনে বুকিং রিকোয়েস্ট পাঠান।</p><div class="ss-pills"><span>২ ঘণ্টা / 2 hours</span><span>১ দিন / 1 day</span><span>১ সপ্তাহ / 1 week</span></div></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">03</span><div class="ss-timeline-copy"><h3>Digital NDA</h3><p data-bn="বুকিং নিশ্চিত করার আগে দুই পক্ষের মধ্যে ডিজিটাল গোপনীয়তা চুক্তি—ডিজাইন ও ব্যবসায়িক তথ্যের সুরক্ষায়।" data-en="A digital confidentiality agreement between both parties before booking confirmation helps protect designs and business information.">বুকিং নিশ্চিত করার আগে দুই পক্ষের মধ্যে ডিজিটাল গোপনীয়তা চুক্তি—ডিজাইন ও ব্যবসায়িক তথ্যের সুরক্ষায়।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">04</span><div class="ss-timeline-copy"><h3>Production &amp; Operator Support</h3><p data-bn="নির্ধারিত সময়ে উৎপাদন শুরু। প্রয়োজন অনুযায়ী কারখানার অপারেটর ও প্রোডাকশন সাপোর্ট।" data-en="Production starts in the booked slot, with factory operator and production support when required.">নির্ধারিত সময়ে উৎপাদন শুরু। প্রয়োজন অনুযায়ী কারখানার অপারেটর ও প্রোডাকশন সাপোর্ট।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">05</span><div class="ss-timeline-copy"><h3>Secure Payment</h3><p data-bn="স্বচ্ছ মূল্য, বুকিং কনফার্মেশন ও নিরাপদ পেমেন্ট প্রক্রিয়ার মাধ্যমে লেনদেন সম্পন্ন।" data-en="Complete the transaction through transparent pricing, booking confirmation, and a secure payment flow.">স্বচ্ছ মূল্য, বুকিং কনফার্মেশন ও নিরাপদ পেমেন্ট প্রক্রিয়ার মাধ্যমে লেনদেন সম্পন্ন।</p></div></article>
+  </div>
+ </div>
+</section>
+<section class="ss-section" id="comparison">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="তুলনা / THE COMPARISON" data-en="THE COMPARISON / তুলনা">তুলনা / THE COMPARISON</div>
+  <h2 class="ss-heading ss-reveal" data-bn="কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span>" data-en="Book smart instead of <span>building a factory.</span>">কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="প্রাথমিক ধারণাভিত্তিক তুলনা—প্রকৃত খরচ পণ্য, মেশিন ও সময় অনুযায়ী পরিবর্তিত হতে পারে।" data-en="Illustrative comparison only—actual costs vary by product, machine, and duration.">প্রাথমিক ধারণাভিত্তিক তুলনা—প্রকৃত খরচ পণ্য, মেশিন ও সময় অনুযায়ী পরিবর্তিত হতে পারে।</p>
+  <div class="ss-compare-wrap ss-reveal"><table class="ss-compare"><thead><tr><th data-bn="বিষয়" data-en="FACTOR">বিষয়</th><th data-bn="নিজের কারখানা" data-en="OWN FACTORY">নিজের কারখানা</th><th data-bn="Shared Factory" data-en="SHARED FACTORY">Shared Factory</th></tr></thead><tbody>
+   <tr><th data-bn="প্রাথমিক বিনিয়োগ" data-en="Initial investment">প্রাথমিক বিনিয়োগ</th><td>১০–৫০ লাখ টাকা</td><td>২,০০০–১০,০০০ টাকা</td></tr>
+   <tr><th data-bn="শুরু করতে সময়" data-en="Time to start">শুরু করতে সময়</th><td data-bn="কয়েক মাস" data-en="Several months">কয়েক মাস</td><td data-bn="১ দিন" data-en="1 day">১ দিন</td></tr>
+   <tr><th data-bn="মেশিনের মালিকানা" data-en="Machine ownership">মেশিনের মালিকানা</th><td data-bn="নিজে কিনতে হবে" data-en="Must purchase">নিজে কিনতে হবে</td><td data-bn="প্রয়োজনমতো ভাড়া" data-en="Rent as needed">প্রয়োজনমতো ভাড়া</td></tr>
+   <tr><th data-bn="রক্ষণাবেক্ষণ" data-en="Maintenance">রক্ষণাবেক্ষণ</th><td data-bn="নিজের দায়িত্ব" data-en="Your responsibility">নিজের দায়িত্ব</td><td data-bn="কারখানার সুবিধা অনুযায়ী" data-en="Based on factory terms">কারখানার সুবিধা অনুযায়ী</td></tr>
+   <tr><th data-bn="উৎপাদনের নমনীয়তা" data-en="Production flexibility">উৎপাদনের নমনীয়তা</th><td data-bn="নির্দিষ্ট সক্ষমতা" data-en="Fixed capacity">নির্দিষ্ট সক্ষমতা</td><td data-bn="সময় ও মেশিন বেছে নিন" data-en="Choose time and machine">সময় ও মেশিন বেছে নিন</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+<section class="ss-section" id="revenue">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="আয়ের মডেল / REVENUE MODEL" data-en="REVENUE MODEL / আয়ের মডেল">আয়ের মডেল / REVENUE MODEL</div>
+  <h2 class="ss-heading ss-reveal" data-bn="একাধিক উৎসে <span>টেকসই আয়।</span>" data-en="Multiple streams. <span>Sustainable revenue.</span>">একাধিক উৎসে <span>টেকসই আয়।</span></h2>
+  <div class="ss-revenue-grid">
+   <article class="ss-revenue-card ss-reveal"><small>01 / BOOKING</small><div class="metric">১০–১৫%</div><h3 data-bn="বুকিং কমিশন" data-en="Booking commission">বুকিং কমিশন</h3><p data-bn="প্রতিটি সফল মেশিন বা স্পেস বুকিং থেকে প্ল্যাটফর্ম কমিশন।" data-en="A platform commission from each successful machine or workspace booking.">প্রতিটি সফল মেশিন বা স্পেস বুকিং থেকে প্ল্যাটফর্ম কমিশন।</p></article>
+   <article class="ss-revenue-card ss-reveal"><small>02 / LISTING</small><div class="metric" data-bn="লিস্টিং ফি" data-en="Listing fee">লিস্টিং ফি</div><h3 data-bn="প্রিমিয়াম লিস্টিং" data-en="Premium listing">প্রিমিয়াম লিস্টিং</h3><p data-bn="কারখানার মালিকদের জন্য ভেরিফায়েড ও প্রমোটেড লিস্টিং সুবিধা।" data-en="Verified and promoted listing options for factory owners.">কারখানার মালিকদের জন্য ভেরিফায়েড ও প্রমোটেড লিস্টিং সুবিধা।</p></article>
+   <article class="ss-revenue-card ss-reveal"><small>03 / PARTNERS</small><div class="metric" data-bn="পার্টনারশিপ" data-en="Partnerships">পার্টনারশিপ</div><h3 data-bn="কাঁচামাল পার্টনারশিপ" data-en="Raw material partnerships">কাঁচামাল পার্টনারশিপ</h3><p data-bn="উদ্যোক্তাদের কাঁচামাল সরবরাহকারী ও শিল্প-সেবা পার্টনারদের সঙ্গে সংযোগ।" data-en="Connect entrepreneurs with raw-material suppliers and industrial service partners.">উদ্যোক্তাদের কাঁচামাল সরবরাহকারী ও শিল্প-সেবা পার্টনারদের সঙ্গে সংযোগ।</p></article>
+  </div>
+ </div>
+</section>
+<section class="ss-section" id="impact">
+ <div class="wrap ss-impact">
+  <div><div class="ss-kicker ss-reveal" data-bn="প্রভাব / OUR IMPACT" data-en="OUR IMPACT / প্রভাব">প্রভাব / OUR IMPACT</div><h2 class="ss-heading ss-reveal" data-bn="শিল্পের সক্ষমতা। <span>সবার জন্য।</span>" data-en="Industrial capacity. <span>Within everyone's reach.</span>">শিল্পের সক্ষমতা। <span>সবার জন্য।</span></h2><p class="ss-sub ss-reveal" data-bn="অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।" data-en="Put idle machines to work, lower the entry barrier for new entrepreneurs, and make better use of existing factory capacity to build a more inclusive industrial ecosystem.">অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।</p><div class="ss-impact-points"><div class="ss-impact-point" data-bn="নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ" data-en="Easier access to production for new entrepreneurs">নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ</div><div class="ss-impact-point" data-bn="কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়" data-en="Additional income from idle factory capacity">কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়</div><div class="ss-impact-point" data-bn="স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা" data-en="Support for local manufacturing and small industries">স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা</div><div class="ss-impact-point" data-bn="সম্পদের দক্ষ ব্যবহার ও সহযোগিতা" data-en="Efficient resource use and collaboration">সম্পদের দক্ষ ব্যবহার ও সহযোগিতা</div></div></div>
+  <div class="ss-sdg-badge ss-reveal"><strong>9</strong><span>INDUSTRY, INNOVATION<br>&amp; INFRASTRUCTURE<br><small data-bn="জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা" data-en="UN Sustainable Development Goal">জাতিসংঘের টেকসই উন্নয়ন লক্ষ্যমাত্রা</small></span></div>
+ </div>
+</section>
+<section class="ss-section" id="faq">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="নিরাপত্তা ও FAQ" data-en="TRUST & FAQ">নিরাপত্তা ও FAQ</div>
+  <h2 class="ss-heading ss-reveal" data-bn="আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span>" data-en="Keep your ideas <span>protected.</span>">আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span></h2>
+  <div class="ss-faq ss-reveal">
+   <details><summary data-bn="ডিজাইন চুরির ভয় থাকবে না?" data-en="How do you protect my product design?">ডিজাইন চুরির ভয় থাকবে না?</summary><p data-bn="বুকিং নিশ্চিত করার আগে Digital NDA বা গোপনীয়তা চুক্তির মাধ্যমে দুই পক্ষের দায়বদ্ধতা নির্ধারণের পরিকল্পনা রয়েছে। পাশাপাশি Google-ইন্ডাস্ট্রি মনিটরিং ও রিপোর্টিং প্রক্রিয়ার মাধ্যমে কার্যক্রম পর্যবেক্ষণ এবং অভিযোগ জানানোর ব্যবস্থা রাখা হবে। সংবেদনশীল ডিজাইন শেয়ার করার আগে চুক্তির শর্ত পড়ে নিন।" data-en="The platform is designed to use a Digital NDA before booking confirmation, setting confidentiality obligations for both parties. Google-industry monitoring and reporting processes are also planned to help monitor activity and flag concerns. Review the agreement before sharing sensitive designs.">বুকিং নিশ্চিত করার আগে Digital NDA বা গোপনীয়তা চুক্তির মাধ্যমে দুই পক্ষের দায়বদ্ধতা নির্ধারণের পরিকল্পনা রয়েছে। পাশাপাশি Google-ইন্ডাস্ট্রি মনিটরিং ও রিপোর্টিং প্রক্রিয়ার মাধ্যমে কার্যক্রম পর্যবেক্ষণ এবং অভিযোগ জানানোর ব্যবস্থা রাখা হবে। সংবেদনশীল ডিজাইন শেয়ার করার আগে চুক্তির শর্ত পড়ে নিন।<span class="faq-tag">DIGITAL NDA + MONITORING</span></p></details>
+   <details><summary data-bn="মেশিন বুকিংয়ের আগে কি কারখানা দেখা যাবে?" data-en="Can I inspect a factory before booking?">মেশিন বুকিংয়ের আগে কি কারখানা দেখা যাবে?</summary><p data-bn="লিস্টিংয়ের তথ্য, ছবি ও সুবিধা দেখে প্রাথমিকভাবে বাছাই করা যাবে। বুকিংয়ের আগে ভিজিট বা যাচাইয়ের সুযোগ নির্ধারণ করা হবে কারখানার নীতিমালা অনুযায়ী।" data-en="You can shortlist based on listing details, photos, and facilities. Any visit or inspection before booking will depend on the factory's policy.">লিস্টিংয়ের তথ্য, ছবি ও সুবিধা দেখে প্রাথমিকভাবে বাছাই করা যাবে। বুকিংয়ের আগে ভিজিট বা যাচাইয়ের সুযোগ নির্ধারণ করা হবে কারখানার নীতিমালা অনুযায়ী।</p></details>
+   <details><summary data-bn="কত সময়ের জন্য মেশিন ভাড়া নেওয়া যাবে?" data-en="How long can I rent a machine?">কত সময়ের জন্য মেশিন ভাড়া নেওয়া যাবে?</summary><p data-bn="প্রস্তাবিত বুকিং অপশন হলো ২ ঘণ্টা, ১ দিন ও ১ সপ্তাহ। নির্দিষ্ট মেশিনের প্রাপ্যতা ও মালিকের শর্ত অনুযায়ী সময় নির্বাচন করা যাবে।" data-en="Proposed booking options include 2 hours, 1 day, and 1 week, subject to each machine's availability and owner terms.">প্রস্তাবিত বুকিং অপশন হলো ২ ঘণ্টা, ১ দিন ও ১ সপ্তাহ। নির্দিষ্ট মেশিনের প্রাপ্যতা ও মালিকের শর্ত অনুযায়ী সময় নির্বাচন করা যাবে।</p></details>
+  </div>
+ </div>
+</section>
+<section class="ss-cta-band" id="join">
+ <div class="wrap ss-cta-inner"><div class="ss-reveal"><h2 data-bn="আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।" data-en="Make your next product <br>happen here.">আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।</h2><p data-bn="কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।" data-en="Share factory capacity. Move your own brand forward.">কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।</p></div><a class="ss-cta-link ss-reveal" href="#search"><span data-bn="ShilpoShare-এর সঙ্গে যুক্ত হোন" data-en="Get started with ShilpoShare">ShilpoShare-এর সঙ্গে যুক্ত হোন</span><strong>↗</strong></a></div>
+</section>
+<footer class="ss-footer"><div class="wrap ss-footer-inner"><div><div class="ss-footer-brand">Shilpo<span>Share</span></div><small data-bn="কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।" data-en="Factory capacity, within everyone's reach.<br>© 2026 ShilpoShare. All rights reserved.">কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।</small></div><div class="ss-footer-links"><a href="#problem" data-bn="সমস্যা" data-en="Problem">সমস্যা</a><a href="#solution" data-bn="সমাধান" data-en="Solution">সমাধান</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#faq" data-bn="নিরাপত্তা" data-en="Trust & FAQ">নিরাপত্তা</a><a href="#top" data-bn="উপরে যান ↑" data-en="Back to top ↑">উপরে যান ↑</a></div></div></footer>
+
 </main>
 <script>
 (()=>{'use strict';let lang='bn';const toggle=document.getElementById('langToggle');function setLang(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});toggle.innerHTML=lang==='bn'?'<strong>BN</strong> | EN':'BN | <strong>EN</strong>';document.title=lang==='bn'?'ShilpoShare — কারখানা নেই? সমস্যা নেই।':'ShilpoShare — No factory? No problem.'}toggle.addEventListener('click',()=>setLang(lang==='bn'?'en':'bn'));
@@ -57,4 +234,17 @@ document.getElementById('searchBtn').addEventListener('click',()=>{const area=do
 // Count-up stats, with Bengali numerals in the default language.
 const digits=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]);const stats=[...document.querySelectorAll('[data-count]')];let counted=false;function countStats(){if(counted)return;counted=true;stats.forEach(el=>{const target=Number(el.dataset.count),original=el.textContent.trim(),suffix=original.replace(/[০-৯0-9]/g,'');const start=performance.now(),duration=1050;function tick(now){const p=Math.min(1,(now-start)/duration),value=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=(lang==='bn'?digits(value):value)+suffix;if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})}if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){countStats();observer.disconnect()}},{threshold:.3});const statsSection=document.querySelector('.stats');if(statsSection)observer.observe(statsSection)}else countStats();
 })();
-</script></body></html>
+</script>
+<script>
+(()=> {
+ const items=[...document.querySelectorAll('.ss-reveal')];
+ if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  });
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ items.forEach((el,i)=>{el.style.transitionDelay=(i%3)*65+'ms';observer.observe(el);});
+})();
+</script>
+</body></html>
