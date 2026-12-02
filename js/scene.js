@@ -88,17 +88,29 @@ const CONFIG = {
     const tablet = new THREE.Group(); tablet.position.set(-1.15,1.05,1.05); tablet.rotation.x=-.2; tablet.rotation.y=-.16; hero.add(tablet);
     makeBox(tablet,[1.25,.82,.1],[0,0,0],mats.black);
     makeBox(tablet,[1.08,.64,.025],[0,0,.065],mats.paper,false);
-    makeBox(tablet,[.78,.09,.02],[0,.17,.09],mats.orange,false);
-    makeBox(tablet,[.5,.08,.02],[0,-.02,.09],mats.grey,false);
-    makeBox(tablet,[.4,.12,.02],[.18,-.2,.09],mats.darkOrange,false);
+    const tabletCanvas=document.createElement('canvas');tabletCanvas.width=512;tabletCanvas.height=300;
+    const tabletContext=tabletCanvas.getContext('2d');
+    const tabletTexture=new THREE.CanvasTexture(tabletCanvas);
+    const drawTablet=booked=>{
+      tabletContext.fillStyle='#F4F1EC';tabletContext.fillRect(0,0,512,300);
+      tabletContext.fillStyle='#0E0E0E';tabletContext.font='bold 30px Arial';tabletContext.fillText(booked?'Booked ✓':'Booking Confirmed',28,85);
+      tabletContext.fillStyle='#D97757';tabletContext.fillRect(28,125,260,70);
+      tabletContext.fillStyle='#0E0E0E';tabletContext.font='bold 25px Arial';tabletContext.fillText(booked?'CONFIRMED':'BOOK NOW',48,170);
+      tabletTexture.needsUpdate=true;
+    };
+    drawTablet(false);
+    const tabletScreen=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.59),new THREE.MeshBasicMaterial({map:tabletTexture}));
+    tabletScreen.position.set(0,0,.091);tablet.add(tabletScreen);
     // Conveyor and product cartons
     makeBox(hero,[3.1,.25,.85],[0,-.42,1.72],mats.black);
-    for(let i=0;i<4;i++) makeBox(hero,[.42,.38,.42],[-1.1+i*.72,-.08,1.72],i%2?mats.darkOrange:mats.orange);
+    const conveyorBoxes=[];
+    for(let i=0;i<4;i++) conveyorBoxes.push(makeBox(hero,[.42,.38,.42],[-1.1+i*.72,-.08,1.72],i%2?mats.darkOrange:mats.orange));
     // Coin stack and chart
     const coins = new THREE.Group(); coins.position.set(1.9,-.1,-1.1); hero.add(coins);
     for(let i=0;i<5;i++) makeCoin(coins,0,i*.19,0);
     const chart=makeGroup('chart',[4.35,.1,-.7]);
-    [0.7,1.2,1.7].forEach((h,i)=>makeBox(chart,[.34,h,.42],[i*.48,h/2-.3,0],i===2?mats.orange:mats.grey));
+    const chartBars=[];
+    [0.7,1.2,1.7].forEach((h,i)=>chartBars.push(makeBox(chart,[.34,h,.42],[i*.48,h/2-.3,0],i===2?mats.orange:mats.grey)));
     // Cable pulse
     const cableCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-1.6,.25,1.8),new THREE.Vector3(-2.2,.8,1.2),new THREE.Vector3(-1.8,1.5,.4),new THREE.Vector3(-.8,1.6,-.1)]);
     const cable = new THREE.Mesh(new THREE.TubeGeometry(cableCurve,32,.035,6,false),mats.black); hero.add(cable);
@@ -250,6 +262,8 @@ const CONFIG = {
         if(!mobile)cursorLight.position.set(pointer.x*4,pointer.y*2.5,3);
         dial.rotation.z=t*CONFIG.motion.gear;
         coins.position.y=-.1+Math.sin(t*CONFIG.motion.float)*.07;
+        conveyorBoxes.forEach((box,i)=>{box.position.x+=.012;if(box.position.x>1.25)box.position.x=-1.1;});
+        chartBars.forEach((bar,i)=>{const h=[.7,1.2,1.7][i]*(.72+.28*(.5+.5*Math.sin(t*1.2+i)));bar.scale.y=h/[.7,1.2,1.7][i];bar.position.y=-.3+h/2;});
         led.material=mats.orange;led.scale.setScalar(.85+Math.sin(t*4)*.2);
         particles.forEach((p,i)=>{p.position.y=.5+Math.sin(t*1.4+i)*.55;p.rotation.y=t*.25+i;});
         if(!mobile){hero.rotation.y+=(pointer.x*CONFIG.motion.parallax-hero.rotation.y)*.025;hero.rotation.x+=(-pointer.y*CONFIG.motion.parallax-hero.rotation.x)*.025;}
@@ -264,7 +278,8 @@ const CONFIG = {
     document.addEventListener('click',()=>{
       if(!hoveredObject)return;
       if(!reducedMotion&&window.gsap){window.gsap.fromTo(hero.scale,{x:1,y:1,z:1},{x:1.035,y:1.035,z:1.035,duration:.18,yoyo:true,repeat:1});}
-      tablet.userData.flash=true;
+      drawTablet(true);
+      window.setTimeout(()=>drawTablet(false),1100);
     });
     if(!reducedMotion)raf=requestAnimationFrame(render);else renderer.render(scene,camera);
 
