@@ -1,3 +1,4 @@
+import "./theme.js";
 import * as api from "./data/api.js";
 import {initI18n,t,setLanguage,language} from "./i18n.js";
 import {route,startRouter,navigate} from "./router.js";
