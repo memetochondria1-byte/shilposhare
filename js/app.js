@@ -3,6 +3,7 @@ import {initI18n,t,setLanguage,language} from "./i18n.js";
 import {route,startRouter,navigate} from "./router.js";
 import {renderLogin,renderSignup,renderNavbar,requireUser} from "./auth-ui.js";
 import {el,button,toast} from "./ui.js";
+import {mountLayout} from "./layout.js";
 async function home(root){
  const [factories,stats]=await Promise.all([api.factories.list({status:"approved"}),api.admin.stats()]);
  const hero=el("section",{class:"hero-panel"},[
@@ -34,7 +35,7 @@ route("/bookings",async root=>{const user=await requireUser();if(!user)return;co
 route("/profile",async root=>{const user=await requireUser();if(!user)return;root.append(el("h1",{text:"প্রোফাইল"}),el("div",{class:"content-card"},[el("p",{text:"নাম: "+user.name}),el("p",{text:"ইমেইল: "+user.email}),el("p",{text:"ফোন: "+user.phone}),el("p",{text:"Role: "+user.role})]));});
 route("/admin",async root=>{const user=await requireUser();if(!user)return;if(user.role!=="admin"){toast("শুধু admin এই পেজ দেখতে পারবেন।","error");navigate("/dashboard");return;}const pending=await api.admin.pendingFactories();root.append(el("h1",{text:"Admin panel"}),el("p",{text:"Pending factory review: "+pending.length}));});
 async function boot(){
- await api.initialize();await initI18n();await renderNavbar();
+ await api.initialize();await initI18n();await mountLayout();await renderNavbar();
  document.querySelector("#languageToggle").addEventListener("click",async()=>{await setLanguage(language()==="bn"?"en":"bn");document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";window.dispatchEvent(new Event("hashchange"));await renderNavbar();});
  document.querySelector("#resetDemo").addEventListener("click",async()=>{if(!confirm("সব local demo data reset হবে। চালিয়ে যাবেন?"))return;await api.resetDemoData();await renderNavbar();toast("ডেমো ডেটা রিসেট হয়েছে।","success");navigate("/");});
  document.addEventListener("ss:language",()=>{document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";});
