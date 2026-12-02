@@ -23,7 +23,7 @@ function makeGear(parent,x,y,z,r=.65,color=CONFIG.colors.orange){
  group.userData.spin=true;return group;
 }
 function makeCoin(parent,x,y,z,color=CONFIG.colors.orange){
- const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,18),mat(color));m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.userData.spin=true;m.userData.interactive=true;m.userData.baseY=y;parent.add(m);return m;
+ const m=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,18),mat(color));m.rotation.x=Math.PI/2;m.position.set(x,y,z);m.userData.spin=true;m.userData.interactive=true;m.userData.action="burst";m.userData.baseY=y;parent.add(m);return m;
 }
 function buildPreset(scene,preset,mobile){
  const root=new THREE.Group();scene.add(root);const orange=CONFIG.colors.orange,grey=CONFIG.colors.grey,black=CONFIG.colors.black,paper=CONFIG.colors.paper,dark=CONFIG.colors.darkOrange;
