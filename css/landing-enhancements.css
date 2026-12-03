@@ -50,8 +50,8 @@
     height:100%;
     object-fit:contain;
   }
-  #how .ss-machine-accent--workflow{right:0;top:210px}
-  #faq .ss-machine-accent--inspection{right:0;top:145px}
+  #how .ss-machine-accent--workflow{right:8px;top:210px}
+  #faq .ss-machine-accent--inspection{right:8px;top:145px}
 }
 @media(max-width:1279px){
   .ss-machine-accent{display:none!important}
