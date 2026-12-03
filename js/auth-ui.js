@@ -1,5 +1,5 @@
-import * as api from "./data/api.js?v=core-20261203-2";
-import { t, language } from "./i18n.js?v=core-20261203-3";
+import * as api from "./data/api.js";
+import { t, language } from "./i18n.js";
 import { el, toast, button } from "./ui.js";
 import { navigate } from "./router.js";
 

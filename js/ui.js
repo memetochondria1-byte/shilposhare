@@ -1,5 +1,5 @@
-import {t,language} from "./i18n.js?v=round1-20261203";
-import * as api from "./data/api.js?v=round1-20261203";
+import {t,language} from "./i18n.js";
+import * as api from "./data/api.js";
 
 const factoryImageUrls=new Map();
 const FACTORY_IMAGE_FALLBACKS={
