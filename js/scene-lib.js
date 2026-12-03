@@ -17,7 +17,7 @@ function roundedGeometry(size,radius=.09,segments=4){
  const sh=new THREE.Shape(),x=-w/2,y=-h/2;
  sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
  const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSegments:segments,steps:1,bevelSize:b,bevelThickness:b,curveSegments:segments});
- g.translate(0,0,-d/2);g.computeVertexNormals();GEOS.set(id,g);return g;
+ g.translate(0,0,-d/2+b);g.computeVertexNormals();GEOS.set(id,g);return g;
 }
 function geoBox(s){return roundedGeometry(s,.075,3);}
 function geoCylinder(r,h,n=20){const id="c:"+[r,h,n];if(!GEOS.has(id))GEOS.set(id,new THREE.CylinderGeometry(r,r,h,n));return GEOS.get(id);}
