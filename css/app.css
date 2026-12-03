@@ -312,3 +312,28 @@ html[data-theme="light"] .summary-item span{color:#625a54}
 .owner-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .status-unavailable{color:#aaa49d}
 html[data-theme="light"] .demo-disclaimer{color:#625a54;background:rgba(217,119,87,.1)}
+
+/* Core product workflow refinements */
+.factory-card-rates{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:10px 0;border-top:1px solid rgba(244,241,236,.12);border-bottom:1px solid rgba(244,241,236,.12);font-size:11px}
+.factory-card-rates strong{color:var(--orange)}
+.factory-card-rates span{color:var(--muted)}
+.duration-control{display:flex;align-items:center;gap:10px}
+.duration-control select{flex:1}
+.duration-control span{min-width:48px;color:var(--muted);font-size:12px}
+.owner-factory-card{display:grid;grid-template-columns:minmax(150px,1fr) auto;align-items:start}
+.owner-factory-card>.owner-card-actions,.owner-factory-card>.owner-machine-list{grid-column:1/-1}
+.owner-machine-list{display:grid;gap:8px;width:100%;padding-top:12px;border-top:1px solid rgba(244,241,236,.13)}
+.owner-machine-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px;background:rgba(244,241,236,.035);border:1px solid rgba(244,241,236,.1)}
+.owner-machine-row>div:first-child{display:grid;gap:5px}
+.owner-machine-row strong{font-size:12px;color:var(--paper)}
+.owner-machine-row small{font-size:10px;color:var(--muted)}
+.owner-machine-row .owner-card-actions{justify-content:flex-end}
+.booking-buyer{padding:8px 10px;background:rgba(217,119,87,.08);color:var(--muted);font-size:11px}
+.admin-history-card{margin:12px 0}
+.admin-history-card .demo-disclaimer{margin:0}
+@media(max-width:600px){
+ .owner-factory-card{grid-template-columns:1fr}
+ .owner-machine-row{align-items:flex-start;flex-direction:column}
+ .owner-machine-row .owner-card-actions{justify-content:flex-start}
+ .factory-card-rates{align-items:flex-start;flex-direction:column}
+}
