@@ -20,6 +20,7 @@ export const auth = {
   },
   async signOut() { await adapter.clearSession(); return true; },
   async getSession() { const session = await adapter.getSession(); return session?.user || null; },
+  async getUser(id) { return adapter.getStore("users", id); },
   async updateProfile(id, patch) {
     const old = await adapter.getStore("users", id);
     if (!old) throw Error(await message("ব্যবহারকারী পাওয়া যায়নি।","Demo user not found."));
@@ -56,14 +57,27 @@ export const factories = {
     await adapter.saveStore("factories", row);
     return row;
   },
-  async remove(id) { await adapter.deleteStore("factories", id); return true; },
+  async remove(id) {
+    const machineRows=await machines.listByFactory(id);
+    const activeIds=machineRows.map(m=>m.id);
+    const bookings=await adapter.listStore("bookings");
+    if(bookings.some(b=>activeIds.includes(b.machineId)&&["requested","accepted"].includes(b.status))) throw Error(await message("চলমান বুকিং থাকা কারখানা মুছবেন না।","Cannot remove a factory with pending or accepted bookings."));
+    for(const machine of machineRows) await adapter.deleteStore("machines",machine.id);
+    await adapter.deleteStore("factories", id);
+    return true;
+  },
   async submitForReview(id) { return factories.update(id, { status: "pending", verified: false, submittedAt: new Date().toISOString() }); }
 };
 export const machines = {
   async listByFactory(factoryId) { return (await adapter.listStore("machines")).filter(machine => machine.factoryId === factoryId); },
   async create(data) { const row = { ...data, id: data.id || adapter.uid("machine"), demo: true }; await adapter.saveStore("machines", row); return row; },
   async update(id, patch) { const old = await adapter.getStore("machines", id); if (!old) throw Error("Machine not found."); const row = { ...old, ...patch, id }; await adapter.saveStore("machines", row); return row; },
-  async remove(id) { await adapter.deleteStore("machines", id); return true; }
+  async remove(id) {
+    const bookings=await adapter.listStore("bookings");
+    if(bookings.some(b=>b.machineId===id&&["requested","accepted"].includes(b.status))) throw Error(await message("চলমান বুকিং থাকা মেশিন মুছবেন না।","Cannot remove a machine with pending or accepted bookings."));
+    await adapter.deleteStore("machines", id);
+    return true;
+  }
 };
 export const photos = {
   async upload(file) {
@@ -90,11 +104,12 @@ export const bookings = {
   },
   async create(data) {
     if (!await bookings.checkAvailability(data.machineId, data.startAt, data.endAt)) throw Error(await message("এই সময়ে মেশিনটি বুক করা আছে।","This machine is already booked for that time."));
-    const row = { ...data, id: adapter.uid("booking"), reference: "SS-DEMO-" + Math.random().toString(36).slice(2, 8).toUpperCase(), status: "requested", createdAt: new Date().toISOString(), demo: true };
+    const row = { ...data, id: adapter.uid("booking"), reference: "SS-DEMO-" + adapter.uid("ref").replace(/[^a-z0-9]/gi,"").slice(-8).toUpperCase(), status: "requested", createdAt: new Date().toISOString(), demo: true };
     await adapter.saveStore("bookings", row);
     return row;
   },
-  async listMine(userId) { return (await adapter.listStore("bookings")).filter(b => b.buyerId === userId || b.ownerId === userId); },
+  async listMine(userId) { return (await adapter.listStore("bookings")).filter(b => b.buyerId === userId); },
+  async listForOwner(ownerId) { return (await adapter.listStore("bookings")).filter(b => b.ownerId === ownerId); },
   async listAll() { return adapter.listStore("bookings"); },
   async get(id) { return adapter.getStore("bookings", id); },
   async accept(id) { return changeBooking(id, { status: "accepted" }); },
