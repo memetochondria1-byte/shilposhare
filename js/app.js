@@ -153,8 +153,7 @@ async function factoriesPage(root) {
       const machineMatch=machines.some(m=>
         (category.value==="all"||m.type.toLowerCase().includes(category.value.toLowerCase())) &&
         (Number(m.minHours||1)<=neededHours) &&
-        (maxPrice.value==="all"||Number(priceUnit.value==="daily"?(m.dailyRate||m.hourlyRate*7):m.hourlyRate)<=Number(maxPrice.value)) &&
-        m.active!==false
+        (maxPrice.value==="all"||Number(priceUnit.value==="daily"?(m.dailyRate||m.hourlyRate*7):m.hourlyRate)<=Number(maxPrice.value))
       );
       return nameMatch&&areaMatch&&machineMatch;
     });
