@@ -392,3 +392,80 @@ html[lang="bn"] .ss-solution h4{
 @media(prefers-reduced-motion:reduce){
   .ss-machine-accent img{animation:none!important}
 }
+
+
+/* Task 4 — shared container, section rhythm, and predictable grid gaps. */
+:root{
+  --ss-container-width:1240px;
+  --ss-gap-1:8px;
+  --ss-gap-2:16px;
+  --ss-gap-3:24px;
+  --ss-gap-4:32px;
+  --ss-gap-5:48px;
+}
+main .ss-section>.wrap,
+main .factory-gallery>.wrap{
+  width:min(var(--ss-container-width),calc(100% - 64px));
+  max-width:var(--ss-container-width);
+  margin-inline:auto;
+}
+.ss-section{
+  padding-block:clamp(56px,8vw,112px);
+}
+.ss-solution{
+  padding-block:clamp(56px,8vw,104px);
+}
+.factory-gallery{
+  padding-block:clamp(56px,8vw,112px);
+}
+.ss-cta-band{
+  padding-block:clamp(56px,8vw,96px);
+}
+.ss-heading{margin-bottom:16px}
+.ss-kicker{margin-bottom:16px}
+.ss-sub{margin-bottom:32px}
+.ss-problem-grid,.ss-revenue-grid,.factory-gallery-grid{
+  align-items:stretch;
+  gap:clamp(16px,2vw,24px);
+}
+.ss-card,.ss-revenue-card,.factory-gallery-card{
+  height:100%;
+  min-width:0;
+}
+.factory-gallery-card{
+  display:flex;
+  flex-direction:column;
+}
+.factory-gallery-card img{flex:0 0 auto}
+.factory-gallery-caption{margin-top:auto}
+.ss-steps{gap:clamp(8px,1.2vw,16px)}
+.ss-timeline{margin-top:32px}
+.ss-timeline-item{gap:var(--ss-gap-3)}
+.ss-faq{margin-top:32px}
+.ss-faq details{padding-block:20px}
+.ss-impact{gap:clamp(24px,4vw,48px)}
+.ss-impact-points{gap:var(--ss-gap-2)}
+@media(min-width:768px) and (max-width:1099px){
+  main .ss-section>.wrap,
+  main .factory-gallery>.wrap{
+    width:min(var(--ss-container-width),calc(100% - 48px));
+  }
+}
+@media(max-width:767px){
+  main .ss-section>.wrap,
+  main .factory-gallery>.wrap{
+    width:calc(100% - 36px);
+  }
+  .ss-section{padding-block:64px}
+  .ss-solution{padding-block:64px}
+  .factory-gallery{padding-block:64px}
+  .ss-cta-band{padding-block:64px}
+  .ss-sub{margin-bottom:26px}
+  .ss-timeline{margin-top:28px}
+  .ss-faq{margin-top:26px}
+  .ss-problem-grid,.ss-revenue-grid,.factory-gallery-grid{gap:16px}
+}
+@media(max-width:390px){
+  main .ss-section>.wrap,
+  main .factory-gallery>.wrap{width:calc(100% - 28px)}
+}
