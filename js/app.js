@@ -44,7 +44,7 @@ const field = (label,control,hint="") => n("label",{class:"demo-field"},[
 const select = (name,items,value) => { const control=n("select",{name},items.map(item=>n("option",{value:item[0],text:item[1]}))); control.value=value; return control; };
 const input = (name,type="text",attrs={}) => n("input",{name,type,...attrs});
 const statusLabel = status => {
-  const labels={requested:tr("অপেক্ষমাণ","Pending"),accepted:tr("গৃহীত","Accepted"),rejected:tr("প্রত্যাখ্যাত","Rejected"),completed:tr("সম্পন্ন","Completed"),cancelled:tr("বাতিল","Cancelled"),approved:tr("যাচাইকৃত","Verified"),pending:tr("যাচাই বাকি","Review pending")};
+  const labels={requested:tr("অপেক্ষমাণ","Pending"),accepted:tr("গৃহীত","Accepted"),rejected:tr("প্রত্যাখ্যাত","Rejected"),completed:tr("সম্পন্ন","Completed"),cancelled:tr("বাতিল","Cancelled"),approved:tr("যাচাইকৃত","Verified"),pending:tr("যাচাই বাকি","Review pending"),unavailable:tr("এখন অনুপলভ্য","Unavailable")};
   return n("span",{class:"status-pill status-"+status,text:labels[status]||status});
 };
 const emptyState = (title,desc,cta=null) => n("section",{class:"empty-state"},[
@@ -77,7 +77,7 @@ function machineCard(factory,machine) {
   return n("article",{class:"machine-card"},[
     factoryImg(machine.image||"assets/factories/industrial-sewing.svg",machine.type,{type:machine.type}),
     n("div",{class:"machine-card-copy"},[
-      n("div",{class:"factory-card-top"},[n("span",{class:"factory-card-area",text:machine.model||machine.type}),statusLabel(machine.active===false?"rejected":"approved")]),
+      n("div",{class:"factory-card-top"},[n("span",{class:"factory-card-area",text:machine.model||machine.type}),statusLabel(machine.active===false?"unavailable":"approved")]),
       n("h3",{text:bn()?(machine.typeBn||machine.type):machine.type}),
       n("p",{text:bn()?(machine.specsBn||machine.specs||"নিয়মিত রক্ষণাবেক্ষণ করা মেশিন"):(machine.specs||"Maintained production equipment")}),
       n("div",{class:"machine-price"},[
@@ -495,10 +495,10 @@ safeRoute("/factory/:id",factoryDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",confirmationPage);
-safeRoute("/post-factory",async root=>{const user=await requireUser();if(user)await postFactoryPage(root,user);});
-safeRoute("/post-machine/:factoryId",async(root,params)=>{const user=await requireUser();if(user)await postMachinePage(root,params,user);});
+safeRoute("/post-factory",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postFactoryPage(root,user);}});
+safeRoute("/post-machine/:factoryId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postMachinePage(root,params,user);}});
 safeRoute("/dashboard",async root=>{const user=await requireUser();if(user)await dashboard(root,user);});
-safeRoute("/owner",async root=>{const user=await requireUser();if(user)await ownerDashboard(root,user);});
+safeRoute("/owner",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await ownerDashboard(root,user);}});
 safeRoute("/bookings",async root=>{const user=await requireUser();if(user)await bookingsPage(root,user);});
 safeRoute("/booking/:id",bookingDetailPage);
 safeRoute("/admin",async root=>{const user=await requireUser();if(user){if(user.role!=="admin"){toast(tr("Admin demo role প্রয়োজন।","Select the admin demo role first."),"error");navigate("/login");return;}await adminPage(root,user);}});
