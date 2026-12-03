@@ -499,41 +499,65 @@ async function bookingsPage(root,user) {
   root.append(field(tr("স্ট্যাটাস অনুযায়ী filter","Filter by status"),filters),list);draw();
 }
 async function bookingDetailPage(root,params) {
+  const user=await api.auth.getSession();
   const booking=await api.bookings.get(params.id);
-  if(!booking){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}
-  root.append(pageHead("BOOKING DETAIL",booking.reference||booking.id,tr("শুধু demo booking record।","Demo booking record only.")),n("section",{class:"content-card booking-detail"},[
-    statusLabel(booking.status),summary(tr("কারখানা","Factory"),booking.factoryName),summary(tr("মেশিন","Machine"),booking.machineName),
-    summary(tr("শুরু","Start"),booking.startAt),summary(tr("শেষ","End"),booking.endAt),
+  if(!booking||!user||(user.role==="owner"?booking.ownerId!==user.id:user.role==="buyer"?booking.buyerId!==user.id:user.role!=="admin")){
+    root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),tr("এই demo booking আপনার role-এর জন্য উপলভ্য নয়।","This demo booking is not available to your selected role."),link(tr("বুকিং তালিকা","Booking history"),"/bookings")));return;
+  }
+  const buyer=booking.buyerName?null:await api.auth.getUser(booking.buyerId);
+  const buyerName=booking.buyerName||buyer?.name||"Demo Entrepreneur";
+  const buyerEmail=booking.buyerEmail||buyer?.email||"buyer@demo.com";
+  root.append(pageHead("BOOKING DETAIL",booking.reference||booking.id,tr("শুধু demo booking record।","Demo booking record only.")),demoNote(),n("section",{class:"content-card booking-detail"},[
+    statusLabel(booking.status),summary(tr("Booking reference","Booking reference"),booking.reference||booking.id),
+    summary(tr("কারখানা","Factory"),booking.factoryName),summary(tr("মেশিন","Machine"),booking.machineName),
+    summary(tr("শুরুর তারিখ ও সময়","Rental start"),booking.startAt),summary(tr("শেষ","Rental end"),booking.endAt),
     summary(tr("সময়কাল","Duration"),(booking.durationCount||booking.durationHours)+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
     summary(tr("প্রযোজ্য rate","Applied rate"),money(booking.appliedRate||booking.hourlyRate)+" / "+(booking.rateUnit==="daily"?tr("দিন","day"):tr("ঘণ্টা","hour"))),
-    summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
-    booking.buyerName?summary(tr("ক্রেতা","Buyer"),booking.buyerName):null,
-    booking.buyerEmail?summary(tr("ক্রেতার ইমেইল","Buyer email"),booking.buyerEmail):null,
-    booking.reason?n("p",{text:tr("কারণ: ","Reason: ")+booking.reason}):null
-  ]),link(tr("← বুকিং তালিকা","← Booking list"),"/bookings"));
+    summary(tr("অপারেটর ফি","Operator fee"),money(booking.operatorFee)),summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
+    user.role==="owner"?summary(tr("ক্রেতা","Buyer"),buyerName):null,
+    user.role==="owner"?summary(tr("ক্রেতার ইমেইল","Buyer email"),buyerEmail):null,
+    booking.reason?n("p",{text:tr("প্রত্যাখ্যানের কারণ: ","Rejection reason: ")+booking.reason}):null
+  ]),link(tr("← বুকিং তালিকা","← Booking history"),"/bookings"));
 }
 async function adminPage(root,user) {
-  const pending=await api.admin.pendingFactories();
-  root.append(pageHead("ADMIN · DEMO REVIEW",tr("Factory verification queue","Factory verification queue"),tr("শুধু sample listing review করুন। এখানে কোনো বাস্তব যাচাই বা অনুমোদন হয় না।","Review sample listings only. No real-world verification or approval occurs.")),demoNote());
-  if(!pending.length){root.append(emptyState(tr("Pending listing নেই","No pending listings"),tr("সব demo factory review করা হয়েছে।","All demo factories have been reviewed.")));return;}
+  const [pending,allFactories]=await Promise.all([api.admin.pendingFactories(),api.factories.list()]);
+  const reviewed=allFactories.filter(factory=>["approved","rejected"].includes(factory.status));
+  root.append(pageHead("ADMIN · DEMO REVIEW",tr("Factory review console","Factory review console"),tr("শুধু synthetic sample listing review করুন। কোনো বাস্তব factory verification হয় না।","Review synthetic sample listings only. No real-world factory verification occurs.")),demoNote());
+  root.append(n("div",{class:"dashboard-grid"},[
+    stat(tr("Pending review","Pending review"),pending.length),
+    stat(tr("Approved demo","Approved demo"),reviewed.filter(f=>f.status==="approved").length),
+    stat(tr("Rejected demo","Rejected demo"),reviewed.filter(f=>f.status==="rejected").length)
+  ]));
+  root.append(n("h2",{class:"subsection-title",text:tr("Pending factory queue","Pending factory queue")}));
+  if(!pending.length)root.append(emptyState(tr("Pending listing নেই","No pending listings"),tr("সব demo factory review করা হয়েছে।","All demo factories have been reviewed.")));
   for(const factory of pending) {
-    const details=await api.factories.get(factory.id);
-    const reason=input("reason-"+factory.id,"text",{placeholder:tr("প্রত্যাখ্যানের কারণ (ঐচ্ছিক)","Rejection reason (optional)")});
-    const card=n("article",{class:"admin-review-card"},[
+    const details=await api.factories.get(factory.id),owner=await api.auth.getUser(factory.ownerId);
+    const reason=input("reason-"+factory.id,"text",{placeholder:tr("প্রত্যাখ্যানের কারণ","Rejection reason")});
+    root.append(n("article",{class:"admin-review-card"},[
       n("div",{class:"booking-card-head"},[n("h3",{text:factory.name}),statusLabel(factory.status)]),
-      n("p",{text:factory.address||factory.area}),
-      n("p",{text:factory.description||""}),
+      n("p",{text:(owner?.name||tr("Owner information unavailable","Owner information unavailable"))+" · "+(owner?.email||"")}),
+      n("p",{text:factory.address||factory.area}),n("p",{text:factory.description||""}),
       n("p",{text:(details.machines||[]).length+" "+tr("টি মেশিন","machines")}),
       (details.machines||[]).map(machine=>n("div",{class:"admin-machine-row"},[
-        n("strong",{text:machine.type}),n("span",{text:money(machine.hourlyRate)+" / hr"}),n("small",{text:machine.specs||""})
+        n("strong",{text:machine.name||machine.type}),
+        n("span",{text:money(machine.hourlyRate)+" / hr · "+money(machine.dailyRate||machine.hourlyRate*7)+" / day"}),
+        n("small",{text:(machine.model||"")+" · "+(machine.specs||"")+" · "+(machine.active!==false?tr("Available","Available"):tr("Unavailable","Unavailable"))})
       ])),
       field(tr("প্রত্যাখ্যানের কারণ","Rejection reason"),reason),
       n("div",{class:"booking-actions"},[
-        btn(tr("Approve demo","Approve demo"),async()=>{await api.admin.approve(factory.id);toast(tr("Demo listing approved","Demo listing approved"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-primary"),
-        btn(tr("Reject demo","Reject demo"),async()=>{await api.admin.reject(factory.id,reason.value.trim()||"Not approved in demo");toast(tr("Demo listing rejected","Demo listing rejected"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-outline")
+        btn(tr("Approve demo listing","Approve demo listing"),async()=>{await api.admin.approve(factory.id);toast(tr("Demo listing approved","Demo listing approved"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-primary"),
+        btn(tr("Reject demo listing","Reject demo listing"),async()=>{if(!reason.value.trim()){toast(tr("প্রত্যাখ্যানের কারণ লিখুন।","Enter a rejection reason."),"error");reason.focus();return;}await api.admin.reject(factory.id,reason.value.trim());toast(tr("Demo listing rejected","Demo listing rejected"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-outline")
       ])
-    ]);
-    root.append(card);
+    ]));
+  }
+  root.append(n("h2",{class:"subsection-title",text:tr("Reviewed demo listings","Reviewed demo listings")}));
+  if(!reviewed.length)root.append(emptyState(tr("এখনো কোনো listing review হয়নি","No reviewed listings yet"),tr("Pending listing approve বা reject করলে এখানে দেখা যাবে।","Approved or rejected demo listings will appear here.")));
+  for(const factory of reviewed) {
+    const owner=await api.auth.getUser(factory.ownerId);
+    root.append(n("article",{class:"owner-list-card admin-history-card"},[
+      n("div",{},[n("h3",{text:factory.name}),n("p",{text:(factory.area||"")+" · "+(owner?.name||"Demo owner")+" · "+(owner?.email||"")}),factory.rejectionReason?n("p",{text:tr("কারণ: ","Reason: ")+factory.rejectionReason}):null]),
+      statusLabel(factory.status),demoNote(tr("এই status শুধু demo simulation।","This status is only a demo simulation."))
+    ]));
   }
 }
 async function dashboard(root,user) {
