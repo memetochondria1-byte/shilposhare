@@ -308,3 +308,7 @@ html[data-theme="light"] .summary-item span{color:#625a54}
  .owner-list-card{align-items:flex-start}
  .booking-actions .btn{flex:1}
 }
+
+.owner-card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.status-unavailable{color:#aaa49d}
+html[data-theme="light"] .demo-disclaimer{color:#625a54;background:rgba(217,119,87,.1)}
