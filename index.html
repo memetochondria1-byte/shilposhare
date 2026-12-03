@@ -298,8 +298,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 
 
 <style id="ss-3d-machinery-accents">
-/* Keep the existing CNC accent and owner-section press isolated from content. */
-#problem .wrap{position:relative}
+/* Problem section: balanced text + CNC composition; owner section remains independent. */
 #owners .wrap{
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -311,16 +310,56 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
   display:block;width:100%;height:100%;object-fit:contain;
   object-position:center;filter:drop-shadow(0 22px 24px rgba(0,0,0,.32));
 }
-#problem .ss-3d-machine{display:none}
-@media(min-width:1100px){
-  #problem .ss-3d-machine{
-    display:flex;position:absolute;right:-108px;top:-8px;
-    width:clamp(360px,34vw,490px);height:clamp(290px,31vw,420px);
-    margin:0;align-items:center;justify-content:center;
-    pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.15),rgba(217,119,87,0) 72%);
+#problem .wrap{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  column-gap:40px;
+  row-gap:0;
+  align-items:start;
+}
+#problem .ss-kicker{grid-column:1;grid-row:1}
+#problem .ss-heading{grid-column:1;grid-row:2}
+#problem .wrap>p.ss-sub:nth-of-type(1){grid-column:1;grid-row:3}
+#problem .wrap>p.ss-sub:nth-of-type(2){grid-column:1;grid-row:4}
+#problem .problem-mapping{
+  grid-column:1;grid-row:5;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+#problem .ss-3d-machine{
+  display:flex;position:relative;grid-column:2;grid-row:1 / 6;
+  justify-self:end;align-self:center;
+  width:min(490px,calc(100% + 10px));
+  height:clamp(290px,31vw,420px);
+  margin:0;align-items:center;justify-content:center;
+  pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.15),rgba(217,119,87,0) 72%);
+}
+#problem .ss-problem-pair{grid-column:1 / -1;grid-row:6}
+#problem .ss-problem-grid{grid-column:1 / -1;grid-row:7}
+@media(min-width:760px) and (max-width:1099px){
+  #problem .wrap{
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    column-gap:28px;
   }
-  #problem .wrap>*:not(.ss-3d-machine){position:relative;z-index:1}
+  #problem .ss-3d-machine{
+    width:min(420px,calc(100% + 10px));
+    height:clamp(260px,35vw,360px);
+  }
+}
+@media(max-width:759px){
+  #problem .wrap{grid-template-columns:minmax(0,1fr);row-gap:0}
+  #problem .ss-kicker{grid-column:1;grid-row:1}
+  #problem .ss-heading{grid-column:1;grid-row:2}
+  #problem .wrap>p.ss-sub:nth-of-type(1){grid-column:1;grid-row:3}
+  #problem .wrap>p.ss-sub:nth-of-type(2){grid-column:1;grid-row:4}
+  #problem .problem-mapping{grid-column:1;grid-row:5}
+  #problem .ss-3d-machine{
+    grid-column:1;grid-row:6;justify-self:center;
+    width:min(490px,100%);height:clamp(240px,72vw,340px);
+    margin:24px 0 8px;
+  }
+  #problem .ss-problem-pair{grid-column:1;grid-row:7}
+  #problem .ss-problem-grid{grid-column:1;grid-row:8}
 }
 @media(min-width:1100px){
   #owners .wrap{
