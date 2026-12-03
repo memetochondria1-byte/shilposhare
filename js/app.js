@@ -193,6 +193,8 @@ async function factoryDetail(root,params) {
 
 function localDateValue(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
 async function bookingPage(root,params) {
+  const user=await api.auth.getSession();
+  if(!user||user.role!=="buyer"){toast(tr("বুকিং করতে Buyer demo role বেছে নিন।","Select the buyer demo role before booking."),"error");navigate("/login");return;}
   const factory=await api.factories.get(params.factoryId);
   const machine=(factory?.machines||[]).find(item=>item.id===params.machineId);
   if(!factory||factory.status!=="approved"||!machine||machine.active===false){
@@ -249,10 +251,9 @@ async function bookingPage(root,params) {
     const startAt=startDate.value+"T"+startTime.value+":00",estimate=updateEstimate();
     const end=new Date(startAt);end.setHours(end.getHours()+estimate.hours);
     const localEnd=localDateValue(end)+"T"+String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
-    const user=await api.auth.getSession();
     pendingBookingDraft={
-      factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user?.id||"user-buyer",
-      buyerName:user?.name||"Demo Entrepreneur",buyerEmail:user?.email||"buyer@demo.com",
+      factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user.id,
+      buyerName:user.name||"Demo Entrepreneur",buyerEmail:user.email||"buyer@demo.com",buyerPhone:user.phone||"",
       factoryName:factory.name,machineName:machine.name||machine.type,startAt,endAt:localEnd,
       durationHours:estimate.hours,durationCount:estimate.amount,durationUnit:unit.value,
       hourlyRate:Number(machine.hourlyRate),dailyRate:Number(machine.dailyRate||machine.hourlyRate*7),
@@ -365,7 +366,7 @@ function bookingCard(booking,ownerActions=false) {
   if(ownerActions&&booking.status==="requested") {
     const actions=n("div",{class:"booking-actions"},[
       btn(tr("Accept demo","Accept demo"),async()=>{await api.bookings.accept(booking.id);toast(tr("ডেমো request accepted","Demo request accepted"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-primary"),
-      btn(tr("Reject","Reject"),async()=>{const reason=prompt(tr("প্রত্যাখ্যানের কারণ (ডেমো)","Rejection reason (demo)"))||tr("মালিক গ্রহণ করেননি","Owner declined");await api.bookings.reject(booking.id,reason);toast(tr("ডেমো request rejected","Demo request rejected"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-outline")
+      btn(tr("Reject","Reject"),async()=>{const reason=prompt(tr("প্রত্যাখ্যানের কারণ (ডেমো)","Rejection reason (demo)"));if(reason===null||!reason.trim()){toast(tr("প্রত্যাখ্যানের কারণ লিখুন।","Enter a rejection reason."),"error");return;}await api.bookings.reject(booking.id,reason.trim());toast(tr("ডেমো request rejected","Demo request rejected"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-outline")
     ]);
     card.append(actions);
   } else if(ownerActions&&booking.status==="accepted") {
@@ -521,6 +522,7 @@ async function bookingDetailPage(root,params) {
     summary(tr("অপারেটর ফি","Operator fee"),money(booking.operatorFee)),summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
     user.role==="owner"?summary(tr("ক্রেতা","Buyer"),buyerName):null,
     user.role==="owner"?summary(tr("ক্রেতার ইমেইল","Buyer email"),buyerEmail):null,
+    user.role==="owner"?summary(tr("ক্রেতার ফোন","Buyer phone"),booking.buyerPhone||buyer?.phone||"—"):null,
     booking.reason?n("p",{text:tr("প্রত্যাখ্যানের কারণ: ","Rejection reason: ")+booking.reason}):null
   ]),link(tr("← বুকিং তালিকা","← Booking history"),"/bookings"));
 }
