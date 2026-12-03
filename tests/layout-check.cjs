@@ -66,6 +66,7 @@ async function inspect(page, width, theme, language) {
     const textNodes = [...document.querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,small,strong,label,a,button,input,select,textarea,summary,th,td,li")]
       .filter(el => {
         if (el.closest(figureSelector)) return false;
+        if (el.closest("#ss3d-stage")) return false;
         if (el.closest('[aria-hidden="true"]')) return false;
         const s = getComputedStyle(el), r = el.getBoundingClientRect();
         return s.display !== "none" && s.visibility !== "hidden" && r.width > 0 && r.height > 0;

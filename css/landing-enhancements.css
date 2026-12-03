@@ -404,7 +404,8 @@ html[lang="bn"] .ss-solution h4{
   --ss-gap-5:48px;
 }
 main .ss-section>.wrap,
-main .factory-gallery>.wrap{
+main .factory-gallery>.wrap,
+main .ss-cta-band>.wrap{
   width:min(var(--ss-container-width),calc(100% - 64px));
   max-width:var(--ss-container-width);
   margin-inline:auto;
@@ -447,7 +448,8 @@ main .factory-gallery>.wrap{
 .ss-impact-points{gap:var(--ss-gap-2)}
 @media(min-width:768px) and (max-width:1099px){
   main .ss-section>.wrap,
-  main .factory-gallery>.wrap{
+  main .factory-gallery>.wrap,
+  main .ss-cta-band>.wrap{
     width:min(var(--ss-container-width),calc(100% - 48px));
   }
 }
@@ -467,7 +469,8 @@ main .factory-gallery>.wrap{
 }
 @media(max-width:390px){
   main .ss-section>.wrap,
-  main .factory-gallery>.wrap{width:calc(100% - 28px)}
+  main .factory-gallery>.wrap,
+  main .ss-cta-band>.wrap{width:calc(100% - 28px)}
 }
 
 
