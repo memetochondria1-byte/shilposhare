@@ -1,24 +1,247 @@
-MIT License
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0E0E0E">
+<meta name="description" content="Rent factory machines and workspace by the hour or day. Build your brand with ShilpoShare, Bangladesh shared production platform.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShilpoShare">
+<meta property="og:title" content="ShilpoShare — Rent production space by the hour">
+<meta property="og:description" content="Rent factory machines and workspace by the hour or day. Make products for your own brand.">
+<meta property="og:url" content="https://shilposhare.vercel.app/">
+<meta property="og:image" content="https://shilposhare.vercel.app/og-image.svg"><meta property="og:image:type" content="image/svg+xml"><meta property="og:image:alt" content="ShilpoShare industrial marketplace preview"><meta name="twitter:image" content="https://shilposhare.vercel.app/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShilpoShare — Rent production space by the hour">
+<meta name="twitter:description" content="মেশিন ও কারখানার জায়গা সময়ভিত্তিক ভাড়া নিন। নিজের ব্র্যান্ডের পণ্য তৈরি করুন।">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<title>ShilpoShare — কারখানা নেই? সমস্যা নেই।</title>
+<link rel="stylesheet" href="css/base.css?v=2">
+<style>
 
-Copyright (c) 2026 [TEAM NAME]
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+:root{--orange:#D97757;--orange-dark:#CC785C;--orange-light:#E8956F;--black:#0E0E0E;--ink:#1A1A1A;--paper:#F4F1EC;--grey-line:#2A2A2A;--white:#fff;--muted:#aaa49d;--line:rgba(244,241,236,.14);--max:1240px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--black);color:var(--paper);font-family:"Ador","Space Grotesk","Inter",system-ui,sans-serif;overflow-x:hidden}button,a,select{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}::selection{background:var(--orange);color:var(--black)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent 90%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.wrap{width:min(var(--max),calc(100% - 64px));margin:auto}.nav{height:82px;position:sticky;top:0;z-index:50;background:rgba(14,14,14,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.09)}.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.brand-mark{width:42px;height:42px;border:1.5px solid var(--orange);display:grid;place-items:center;font-size:17px;font-weight:900;letter-spacing:-2px;transform:rotate(-5deg);box-shadow:4px 4px 0 var(--orange)}.brand-name{font-size:17px;font-weight:800;letter-spacing:-.5px}.brand-name small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-top:1px}.nav-links{display:flex;align-items:center;gap:25px;color:#c9c3bd;font-size:12px}.nav-links a{transition:color .2s}.nav-links a:hover{color:var(--orange)}.nav-right{display:flex;align-items:center;gap:16px}.lang{border:0;background:transparent;color:#aaa;padding:8px 0;font-size:12px}.lang strong{color:var(--paper)}.nav-cta,.btn-primary{background:var(--orange);color:#100e0d;border:1px solid var(--orange);font-weight:800;padding:13px 19px;font-size:12px;transition:.2s;display:inline-flex;align-items:center;gap:12px}.nav-cta:hover,.btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:4px 4px 0 #f4f1ec}.menu{display:none;background:none;color:var(--paper);border:1px solid var(--line);padding:8px 10px}
+.hero{min-height:calc(100vh - 82px);display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:32px;padding:74px 0 62px;position:relative}.hero:before,.hero:after{content:"";position:absolute;width:18px;height:18px;border-color:var(--orange);opacity:.55}.hero:before{left:0;top:28px;border-left:1px solid;border-top:1px solid}.hero:after{right:0;bottom:25px;border-right:1px solid;border-bottom:1px solid}.copy{position:relative;z-index:2}h1{font-size:clamp(56px,6.1vw,88px);line-height:1.13;letter-spacing:-3.8px;margin:0 0 20px;font-weight:900;max-width:720px}h1 span{color:var(--orange);display:block}.english{font-size:19px;line-height:1.55;color:#b8b2ac;max-width:560px;margin:0 0 28px;font-weight:400}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn-primary{padding:16px 20px;font-size:13px}.btn-outline{border:1px solid rgba(244,241,236,.35);color:var(--paper);padding:16px 19px;font-size:12px;display:inline-flex;align-items:center;gap:10px;transition:.2s}.btn-outline:hover{border-color:var(--orange);color:var(--orange)}.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:25px;color:#c8c1ba;font-size:11px}.trust span:before{content:"✓";color:var(--orange);font-weight:900;margin-right:7px}.search-card{margin-top:32px;max-width:660px;border:1px solid rgba(255,255,255,.16);background:#191817;padding:10px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;box-shadow:8px 8px 0 rgba(0,0,0,.45)}.field{padding:7px 10px;border-right:1px solid var(--line);min-width:0}.field label{display:block;color:#88817b;font-size:9px;margin-bottom:5px;letter-spacing:.4px}.field select{width:100%;background:transparent;border:0;color:var(--paper);outline:none;font-size:12px;appearance:none}.field select option{background:#191817;color:white}.search-btn{background:var(--orange);border:0;color:#111;font-weight:900;padding:0 17px;font-size:12px}.search-status{font-size:10px;color:var(--orange);min-height:14px;margin:8px 0 0 3px}
+.visual{min-height:600px;position:relative;display:grid;place-items:center;isolation:isolate}.visual:before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(217,119,87,.16),rgba(217,119,87,.045) 43%,transparent 70%);z-index:-2}.visual:after{content:"";position:absolute;inset:8% 0;background-image:linear-gradient(rgba(217,119,87,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(217,119,87,.09) 1px,transparent 1px);background-size:32px 32px;opacity:.45;mask-image:radial-gradient(ellipse,black,transparent 72%);z-index:-2}.machine-svg{width:100%;max-width:660px;overflow:visible;filter:none;animation:float 6s ease-in-out infinite}.outline{stroke:#090909;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}.gear{transform-box:fill-box;transform-origin:center;animation:spin 18s linear infinite}.coin{animation:coinfloat 3.5s ease-in-out infinite}.coin:nth-of-type(2){animation-delay:-1.1s}.boxes{animation:conveyor 5s linear infinite}.cable-dash{stroke-dasharray:9 9;animation:dash 2s linear infinite}.light{animation:blink 2.4s ease-in-out infinite}.note-a{right:2%;top:15%}
+.hazard{height:8px;background:repeating-linear-gradient(135deg,var(--orange) 0 10px,#161311 10px 20px);border-top:1px solid #000;border-bottom:1px solid #000}.stats{padding:35px 0 38px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1.45fr repeat(3,1fr);gap:0}.stat{padding:4px 25px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;font-size:clamp(25px,3vw,38px);line-height:1.2;color:var(--paper);letter-spacing:-1px}.stat:first-child strong{font-size:clamp(22px,2.5vw,32px)}.stat strong em{font-style:normal;color:var(--orange)}.stat span{display:block;color:#8f8881;font-size:11px;margin-top:8px}.ticker{overflow:hidden;background:var(--orange);color:#14100e;padding:14px 0;font-weight:900;font-size:13px;letter-spacing:.4px;white-space:nowrap}.ticker-track{display:flex;width:max-content;animation:marquee 27s linear infinite}.ticker-track span{padding:0 22px}.ticker-track b{font-size:9px;vertical-align:2px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes coinfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes conveyor{0%{transform:translateX(-12px)}100%{transform:translateX(12px)}}@keyframes dash{to{stroke-dashoffset:-36}}@keyframes blink{0%,45%,100%{opacity:1}50%,70%{opacity:.25}}@keyframes marquee{to{transform:translateX(-50%)}}
+.reveal{animation:rise .8s both}.delay1{animation-delay:.12s}.delay2{animation-delay:.24s}.delay3{animation-delay:.36s}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+@media(max-width:1050px){.nav-links{gap:13px}.nav-links a{font-size:10px}.hero{grid-template-columns:1fr 1fr;gap:12px}.visual{min-height:500px}h1{font-size:clamp(52px,6vw,72px)}.search-card{grid-template-columns:1fr 1fr}.field:nth-child(2){border:0}.search-btn{min-height:44px}}
+@media(max-width:760px){.wrap{width:min(100% - 36px,var(--max))}.nav{height:70px}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:20px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.nav-links a{font-size:13px}.menu{display:block}.nav-cta{padding:10px 12px;font-size:10px}.brand-mark{width:36px;height:36px}.brand-name{font-size:14px}.nav-right{gap:10px}.hero{min-height:auto;grid-template-columns:1fr;padding:54px 0 40px;gap:18px}h1{font-size:clamp(39px,10vw,56px);letter-spacing:-1.8px;line-height:1.18;margin-bottom:16px}.english{font-size:15px;margin-bottom:22px}.actions{display:grid;grid-template-columns:1fr}.actions a{justify-content:center}.trust{gap:10px 15px;font-size:10px;margin-top:20px}.search-card{margin-top:24px;grid-template-columns:1fr 1fr;padding:8px}.field{border-right:0;border-bottom:1px solid var(--line);padding:8px}.field:nth-child(2){border-bottom:1px solid var(--line)}.search-btn{min-height:44px;grid-column:1/-1}.visual{min-height:0;padding:0 0 10px;margin-top:4px}.machine-svg{max-width:100%;width:100%}.note-a{top:8%;right:0}.stats{grid-template-columns:1fr 1fr;padding:24px 0;row-gap:22px}.stat{padding:0 14px;border-right:1px solid var(--line)}.stat:nth-child(2){border:0}.stat:first-child{padding-left:0}.stat:nth-child(3){padding-left:0}.stat strong{font-size:27px}.stat:first-child strong{font-size:22px}.stat span{font-size:10px}.ticker{font-size:11px;padding:12px 0}}
+@media(max-width:390px){.nav-cta{display:none}.wrap{width:calc(100% - 28px)}.lang{font-size:11px}h1{font-size:39px}.search-card{gap:2px}.field select{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{animation:none;opacity:1}}
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+/* Landing sections */
+.ss-section{padding:104px 0;border-top:1px solid rgba(244,241,236,.1);position:relative}
+.ss-kicker{display:flex;align-items:center;gap:10px;color:var(--orange);font:700 10px/1.4 "Space Grotesk",sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
+.ss-kicker:before{content:"";width:26px;height:2px;background:var(--orange)}
+.ss-heading{font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-1.8px;margin:0 0 16px;max-width:780px}
+.ss-heading span{color:var(--orange)}
+.ss-sub{max-width:650px;color:#a9a39c;font-size:14px;line-height:1.9;margin:0 0 44px}
+.ss-problem-pair{display:grid;grid-template-columns:1fr 170px 1fr;align-items:center;gap:18px;margin:42px 0 58px}
+.ss-person{background:var(--paper);color:var(--black);padding:30px;min-height:190px;border:1px solid #000;box-shadow:8px 8px 0 var(--orange);position:relative}
+.ss-person small{font:700 10px "Space Grotesk",sans-serif;letter-spacing:1.4px;color:#777}
+.ss-person h3{font-size:25px;margin:15px 0 9px;line-height:1.25}
+.ss-person p{font-size:12px;line-height:1.8;color:#555;margin:0;max-width:340px}
+.ss-connector{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;color:#ef766a;text-align:center;font-size:12px;font-weight:800}
+.ss-connector .line{width:100%;height:2px;border-top:2px dashed #ef766a;position:relative}
+.ss-connector .line:before,.ss-connector .line:after{content:"";position:absolute;top:-5px;width:8px;height:8px;border-radius:50%;background:#ef766a}
+.ss-connector .line:before{left:0}.ss-connector .line:after{right:0}
+.ss-problem-grid,.ss-revenue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ss-card{border:1px solid rgba(244,241,236,.18);background:#171716;padding:26px;min-height:230px;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;position:relative}
+.ss-card:hover{transform:translate(-5px,-5px);box-shadow:7px 7px 0 var(--black),10px 10px 0 var(--orange);border-color:var(--orange)}
+.ss-icon{width:72px;height:68px;margin-bottom:22px;display:block}
+.ss-card h3{font-size:19px;margin:0 0 10px;line-height:1.4}
+.ss-card p{font-size:12px;line-height:1.9;color:#aaa49d;margin:0}
+.ss-solution{background:var(--paper);color:var(--black);padding:86px 0}
+.ss-solution .ss-kicker{color:#a44f35}.ss-solution .ss-kicker:before{background:#a44f35}
+.ss-solution .ss-sub{color:#68615b}
+.ss-steps{display:grid;grid-template-columns:1fr 48px 1fr 48px 1fr;align-items:center;gap:12px;margin-top:42px}
+.ss-step{min-height:190px;border:1px solid rgba(14,14,14,.25);padding:24px;position:relative;background:rgba(255,255,255,.35)}
+.ss-step .num{font:800 clamp(42px,5vw,66px)/1 "Space Grotesk",sans-serif;color:var(--orange);letter-spacing:-4px;display:block;margin-bottom:26px}
+.ss-step h3{font-size:19px;line-height:1.5;margin:0;max-width:230px}
+.ss-step-arrow{font-size:30px;color:var(--orange);text-align:center;font-weight:800}
+.ss-timeline{max-width:850px;margin:48px auto 0;position:relative}
+.ss-timeline:before{content:"";position:absolute;left:27px;top:18px;bottom:18px;width:1px;background:rgba(244,241,236,.25)}
+.ss-timeline-item{display:grid;grid-template-columns:56px 1fr;gap:22px;position:relative;padding:0 0 30px}
+.ss-timeline-item:last-child{padding-bottom:0}
+.ss-timeline-dot{width:56px;height:56px;border:1px solid var(--orange);background:var(--black);color:var(--orange);display:grid;place-items:center;font:700 13px "Space Grotesk",sans-serif;z-index:1}
+.ss-timeline-copy{padding:8px 0 0}
+.ss-timeline-copy h3{font-size:19px;margin:0 0 7px}
+.ss-timeline-copy p{font-size:12px;line-height:1.9;color:#a9a39c;margin:0;max-width:650px}
+.ss-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ss-pills span{border:1px solid rgba(244,241,236,.25);padding:6px 10px;font-size:10px;color:var(--orange)}
+.ss-compare-wrap{overflow-x:auto;margin-top:38px;border:1px solid rgba(244,241,236,.18)}
+.ss-compare{width:100%;min-width:620px;border-collapse:collapse;text-align:left}
+.ss-compare th,.ss-compare td{padding:19px 22px;border-bottom:1px solid rgba(244,241,236,.12);font-size:13px}
+.ss-compare thead th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#aaa49d;background:#171716}
+.ss-compare th:last-child,.ss-compare td:last-child{background:var(--orange);color:var(--black);font-weight:800}
+.ss-compare tbody th{font-size:12px;color:#aaa49d;font-weight:600}
+.ss-compare tbody tr:last-child th,.ss-compare tbody tr:last-child td{border-bottom:0}
+.ss-revenue-grid{margin-top:40px}
+.ss-revenue-card{background:var(--paper);color:var(--black);padding:28px;min-height:225px;box-shadow:6px 6px 0 var(--orange)}
+.ss-revenue-card .metric{font:800 clamp(28px,4vw,42px)/1.1 "Space Grotesk",sans-serif;color:#b85d43;letter-spacing:-1.5px;margin:18px 0}
+.ss-revenue-card h3{font-size:17px;margin:0}
+.ss-revenue-card p{font-size:12px;line-height:1.8;color:#5f5a55;margin:10px 0 0}
+.ss-impact{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.ss-sdg-badge{background:var(--orange);color:var(--black);padding:28px;display:flex;align-items:center;gap:20px;box-shadow:8px 8px 0 var(--paper);max-width:400px}
+.ss-sdg-badge strong{font:800 42px/1 "Space Grotesk",sans-serif}
+.ss-sdg-badge span{font-size:12px;font-weight:800;line-height:1.6}
+.ss-impact-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.ss-impact-point{border-top:1px solid rgba(244,241,236,.22);padding:14px 0;font-size:12px;color:#c5beb6;line-height:1.8}
+.ss-faq{max-width:900px;margin:40px auto 0}
+.ss-faq details{border-top:1px solid rgba(244,241,236,.2);padding:22px 0}
+.ss-faq details:last-child{border-bottom:1px solid rgba(244,241,236,.2)}
+.ss-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:17px;font-weight:700}
+.ss-faq summary::-webkit-details-marker{display:none}
+.ss-faq summary:after{content:"+";font:400 27px "Space Grotesk",sans-serif;color:var(--orange)}
+.ss-faq details[open] summary:after{content:"−"}
+.ss-faq details p{max-width:760px;color:#aaa49d;font-size:13px;line-height:2;margin:18px 40px 0 0}
+.ss-faq .faq-tag{display:inline-block;margin-top:12px;color:var(--orange);font-size:10px;border:1px solid rgba(217,119,87,.5);padding:6px 9px}
+.ss-cta-band{background:var(--orange);color:var(--black);padding:76px 0}
+.ss-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
+.ss-cta-band h2{font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.7px;margin:0;max-width:700px}
+.ss-cta-band p{font-size:13px;line-height:1.8;max-width:540px;margin:16px 0 0}
+.ss-cta-link{display:inline-flex;align-items:center;gap:22px;background:var(--black);color:var(--paper);padding:17px 22px;font-size:12px;font-weight:800;white-space:nowrap;border:1px solid var(--black);transition:transform .2s,box-shadow .2s}
+.ss-cta-link:hover{transform:translate(-4px,-4px);box-shadow:5px 5px 0 var(--paper)}
+.ss-footer{padding:38px 0;background:#090909;border-top:1px solid rgba(244,241,236,.12)}
+.ss-footer-inner{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.ss-footer-brand{font-weight:900;font-size:18px;letter-spacing:-.5px}
+.ss-footer-brand span{color:var(--orange)}
+.ss-footer small{color:#b8b2ac;font-size:10px;line-height:1.8}
+.ss-footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#b8b1a9}
+.ss-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.ss-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.ss-problem-pair{grid-template-columns:1fr;gap:18px}.ss-connector{min-height:52px}.ss-connector .line{width:2px;height:42px;border-top:0;border-left:2px dashed #ef766a}.ss-connector .line:before{left:-5px;top:0}.ss-connector .line:after{right:auto;left:-5px;top:auto;bottom:0}.ss-problem-grid,.ss-revenue-grid{grid-template-columns:1fr 1fr}.ss-steps{grid-template-columns:1fr;gap:10px}.ss-step{min-height:0}.ss-step-arrow{transform:rotate(90deg);font-size:26px}.ss-impact{grid-template-columns:1fr}.ss-cta-inner{align-items:flex-start;flex-direction:column}.ss-cta-link{width:100%;justify-content:space-between}}
+@media(max-width:560px){.ss-section{padding:70px 0}.ss-solution{padding:70px 0}.ss-problem-grid,.ss-revenue-grid{grid-template-columns:1fr}.ss-card{min-height:0}.ss-person{padding:24px}.ss-impact-points{grid-template-columns:1fr}.ss-timeline{margin-top:35px}.ss-timeline-item{grid-template-columns:46px 1fr;gap:15px}.ss-timeline-dot{width:46px;height:46px}.ss-timeline:before{left:22px}.ss-timeline-copy h3{font-size:17px}.ss-faq summary{font-size:15px}.ss-cta-band{padding:60px 0}.ss-footer-inner{align-items:flex-start;flex-direction:column}.ss-footer-links{gap:12px}.ss-sdg-badge{padding:20px}.ss-sdg-badge strong{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.ss-reveal{opacity:1;transform:none;transition:none}.ss-card,.ss-cta-link{transition:none}}
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.field label{color:#b8b2ac}
+.stat span{color:#b8b2ac}
+
+.factory-results{padding-top:42px;padding-bottom:54px;scroll-margin-top:92px}
+.factory-results[hidden],.empty-state[hidden]{display:none}
+.factory-results-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.factory-results-head .ss-kicker{margin:0 0 10px}
+.factory-results-head .ss-heading{font-size:clamp(28px,4vw,42px);margin:0}
+.sample-note,.form-note{color:#b8b2ac;font-size:11px;line-height:1.7;max-width:340px}
+.factory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.factory-card{min-width:0;border:1px solid var(--line);background:#191817;padding:20px;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.factory-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.verified-mark{color:#f1b59f;font-size:10px;font-weight:800}
+.demo-mark{color:#b8b2ac;font-size:9px;letter-spacing:1px}
+.factory-card h3{font-size:17px;margin:0 0 13px;overflow-wrap:anywhere}
+.factory-meta{color:#c5beb8;font-size:12px;margin:7px 0}
+.factory-rate{display:flex;align-items:baseline;gap:6px;margin:17px 0 0;color:#c5beb8;font-size:11px}
+.factory-rate strong{font-size:22px;color:var(--orange)}
+.empty-state{padding:22px;border:1px dashed rgba(217,119,87,.55);color:#d5cec8;font-size:13px}
+.waitlist-form{max-width:760px;display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px;padding:24px;border:1px solid var(--line);background:#191817}
+.waitlist-form label{display:grid;gap:8px;color:#d5cec8;font-size:12px}
+.waitlist-form input{width:100%;min-width:0;padding:13px 12px;border:1px solid rgba(244,241,236,.25);background:#0e0e0e;color:var(--paper);font:inherit;font-size:12px}
+.waitlist-form input::placeholder{color:#b8b2ac}
+.waitlist-form .btn-primary{min-height:44px;justify-content:center;white-space:nowrap}
+.waitlist-form .form-note,.waitlist-form .form-status{grid-column:1/-1;margin:0;max-width:none}
+.waitlist-form .form-status{color:#f1b59f;font-size:12px}
+#owners,#entrepreneurs{scroll-margin-top:96px}
+@media(max-width:760px){
+ .factory-results-head{align-items:flex-start;flex-direction:column;gap:8px}
+ .factory-grid{grid-template-columns:1fr}
+ .waitlist-form{grid-template-columns:1fr;padding:18px}
+ .waitlist-form .form-note,.waitlist-form .form-status{grid-column:auto}
+ .ss-sdg-badge{max-width:100%;padding:22px}
+}
+@media(max-width:390px){
+ .nav-inner{gap:8px}.brand{gap:9px}.brand-name{font-size:13px}.nav-right{gap:8px}.lang{font-size:10px}.factory-card{padding:16px}
+}
+
+/* Brand mark and isolated hero 3D stage */
+.brand-logo{display:block;width:auto;height:48px;max-width:44px;object-fit:contain;flex:0 0 auto}
+.ss-footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand-logo{height:42px;width:auto;max-width:34px;object-fit:contain}
+.visual{overflow:hidden;min-width:0}
+#ss3d-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block;pointer-events:none}
+body.ss3d-ready .visual .machine-svg{opacity:0;visibility:hidden}
+body.ss3d-ready .visual:before{opacity:.55}
+@media(max-width:760px){.brand-logo{height:40px;max-width:36px}.footer-brand-logo{height:36px;max-width:29px}.visual{min-height:340px!important;height:min(92vw,430px);padding:0;margin-top:8px}#ss3d-canvas{opacity:.98}}
+
+/* Premium segmented language and theme controls */
+.lang{display:inline-flex;align-items:center;gap:2px;padding:4px;border:1px solid rgba(244,241,236,.18);border-radius:999px;background:rgba(244,241,236,.055);color:#aaa49d;font-size:10px;letter-spacing:.08em;line-height:1;cursor:pointer;transition:background .25s,border-color .25s,box-shadow .25s}
+.lang-choice{min-width:27px;padding:8px 7px;border-radius:999px;text-align:center;transition:background .25s,color .25s,box-shadow .25s}
+.lang-choice.is-active{background:var(--orange);color:#0E0E0E;font-weight:900;box-shadow:0 2px 10px rgba(217,119,87,.25)}
+.lang-divider{opacity:.35;font-size:9px}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:5px 12px;border:1px solid rgba(244,241,236,.2);border-radius:999px;background:linear-gradient(135deg,rgba(244,241,236,.1),rgba(244,241,236,.025));color:var(--paper);font-size:10px;font-weight:700;letter-spacing:.04em;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.12);transition:transform .22s,border-color .22s,background .22s,box-shadow .22s}
+.theme-toggle:after{content:none!important}
+.theme-toggle:hover{transform:translateY(-1px);border-color:var(--orange);background:rgba(217,119,87,.12);color:var(--orange);box-shadow:0 5px 18px rgba(217,119,87,.12)}
+.theme-toggle .theme-icon{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--orange);color:#0E0E0E;font-size:13px;box-shadow:0 0 14px rgba(217,119,87,.2)}
+.theme-toggle .theme-label{white-space:nowrap}
+html[data-theme="light"] .lang{background:rgba(14,14,14,.045);border-color:rgba(14,14,14,.16);color:#625a54}
+html[data-theme="light"] .lang-choice.is-active{background:#0E0E0E;color:#F4F1EC;box-shadow:0 2px 10px rgba(14,14,14,.18)}
+html[data-theme="light"] .theme-toggle{background:linear-gradient(135deg,#fff,#eee8e1);border-color:rgba(14,14,14,.16);color:#171716;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(14,14,14,.08)}
+html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F1EC;box-shadow:0 0 12px rgba(14,14,14,.14)}
+@media(max-width:760px){.lang{padding:3px;gap:0}.lang-choice{min-width:23px;padding:7px 5px}.theme-toggle{width:36px;min-width:36px;height:36px;padding:0;gap:0}.theme-toggle .theme-label{display:none}.theme-toggle .theme-icon{width:25px;height:25px}}
+
+
+/* Aethermind rubric sections */
+.market-evidence{margin-bottom:26px}.market-evidence>div{background:rgba(255,255,255,.04)}.market-evidence strong{display:block;overflow-wrap:anywhere;margin:8px 0}.market-evidence span{font-size:11px;color:var(--muted)}
+.market-grid .ss-card{background:rgba(255,255,255,.04);color:var(--paper);border-color:rgba(255,255,255,.14)}.pain-points ul{padding-left:20px;font-size:13px;line-height:1.9}.pain-points p{font-size:12px;overflow-wrap:anywhere}
+
+
+.architecture-card,.unit-economics,.scale-roadmap,.impact-metrics,.pain-points{margin-top:24px;padding:22px;border:1px solid rgba(244,241,236,.18);background:rgba(255,255,255,.04)}
+.architecture-card{background:var(--paper);border-color:var(--orange)}.architecture-svg{display:block;width:100%;height:auto}
+.day-plan,.unit-econ-grid,.roadmap-grid,.impact-metric-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px}
+.day-plan article,.unit-econ-grid>div,.roadmap-grid article,.impact-metric-grid article{padding:14px;border:1px solid rgba(244,241,236,.16);background:rgba(0,0,0,.12);min-width:0}
+.day-plan b,.roadmap-grid small{color:var(--orange);font-weight:800}.day-plan strong{display:block;font-size:12px;margin:6px 0}.day-plan span,.roadmap-grid span,.roadmap-grid p,.unit-econ-grid span{font-size:10px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.unit-econ-grid,.roadmap-grid,.impact-metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.unit-econ-grid strong,.impact-metric-grid strong{display:block;font-size:16px;margin:8px 0;overflow-wrap:anywhere}
+.impact-metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.impact-metric-grid h4{font-size:13px;margin:6px 0}.impact-metric-grid small{font-size:10px;color:var(--muted);line-height:1.6}
+.competition-category{padding:14px;border-left:3px solid var(--orange);background:rgba(217,119,87,.08);font-size:12px;font-weight:800}.planned-pill{display:inline-flex;align-items:center;margin:6px 0 0;padding:4px 8px;border:1px solid rgba(217,119,87,.55);border-radius:999px;color:#D97757;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+@media(max-width:850px){.day-plan{grid-template-columns:repeat(2,minmax(0,1fr))}.impact-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.day-plan,.unit-econ-grid,.roadmap-grid,.impact-metric-grid{grid-template-columns:1fr}.problem-mapping>div{grid-template-columns:1fr;gap:6px}}
+
+.problem-mapping{display:grid;grid-template-columns:1fr;gap:0;margin:26px 0;padding:10px 20px;border:1px solid rgba(217,119,87,.45);background:rgba(217,119,87,.06)}
+.problem-mapping>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:start;padding:14px;border-bottom:1px solid rgba(217,119,87,.24);min-width:0}.problem-mapping>div:last-child{border-bottom:0}
+.problem-mapping strong{display:block;color:var(--orange);font-size:11px;letter-spacing:.08em}
+.problem-mapping p{font-size:13px;line-height:1.7;margin:0;color:#c9c3bd}
+
+/* Light theme support for the marketing page and added rubric sections */
+html[data-theme="light"]{--black:#F4F1EC;--paper:#1A1A1A;--ink:#1A1A1A;--muted:#625a54;--grey-line:#D8D2CA;--line:rgba(14,14,14,.14)}
+html[data-theme="light"] body{background:#F4F1EC;color:#1A1A1A}
+html[data-theme="light"] body:before{background-image:linear-gradient(rgba(14,14,14,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(14,14,14,.045) 1px,transparent 1px)}
+html[data-theme="light"] .nav{background:rgba(244,241,236,.9);border-bottom-color:rgba(14,14,14,.12)}
+html[data-theme="light"] .nav-links,html[data-theme="light"] .nav-links a,html[data-theme="light"] .brand-name{color:#3f3a36}
+html[data-theme="light"] .english,html[data-theme="light"] .trust,html[data-theme="light"] .ss-sub,html[data-theme="light"] .ss-problem-pair p,html[data-theme="light"] .problem-mapping p{color:#625a54}
+html[data-theme="light"] .field label,html[data-theme="light"] .stat span{color:#625a54}
+html[data-theme="light"] .market-grid .ss-card{background:#fff;color:#1a1a1a;border-color:#d8d2ca}
+html[data-theme="light"] .market-evidence>div,html[data-theme="light"] .day-plan article,html[data-theme="light"] .unit-econ-grid>div,html[data-theme="light"] .roadmap-grid article,html[data-theme="light"] .impact-metric-grid article{background:#fff;border-color:#d8d2ca}
+html[data-theme="light"] .market-evidence span,html[data-theme="light"] .day-plan span,html[data-theme="light"] .roadmap-grid span,html[data-theme="light"] .roadmap-grid p,html[data-theme="light"] .unit-economics p,html[data-theme="light"] .impact-metrics>p,html[data-theme="light"] .impact-metric-grid small{color:#625a54}
+html[data-theme="light"] .pain-points{background:#fff;border-color:#d8d2ca}
+html[data-theme="light"] .ss-footer{background:#e9e3dc;color:#171716}
+html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-links{color:#625a54}
+</style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<link rel="stylesheet" href="css/3d.css?v=8">
+
+<style>
+/* ShilpoShare factory image showcase */
+.factory-gallery{padding:92px 0 104px;background:#11100f;border-top:1px solid rgba(244,241,236,.12);border-bottom:1px solid rgba(244,241,236,.12)}
+.factory-gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:34px}
+.factory-gallery-head .ss-kicker{margin-bottom:14px}
+.factory-gallery-head .ss-heading{margin-bottom:12px}
+.factory-gallery-head .ss-sub{margin:0;max-width:620px}
+.factory-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.factory-gallery-card{min-width:0;background:#191817;border:1px solid rgba(244,241,236,.16);overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s}
+.factory-gallery-card:hover{transform:translateY(-5px);border-color:#D97757;box-shadow:6px 6px 0 rgba(217,119,87,.6)}
+.factory-gallery-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#D8D2CA}
+.factory-gallery-caption{padding:17px 18px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.factory-gallery-caption strong{font-size:14px;color:#F4F1EC}
+.factory-gallery-caption span{font:10px/1.4 "Space Grotesk",sans-serif;letter-spacing:1px;text-transform:uppercase;color:#D97757;text-align:right}
+@media(max-width:760px){.factory-gallery{padding:62px 0}.factory-gallery-head{display:block}.factory-gallery-grid{grid-template-columns:1fr 1fr;gap:12px}.factory-gallery-caption{padding:12px;display:block}.factory-gallery-caption strong{display:block;font-size:12px}.factory-gallery-caption span{display:block;text-align:left;margin-top:6px}}
+@media(max-width:420px){.factory-gallery-grid{grid-template-columns:1fr}}
+
 /* Editorial polish pass — preserves the industrial palette and original layout */
 .hero-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;padding:8px 12px;border:1px solid rgba(217,119,87,.42);border-radius:999px;background:rgba(217,119,87,.08);color:var(--orange-light);font:700 10px/1.2 "Space Grotesk",sans-serif;letter-spacing:.11em;text-transform:uppercase}
 .hero-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(217,119,87,.15)}
@@ -27,7 +250,6 @@ SOFTWARE.
 .search-btn{border-radius:5px;transition:transform .2s,background .2s}.search-btn:hover{transform:translateY(-2px);background:var(--orange-light)}
 .visual:before{filter:blur(5px)}.visual:after{opacity:.28}.machine-svg{filter:drop-shadow(0 26px 32px rgba(0,0,0,.24))}
 .ss-section{background:linear-gradient(180deg,rgba(255,255,255,.012),transparent 65%)}
-.ss-section .wrap>.ss-kicker,.ss-section .wrap>h2,.ss-section .wrap>.ss-sub{position:relative}
 .ss-card,.ss-revenue-card,.ss-person,.ss-step,.architecture-card,.market-evidence>div,.pain-points,.unit-economics,.scale-roadmap,.impact-metrics{border-radius:8px}
 .ss-card{box-shadow:0 12px 32px rgba(0,0,0,.12)}.ss-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.2),6px 6px 0 var(--orange)}
 .market-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}.market-evidence>div{padding:20px;border:1px solid rgba(217,119,87,.3);background:linear-gradient(145deg,rgba(217,119,87,.09),rgba(255,255,255,.025));min-width:0}.market-evidence small{font:800 11px "Space Grotesk",sans-serif;letter-spacing:.16em;color:var(--orange)}.market-evidence strong{font-size:clamp(15px,2vw,21px);line-height:1.35;overflow-wrap:anywhere}.market-evidence span{display:block;line-height:1.65}
@@ -37,4 +259,334 @@ SOFTWARE.
 html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,.09)}html[data-theme="light"] .search-card{background:linear-gradient(145deg,#fff,#f0ebe5);border-color:#d8b4a5;box-shadow:0 18px 45px rgba(14,14,14,.09)}html[data-theme="light"] .search-card .field select{color:#171716}html[data-theme="light"] .search-card .field select option{background:#fff;color:#171716}html[data-theme="light"] .market-evidence>div{background:linear-gradient(145deg,#fff,#f4eee8);border-color:#dfc6ba}html[data-theme="light"] .assumption-note{color:#9c4d35}
 @media(max-width:760px){.hero-eyebrow{font-size:9px;letter-spacing:.07em;margin-bottom:14px}.market-evidence{grid-template-columns:1fr;gap:9px}.market-evidence>div{padding:15px}.ss-section{padding:72px 0}.search-card{box-shadow:0 10px 28px rgba(0,0,0,.16)}}
 @media(prefers-reduced-motion:reduce){.machine-svg{filter:none}}
+</style>
 
+</head>
+<body>
+
+<header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top" aria-label="ShilpoShare home"><img class="brand-logo" src="assets/shilposhare-logo.svg" alt=""><span class="brand-name">ShilpoShare</span></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="app.html#/factories" data-bn="ডেমো অ্যাপ" data-en="Demo app">ডেমো অ্যাপ</a><a href="#factories" data-bn="কারখানা" data-en="Factories">কারখানা</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#entrepreneurs" data-bn="উদ্যোক্তা" data-en="Entrepreneurs">উদ্যোক্তা</a><a href="#owners" data-bn="মালিক" data-en="Owners">মালিক</a></nav><div class="nav-right"><button class="lang" id="langToggle" type="button" aria-label="Switch language"><span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span></button><button class="theme-toggle" type="button" data-theme-toggle data-bn="☀ লাইট" data-en="☀ Light">☀ লাইট</button><a class="nav-cta" href="app.html#/factories" data-bn="বুকিং শুরু করুন ↗" data-en="Start Booking ↗">বুকিং শুরু করুন ↗</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button></div></div></header>
+<main id="top"><section id="demo" class="wrap hero" aria-labelledby="heroTitle"><div class="copy"><div class="hero-eyebrow reveal" data-bn="বাংলাদেশের shared-production marketplace" data-en="BANGLADESH · SHARED-PRODUCTION MARKETPLACE">বাংলাদেশের shared-production marketplace</div><h1 class="reveal delay1" id="heroTitle" data-bn="কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span>" data-en="No factory? <span>No problem.</span><span>Rent the machine.</span>">কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span></h1><p class="english reveal delay2" data-bn="ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।" data-en="Rent machines and factory space by the hour. Build your brand without owning a factory.">ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।</p><div class="actions reveal delay2"><a class="btn-primary" href="app.html#/factories" data-bn="মেশিন খুঁজুন ↗" data-en="Find a Machine ↗">মেশিন খুঁজুন ↗</a><a class="btn-outline" href="app.html#/owner-listing" data-bn="কারখানা যুক্ত করুন ↗" data-en="List Your Factory ↗">কারখানা যুক্ত করুন ↗</a></div><div class="trust reveal delay3"><span data-bn="যাচাইকৃত কারখানা · Planned feature" data-en="Verified factories · Planned feature">যাচাইকৃত কারখানা · Planned feature</span><span data-bn="ডিজিটাল NDA · Planned feature" data-en="Digital NDA · Planned feature">ডিজিটাল NDA · Planned feature</span><span data-bn="নিরাপদ পেমেন্ট · Planned feature" data-en="Secure payment · Planned feature">নিরাপদ পেমেন্ট · Planned feature</span></div>
+<div id="factories" data-no-3d="true"><form class="search-card reveal delay3" id="search" role="search" aria-label="Find a factory"><div class="field"><label for="area" data-bn="এলাকা" data-en="Area / Location">এলাকা</label><select id="area" name="area"><option value="Mirpur" data-bn="মিরপুর" data-en="Mirpur">মিরপুর</option><option value="Gazipur" data-bn="গাজীপুর" data-en="Gazipur">গাজীপুর</option><option value="Narayanganj" data-bn="নারায়ণগঞ্জ" data-en="Narayanganj">নারায়ণগঞ্জ</option></select></div><div class="field"><label for="machine" data-bn="মেশিন" data-en="Machine type">মেশিন</label><select id="machine" name="machine"><option value="Sewing" data-bn="সেলাই" data-en="Sewing">সেলাই</option><option value="Printing" data-bn="প্রিন্টিং" data-en="Printing">প্রিন্টিং</option><option value="Packaging" data-bn="প্যাকেজিং" data-en="Packaging">প্যাকেজিং</option><option value="CNC" data-bn="CNC" data-en="CNC">CNC</option><option value="Leather" data-bn="চামড়ার কাজ" data-en="Leather">চামড়ার কাজ</option></select></div><div class="field"><label for="duration" data-bn="সময়" data-en="Duration">সময়</label><select id="duration" name="duration"><option value="2" data-bn="২ ঘণ্টা" data-en="2 hours">২ ঘণ্টা</option><option value="4" data-bn="৪ ঘণ্টা" data-en="4 hours">৪ ঘণ্টা</option><option value="8" data-bn="৮ ঘণ্টা" data-en="8 hours">৮ ঘণ্টা</option><option value="day" data-bn="১ দিন" data-en="1 day">১ দিন</option></select></div><button class="search-btn" id="searchBtn" type="submit" data-bn="অনুসন্ধান ↗" data-en="Search ↗">অনুসন্ধান ↗</button></form><p class="search-status" id="searchStatus" aria-live="polite"></p></div>
+<div class="visual" aria-label="ShilpoShare isometric machine illustration"><canvas id="ss3d-canvas" aria-hidden="true"></canvas>
+<svg class="machine-svg" viewBox="0 0 680 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D97757" opacity=".4"/></pattern></defs>
+
+<!-- tablet support --> <path d="M300 260 L300 210 L382 162 L404 175 L404 255" fill="#aaa39d" class="outline"/><path d="M300 210 L382 162 L404 175 L322 224Z" fill="#f4f1ec" class="outline"/>
+<!-- tablet --> <path d="M185 62 L421 8 Q437 5 437 22 L437 204 Q437 217 424 221 L189 275 Q174 278 174 263 L174 83 Q174 68 185 62Z" fill="#080808" class="outline"/><path d="M190 70 L419 19 L419 197 L190 249Z" fill="#f4f1ec" class="outline"/><path d="M190 70 L419 19 L419 38 L190 89Z" fill="#D97757"/><circle cx="303" cy="61" r="3" fill="#f4f1ec"/><rect x="207" y="111" width="183" height="110" rx="7" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="232" cy="169" r="15" fill="#D97757"/><path d="M224 169l6 6 11-13" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M256 160h112 M256 174h88 M256 188h65" stroke="#aaa39d" stroke-width="4" stroke-linecap="round"/><rect x="393" y="112" width="15" height="5" rx="2" fill="#111"/>
+<!-- machine main block --> <path d="M130 330 L330 235 L550 330 L346 438Z" fill="#f4f1ec" class="outline"/><path d="M130 330 L346 438 L346 512 L130 402Z" fill="#bdb5af" class="outline"/><path d="M346 438 L550 330 L550 407 L346 512Z" fill="#d8d1cb" class="outline"/><path d="M130 330 L330 235 L550 330 L346 438Z" fill="url(#dots)" opacity=".8"/>
+<!-- machine control face --> <path d="M250 312 L331 274 L420 316 L338 358Z" fill="#fff" class="outline"/><path d="M250 312 L338 358 L338 375 L250 329Z" fill="#aaa39d" class="outline"/><path d="M338 358 L420 316 L420 334 L338 375Z" fill="#d0c8c1" class="outline"/><circle cx="337" cy="318" r="37" fill="#D97757" class="outline"/><circle cx="337" cy="318" r="23" fill="#111"/><g class="gear" fill="#f4f1ec"><path d="M333 286h8v12h-8zM333 338h8v12h-8zM305 314h12v8h-12zM357 314h12v8h-12zM314 293l8-7 8 10-8 7zM344 340l8-7 8 10-8 7zM351 294l8-7 7 10-8 7zM313 340l8-7 7 10-8 7z"/><circle cx="337" cy="318" r="8" fill="#D97757"/></g>
+<!-- machine knobs --> <rect x="175" y="342" width="26" height="40" rx="7" fill="#D97757" class="outline"/><circle cx="188" cy="337" r="11" fill="#f4f1ec" class="outline"/><rect x="454" y="335" width="38" height="18" rx="8" fill="#D97757" class="outline"/><circle class="light" cx="471" cy="344" r="5" fill="#fff"/>
+<!-- front pipework --> <path d="M158 395 L158 465 Q158 480 174 472 L205 455 L205 401" fill="none" stroke="#090909" stroke-width="25" stroke-linejoin="round"/><path d="M158 395 L158 465 Q158 480 174 472 L205 455 L205 401" fill="none" stroke="#f4f1ec" stroke-width="17" stroke-linejoin="round"/><path d="M218 427 L218 492 Q218 507 234 498 L266 481 L266 431" fill="none" stroke="#090909" stroke-width="25" stroke-linejoin="round"/><path d="M218 427 L218 492 Q218 507 234 498 L266 481 L266 431" fill="none" stroke="#f4f1ec" stroke-width="17" stroke-linejoin="round"/>
+<!-- conveyor belt --> <path d="M395 445 L555 362 L628 396 L466 482Z" fill="#151311" class="outline"/><path d="M405 440 L555 363 L614 391 L462 468Z" fill="#8c8580" stroke="#090909" stroke-width="3"/><path d="M421 438 L557 371 M441 448 L578 381 M462 458 L598 390" stroke="#f4f1ec" stroke-width="2" opacity=".6"/>
+<g class="boxes"><path d="M450 409l34-18 27 13-35 19z" fill="#D97757" class="outline"/><path d="M450 409v31l26 14v-31z" fill="#b95e43" class="outline"/><path d="M476 423l35-19v30l-35 20z" fill="#e8956f" class="outline"/><path d="M520 373l26-14 23 11-27 15z" fill="#f4f1ec" class="outline"/><path d="M520 373v25l22 13v-26z" fill="#aaa39d" class="outline"/><path d="M542 385l27-15v26l-27 15z" fill="#d8d1cb" class="outline"/></g>
+<!-- side server --> <path d="M70 260 L145 224 L202 251 L126 290Z" fill="#f4f1ec" class="outline"/><path d="M70 260v105l56 30V290Z" fill="#aaa39d" class="outline"/><path d="M126 290l76-39v105l-76 39Z" fill="#d8d1cb" class="outline"/><path d="M142 302l49-25v12l-49 25zM142 329l49-25v12l-49 25zM142 356l49-25v12l-49 25z" fill="#111"/><circle cx="180" cy="283" r="4" fill="#D97757" class="light"/><circle cx="180" cy="310" r="4" fill="#D97757"/>
+<!-- cable --> <path d="M86 285 C35 255 49 210 112 219 S157 280 187 265" fill="none" stroke="#080808" stroke-width="5"/><path d="M86 285 C35 255 49 210 112 219 S157 280 187 265" fill="none" stroke="#D97757" stroke-width="2" class="cable-dash"/><path d="M490 336 C572 278 605 300 610 244 S566 210 541 236" fill="none" stroke="#080808" stroke-width="5"/><path d="M490 336 C572 278 605 300 610 244 S566 210 541 236" fill="none" stroke="#D97757" stroke-width="2" class="cable-dash"/>
+<!-- coins --> <g class="coin"><ellipse cx="568" cy="306" rx="35" ry="13" fill="#b65d43" class="outline"/><path d="M533 306v-39q35-25 70 0v39q-35 24-70 0Z" fill="#D97757" class="outline"/><ellipse cx="568" cy="267" rx="35" ry="13" fill="#f0a080" class="outline"/><path d="M568 257v20m-8-14h14m-14 8h14" stroke="#111" stroke-width="3" stroke-linecap="round"/></g><g class="coin" style="animation-delay:-1.3s"><ellipse cx="602" cy="337" rx="28" ry="10" fill="#b65d43" class="outline"/><path d="M574 337v-28q28-20 56 0v28q-28 20-56 0Z" fill="#D97757" class="outline"/><ellipse cx="602" cy="309" rx="28" ry="10" fill="#f0a080" class="outline"/></g>
+<!-- bar chart --> <path d="M480 183 L558 147 L617 174 L539 212Z" fill="#f4f1ec" class="outline"/><path d="M480 183v65l59 31v-67z" fill="#aaa39d" class="outline"/><path d="M539 212l78-38v66l-78 39z" fill="#d8d1cb" class="outline"/><path d="M500 222v-20l12-6v26zM519 233v-40l12-6v52zM538 243v-32l12-6v44z" fill="#D97757" stroke="#111" stroke-width="2"/>
+<!-- gear on floor --> <g transform="translate(85 460) scale(.75)" class="gear"><circle r="42" fill="#D97757" class="outline"/><circle r="26" fill="#111"/><circle r="9" fill="#f4f1ec"/><path d="M-7-58h14v17H-7zM-7 41h14v17H-7zM-58-7h17v14h-17zM41-7h17v14H41z" fill="#D97757" class="outline"/></g>
+<circle cx="612" cy="485" r="5" fill="#D97757" class="light"/>
+</svg></div></section>
+<section class="wrap factory-results" id="searchResults" data-no-3d="true" aria-live="polite" aria-labelledby="resultsTitle" hidden>
+ <div class="factory-results-head"><div><p class="ss-kicker" data-bn="নমুনা তালিকা" data-en="Sample listings">ডেমো লিস্টিং / SAMPLE LISTINGS</p><h2 id="resultsTitle" class="ss-heading" data-bn="আপনার জন্য মেশিন" data-en="Machines for your search">আপনার জন্য মেশিন</h2></div><p class="sample-note" data-bn="এগুলো নমুনা কার্ড; বাস্তব কারখানা বা যাচাইকরণের তথ্য নয়।" data-en="Sample cards only; these are not real factory or verification records.">এগুলো নমুনা কার্ড; বাস্তব কারখানা বা যাচাইকরণের তথ্য নয়।</p></div>
+ <div class="factory-grid" id="factoryGrid"></div>
+ <p class="empty-state" id="emptyState" role="status" hidden data-bn="এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।" data-en="No sample factories match these filters. Try another area or machine.">এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।</p>
+</section>
+<div id="hazard-divider" data-no-3d="true" class="hazard" aria-hidden="true"></div><section id="platform-stats" data-no-3d="true" class="wrap stats" aria-label="Platform highlights"><div class="stat"><strong><em>Baseline pending</em></strong><span data-bn="নিজস্ব কারখানা বনাম ভাড়ার যাচাইকৃত cost comparison" data-en="Validated own-factory vs rental cost comparison">নিজস্ব কারখানা বনাম ভাড়ার যাচাইকৃত cost comparison</span></div><div class="stat"><strong>Baseline pending</strong><span data-bn="যাচাইকৃত production lead time" data-en="Validated production lead time">যাচাইকৃত production lead time</span></div><div class="stat"><strong data-count="3">৩ এলাকা</strong><span data-bn="মিরপুর · গাজীপুর · নারায়ণগঞ্জ" data-en="Mirpur · Gazipur · Narayanganj">মিরপুর · গাজীপুর · নারায়ণগঞ্জ</span></div><div class="stat"><strong data-bn="১০–১৫%" data-en="10–15%">১০–১৫%</strong><span data-bn="স্বচ্ছ প্ল্যাটফর্ম কমিশন" data-en="Transparent platform commission">স্বচ্ছ প্ল্যাটফর্ম কমিশন</span></div></section>
+<div id="machine-ticker" data-no-3d="true" class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
+
+<section class="ss-section" id="problem">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="সমস্যা / THE PROBLEM" data-en="The Problem">সমস্যা / THE PROBLEM</div>
+  <h2 class="ss-heading ss-reveal" data-bn="সম্ভাবনা আছে। <span>সংযোগ নেই।</span>" data-en="The opportunity is there. <span>The connection is missing.</span>">সম্ভাবনা আছে। <span>সংযোগ নেই।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।" data-en="New entrepreneurs need machinery and production access. Meanwhile, factory owners have idle capacity—with no simple way to connect the two.">একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।</p>
+  
+<p class="ss-sub" data-bn="বাংলাদেশের garment, printing, packaging ও CNC কারখানায় মেশিনের কিছু সময় অব্যবহৃত থাকতে পারে, অথচ নতুন উদ্যোক্তাদের উৎপাদন সক্ষমতা পেতে বড় capital investment দরকার। ছোট বা seasonal order-এর সময় উপযুক্ত মেশিন খুঁজতে দেরি হলে production শুরু পিছিয়ে যেতে পারে। machine availability, idle time, rate ও rental terms এক জায়গায় তুলনা করা কঠিন—এটাই মূল coordination gap।" data-en="Across Bangladesh’s garment, printing, packaging, and CNC sectors, machine capacity may sit idle while new entrepreneurs face high capital barriers. Delays in finding suitable machines can hold up small or seasonal orders. Machine availability, idle time, rates, and rental terms are fragmented and difficult to compare.">বাংলাদেশের garment, printing, packaging ও CNC কারখানায় মেশিনের কিছু সময় অব্যবহৃত থাকতে পারে, অথচ নতুন উদ্যোক্তাদের উৎপাদন সক্ষমতা পেতে বড় capital investment দরকার। machine availability, idle time, rate ও rental terms এক জায়গায় তুলনা করা কঠিন—এটাই মূল coordination gap।</p>
+<div class="problem-mapping">
+<div><strong data-bn="সমস্যা" data-en="PROBLEM">সমস্যা</strong><p data-bn="নতুন উদ্যোক্তার production access ব্যয়বহুল; কারখানার মেশিনের কিছু সময় idle থাকে।" data-en="New founders face expensive production access; some factory machine hours remain idle.">নতুন উদ্যোক্তার production access ব্যয়বহুল; কারখানার মেশিনের কিছু সময় idle থাকে।</p></div>
+<div><strong data-bn="মূল কারণ" data-en="ROOT CAUSE">মূল কারণ</strong><p data-bn="capacity, specification, availability, rate ও trust information ছড়ানো।" data-en="Capacity, specifications, availability, pricing, and trust information are fragmented.">capacity, specification, availability, rate ও trust information ছড়ানো।</p></div>
+<div><strong data-bn="ShilpoShare সমাধান" data-en="SHILPOSHARE SOLUTION">ShilpoShare সমাধান</strong><p data-bn="এক জায়গায় machine discovery, comparable listing, cost estimate ও booking request flow।" data-en="Machine discovery, comparable listings, cost estimates, and booking requests in one place.">এক জায়গায় machine discovery, comparable listing, cost estimate ও booking request flow।</p></div>
+</div><div class="ss-problem-pair ss-reveal" id="entrepreneurs">
+   <article class="ss-person"><small data-bn="০১ / উদ্যোক্তা" data-en="01 / ENTREPRENEUR">০১ / উদ্যোক্তা</small><h3 data-bn="নতুন উদ্যোক্তা" data-en="New entrepreneur">নতুন উদ্যোক্তা</h3><p data-bn="নিজের ব্র্যান্ড শুরু করতে চান, কিন্তু মেশিন, জায়গা ও প্রাথমিক বিনিয়োগের অভাবে আটকে যান।" data-en="Wants to launch a product brand but gets blocked by machinery, space, and high upfront investment.">নিজের ব্র্যান্ড শুরু করতে চান, কিন্তু মেশিন, জায়গা ও প্রাথমিক বিনিয়োগের অভাবে আটকে যান।</p></article>
+   <div class="ss-connector"><span class="line"></span><strong data-bn="যোগাযোগ নেই" data-en="NO CONNECTION">যোগাযোগ নেই</strong><span class="line"></span></div>
+   <article class="ss-person"><small data-bn="০২ / কারখানার মালিক" data-en="02 / FACTORY OWNER">০২ / কারখানার মালিক</small><h3 data-bn="কারখানার মালিক" data-en="Factory owner">কারখানার মালিক</h3><p data-bn="মেশিন ও কর্মক্ষেত্রের কিছু সময় অব্যবহৃত থাকে। সেই সক্ষমতা থেকে আয় করার সহজ ব্যবস্থা নেই।" data-en="Has machines and workspace sitting idle for part of the day, with no easy way to earn from that capacity.">মেশিন ও কর্মক্ষেত্রের কিছু সময় অব্যবহৃত থাকে। সেই সক্ষমতা থেকে আয় করার সহজ ব্যবস্থা নেই।</p></article>
+  </div>
+  <div class="ss-problem-grid">
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Factory production icon" fill="none"><path d="M10 27 40 10l30 17-30 17L10 27Z" fill="#D97757"/><path d="M10 27v25l30 17V44L10 27Z" fill="#A84F36"/><path d="M70 27v25L40 69V44l30-17Z" fill="#E8956F"/><path d="M25 35v13m10-7v13m20-19v14" stroke="#0E0E0E" stroke-width="3"/></svg><h3 data-bn="বড় প্রাথমিক বিনিয়োগ" data-en="High upfront investment">বড় প্রাথমিক বিনিয়োগ</h3><p data-bn="মেশিন কেনা, জায়গা ভাড়া ও সেটআপে শুরুতেই বড় অঙ্কের টাকা আটকে যায়।" data-en="Buying machines, renting space, and setting up production ties up capital from day one.">মেশিন কেনা, জায়গা ভাড়া ও সেটআপে শুরুতেই বড় অঙ্কের টাকা আটকে যায়।</p></article>
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Factory production icon" fill="none"><path d="M40 8 70 25 40 42 10 25 40 8Z" fill="#E8956F"/><path d="M10 25v27l30 17V42L10 25Z" fill="#A84F36"/><path d="M70 25v27L40 69V42l30-17Z" fill="#D97757"/><path d="M29 29h22M29 35h22" stroke="#0E0E0E" stroke-width="2.5"/><path d="M37 18v8" stroke="#0E0E0E" stroke-width="2"/></svg><h3 data-bn="অব্যবহৃত মেশিন" data-en="Idle machinery">অব্যবহৃত মেশিন</h3><p data-bn="কারখানার উৎপাদন সক্ষমতার একটি অংশ ফাঁকা থাকে, অথচ তা থেকে আয় করা সম্ভব।" data-en="A portion of factory capacity stays unused, even though it could generate additional income.">কারখানার উৎপাদন সক্ষমতার একটি অংশ ফাঁকা থাকে, অথচ তা থেকে আয় করা সম্ভব।</p></article>
+   <article class="ss-card ss-reveal"><svg class="ss-icon" viewBox="0 0 80 72" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Factory production icon" fill="none"><path d="m40 8 30 17-30 17L10 25 40 8Z" fill="#D97757"/><path d="M10 25v27l30 17V42L10 25Z" fill="#E8956F"/><path d="M70 25v27L40 69V42l30-17Z" fill="#A84F36"/><path d="M27 26h26v13H27z" fill="#F4F1EC" stroke="#0E0E0E" stroke-width="2"/><path d="M32 30h16m-16 5h10" stroke="#0E0E0E" stroke-width="2"/></svg><h3 data-bn="বিশ্বস্ত নেটওয়ার্কের অভাব" data-en="Lack of a trusted network">বিশ্বস্ত নেটওয়ার্কের অভাব</h3><p data-bn="কোথায় কোন মেশিন পাওয়া যাবে, দাম কত, নিরাপত্তা কেমন—সব তথ্য ছড়িয়ে-ছিটিয়ে।" data-en="Machine availability, pricing, and trust information are scattered and hard to verify.">কোথায় কোন মেশিন পাওয়া যাবে, দাম কত, নিরাপত্তা কেমন—সব তথ্য ছড়িয়ে-ছিটিয়ে।</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="ss-section rubric-section" id="market-users" data-no-3d="true"><div class="wrap">
+<div class="ss-kicker" data-bn="বাজার ও ব্যবহারকারী / MARKET & USERS" data-en="MARKET & USERS">বাজার ও ব্যবহারকারী / MARKET & USERS</div><h2 class="ss-heading" data-bn="কারা ব্যবহার করবেন? <span>বাজার কত বড়?</span>" data-en="Who will use it? <span>How large is the market?</span>">কারা ব্যবহার করবেন? <span>বাজার কত বড়?</span></h2><p class="ss-sub" data-bn="যাচাই না হওয়া পর্যন্ত কোনো market size বা survey statistic দাবি করা হচ্ছে না।" data-en="No market-size or survey statistics are claimed until validated.">যাচাই না হওয়া পর্যন্ত কোনো market size বা survey statistic দাবি করা হচ্ছে না।</p>
+<div class="market-grid"><article class="ss-card"><h3 data-bn="প্রথমবারের brand founder" data-en="First-time brand founders">প্রথমবারের brand founder</h3><p data-bn="নিজস্ব কারখানা ছাড়া প্রথম batch তৈরি করতে চান।" data-en="Want to make a first batch without owning a factory.">নিজস্ব কারখানা ছাড়া প্রথম batch তৈরি করতে চান।</p></article><article class="ss-card"><h3 data-bn="ক্ষুদ্র উৎপাদন উদ্যোক্তা" data-en="Small manufacturing entrepreneurs">ক্ষুদ্র উৎপাদন উদ্যোক্তা</h3><p data-bn="গার্মেন্টস, লেদার, প্রিন্টিং ও প্যাকেজিংয়ের ছোট অর্ডার তৈরি করেন।" data-en="Produce small garment, leather, printing, and packaging orders.">গার্মেন্টস, লেদার, প্রিন্টিং ও প্যাকেজিংয়ের ছোট অর্ডার তৈরি করেন।</p></article><article class="ss-card"><h3 data-bn="কারখানার মালিক" data-en="Factory owners">কারখানার মালিক</h3><p data-bn="অব্যবহৃত মেশিন ও workspace থেকে আয় করতে চান।" data-en="Want to earn from idle machines and workspace.">অব্যবহৃত মেশিন ও workspace থেকে আয় করতে চান।</p></article></div>
+<div class="market-evidence"><div><small>TAM</small><strong>Calculated from verified eligible machine capacity and rental rates</strong><span data-bn="বাংলাদেশের মোট প্রাসঙ্গিক বাজার" data-en="Total relevant Bangladesh market">বাংলাদেশের মোট প্রাসঙ্গিক বাজার</span></div><div><small>SAM</small><strong>Calculated from verified eligible machine capacity and rental rates</strong><span data-bn="প্রাথমিক cluster-এর serviceable market" data-en="Serviceable market in initial clusters">প্রাথমিক cluster-এর serviceable market</span></div><div><small>SOM</small><strong>Calculated from verified eligible machine capacity and rental rates</strong><span data-bn="বাস্তবসম্মতভাবে অর্জনযোগ্য বাজার" data-en="Realistically obtainable market">বাস্তবসম্মতভাবে অর্জনযোগ্য বাজার</span></div></div>
+<h3 class="subheading" data-bn="বিদ্যমান বিকল্প" data-en="Existing alternatives">বিদ্যমান বিকল্প</h3><div class="ss-compare-wrap"><table class="ss-compare"><thead><tr><th data-bn="বিকল্প" data-en="Alternative">বিকল্প</th><th data-bn="সুবিধা" data-en="Strength">সুবিধা</th><th data-bn="সীমাবদ্ধতা" data-en="Limitation">সীমাবদ্ধতা</th></tr></thead><tbody><tr><th data-bn="নিজস্ব কারখানা" data-en="Own factory">নিজস্ব কারখানা</th><td data-bn="নিয়ন্ত্রণ ও দীর্ঘমেয়াদি সক্ষমতা" data-en="Control and long-term capacity">নিয়ন্ত্রণ ও দীর্ঘমেয়াদি সক্ষমতা</td><td data-bn="উচ্চ capital ও fixed overhead" data-en="High capital and fixed overhead">উচ্চ capital ও fixed overhead</td></tr><tr><th data-bn="মধ্যস্থতাকারীর মাধ্যমে subcontracting" data-en="Subcontracting through middlemen">মধ্যস্থতাকারীর মাধ্যমে subcontracting</th><td data-bn="পরিচিত supplier network" data-en="Known supplier network">পরিচিত supplier network</td><td data-bn="দাম ও capacity তুলনা কঠিন হতে পারে" data-en="Price and capacity can be hard to compare">দাম ও capacity তুলনা কঠিন হতে পারে</td></tr><tr><th data-bn="অনানুষ্ঠানিক arrangement" data-en="Informal arrangements">অনানুষ্ঠানিক arrangement</th><td data-bn="ব্যক্তিগত পরিচয়ে দ্রুত যোগাযোগ" data-en="Fast access through contacts">ব্যক্তিগত পরিচয়ে দ্রুত যোগাযোগ</td><td data-bn="তথ্য, availability ও শর্ত ছড়ানো থাকে" data-en="Information and terms are fragmented">তথ্য, availability ও শর্ত ছড়ানো থাকে</td></tr><tr><th>ShilpoShare</th><td data-bn="searchable listing ও booking flow এক জায়গায়" data-en="Searchable listings and booking in one place">searchable listing ও booking flow এক জায়গায়</td><td data-bn="network density ও trust তৈরি করতে হবে" data-en="Must build network density and trust">network density ও trust তৈরি করতে হবে</td></tr></tbody></table></div>
+<div class="pain-points"><h3 data-bn="যাচাই করতে হবে এমন user pain points" data-en="User pain points to validate">যাচাই করতে হবে এমন user pain points</h3><ul><li data-bn="ছোট অর্ডারের জন্য উপযুক্ত মেশিন খুঁজে পাওয়া" data-en="Finding machines for small production runs">ছোট অর্ডারের জন্য উপযুক্ত মেশিন খুঁজে পাওয়া</li><li data-bn="ভাড়া, setup cost ও lead time আগে বোঝা" data-en="Understanding rental rates, setup costs, and lead times">ভাড়া, setup cost ও lead time আগে বোঝা</li><li data-bn="অব্যবহৃত capacity থাকা কারখানার সঙ্গে যোগাযোগ" data-en="Connecting with factories that have idle capacity">অব্যবহৃত capacity থাকা কারখানার সঙ্গে যোগাযোগ</li><li data-bn="quality, delivery ও IP নিয়ে আস্থা" data-en="Trust around quality, delivery, and IP">quality, delivery ও IP নিয়ে আস্থা</li></ul><p><strong>Primary interviews: not documented yet</strong> · <strong>Survey: no verified response dataset yet</strong></p></div>
+</div></section>
+
+<section class="ss-solution" id="solution">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="আমাদের সমাধান / OUR SOLUTION" data-en="Our Solution">আমাদের সমাধান / OUR SOLUTION</div>
+  <h2 class="ss-heading ss-reveal" data-bn="একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span>" data-en="One platform. <span>Three simple steps.</span>">একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।" data-en="ShilpoShare turns idle factory capacity into accessible production opportunities for entrepreneurs.">ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।</p>
+  <div class="ss-steps">
+   <article class="ss-step ss-reveal"><span class="num">01</span><h3 data-bn="মালিক মেশিন ভাড়ায় দেন" data-en="Owner lists a machine for rent">মালিক মেশিন ভাড়ায় দেন</h3></article><div class="ss-step-arrow" aria-hidden="true">→</div>
+   <article class="ss-step ss-reveal"><span class="num">02</span><h3 data-bn="উদ্যোক্তা অনলাইনে বুক করেন" data-en="Entrepreneur books online">উদ্যোক্তা অনলাইনে বুক করেন</h3></article><div class="ss-step-arrow" aria-hidden="true">→</div>
+   <article class="ss-step ss-reveal"><span class="num">03</span><h3 data-bn="নিজের ব্র্যান্ডের পণ্য তৈরি" data-en="Makes products for their own brand">নিজের ব্র্যান্ডের পণ্য তৈরি</h3></article>
+  </div>
+ </div>
+</section>
+<section class="ss-section" id="how">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="কীভাবে কাজ করে / HOW IT WORKS" data-en="How It Works">কীভাবে কাজ করে / HOW IT WORKS</div>
+  <h2 class="ss-heading ss-reveal" data-bn="আইডিয়া থেকে <span>উৎপাদন।</span>" data-en="From idea to <span>production.</span>">আইডিয়া থেকে <span>উৎপাদন।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="শুরু থেকে শেষ পর্যন্ত একটি পরিষ্কার ও সহজ প্রক্রিয়া।" data-en="A simple process from finding a machine to making your product.">শুরু থেকে শেষ পর্যন্ত একটি পরিষ্কার ও সহজ প্রক্রিয়া।</p>
+  <div class="ss-timeline">
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">01</span><div class="ss-timeline-copy"><h3 data-bn="কারখানার তালিকা" data-en="Factory Listing">কারখানার তালিকা</h3><p data-bn="কারখানার মালিক মেশিন, সুবিধা, অবস্থান, সময় ও ভাড়ার তথ্যসহ লিস্টিং তৈরি করেন।" data-en="Factory owners create listings with machine details, facilities, location, available slots, and rental rates.">কারখানার মালিক মেশিন, সুবিধা, অবস্থান, সময় ও ভাড়ার তথ্যসহ লিস্টিং তৈরি করেন।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">02</span><div class="ss-timeline-copy"><h3 data-bn="সহজ বুকিং" data-en="Easy Booking">সহজ বুকিং</h3><p data-bn="উদ্যোক্তা নিজের প্রয়োজন অনুযায়ী সময় বেছে নিয়ে অনলাইনে বুকিং রিকোয়েস্ট পাঠান।" data-en="Entrepreneurs choose a time slot that fits their production needs and submit a booking request online.">উদ্যোক্তা নিজের প্রয়োজন অনুযায়ী সময় বেছে নিয়ে অনলাইনে বুকিং রিকোয়েস্ট পাঠান।</p><div class="ss-pills"><span data-bn="২ ঘণ্টা" data-en="2 hours">২ ঘণ্টা</span><span data-bn="১ দিন" data-en="1 day">১ দিন</span><span data-bn="১ সপ্তাহ" data-en="1 week">১ সপ্তাহ</span></div></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">03</span><div class="ss-timeline-copy"><h3 data-bn="ডিজিটাল NDA" data-en="Digital NDA">ডিজিটাল NDA</h3><span class="planned-pill">Planned feature</span><p data-bn="Planned feature: দুই পক্ষের জন্য digital NDA workflow ভবিষ্যৎ build scope-এ; Round 1-এ চালু নয়।" data-en="Planned feature: a digital NDA workflow for both parties is in the future build scope; it is not active in Round 1.">Planned feature: দুই পক্ষের জন্য digital NDA workflow ভবিষ্যৎ build scope-এ; Round 1-এ চালু নয়।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">04</span><div class="ss-timeline-copy"><h3 data-bn="উৎপাদন ও অপারেটর সহায়তা (পরিকল্পিত)" data-en="Production and operator support (planned)">উৎপাদন ও অপারেটর সহায়তা (পরিকল্পিত)</h3><p data-bn="Planned feature: factory operator ও production support-এর availability ভবিষ্যৎ partner agreement-এর ওপর নির্ভর করবে।" data-en="Planned feature: operator and production support will depend on future factory-partner agreements.">Planned feature: factory operator ও production support-এর availability ভবিষ্যৎ partner agreement-এর ওপর নির্ভর করবে।</p></div></article>
+   <article class="ss-timeline-item ss-reveal"><span class="ss-timeline-dot">05</span><div class="ss-timeline-copy"><h3 data-bn="নিরাপদ পেমেন্ট" data-en="Secure payment">নিরাপদ পেমেন্ট</h3><span class="planned-pill">Planned feature</span><p data-bn="Planned feature: payment gateway integration ও transaction confirmation ভবিষ্যৎ build scope-এ; Round 1-এ চালু নয়।" data-en="Planned feature: payment gateway integration and transaction confirmation are future scope; not active in Round 1.">Planned feature: payment gateway integration ও transaction confirmation ভবিষ্যৎ build scope-এ; Round 1-এ চালু নয়।</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="ss-section rubric-section" id="technical-plan" data-no-3d="true"><div class="wrap">
+<div class="ss-kicker" data-bn="প্রযুক্তিগত পরিকল্পনা / TECHNICAL FEASIBILITY" data-en="TECHNICAL FEASIBILITY">প্রযুক্তিগত পরিকল্পনা / TECHNICAL FEASIBILITY</div>
+<h2 class="ss-heading" data-bn="১০ দিনে তৈরি করার <span>বাস্তবসম্মত পরিকল্পনা।</span>" data-en="A practical plan to build <span>in 10 days.</span>">১০ দিনে তৈরি করার <span>বাস্তবসম্মত পরিকল্পনা।</span></h2>
+<p class="ss-sub" data-bn="নিচের architecture পরিকল্পিত। Round 1-এ কেবল static frontend mockup দেখানো হচ্ছে।" data-en="The architecture below is planned. Round 1 demonstrates only a static frontend mockup.">নিচের architecture পরিকল্পিত। Round 1-এ কেবল static frontend mockup দেখানো হচ্ছে।</p>
+<span class="planned-pill" data-bn="পরিকল্পিত · তৈরি হবে ১১–২০ ডিসেম্বর" data-en="PLANNED · TO BE BUILT DEC 11–20">পরিকল্পিত · তৈরি হবে ১১–২০ ডিসেম্বর</span>
+<div class="architecture-card"><svg class="architecture-svg" viewBox="0 0 900 330" role="img" aria-label="Planned system architecture"><g fill="none" stroke="#D97757" stroke-width="3"><path d="M450 82V128M130 128H770M130 128V170M290 128V170M450 128V170M610 128V170M770 128V170"/></g><g fill="#1A1A1A" stroke="#D97757" stroke-width="2"><rect x="335" y="18" width="230" height="64" rx="5"/><rect x="45" y="170" width="170" height="100" rx="5"/><rect x="205" y="170" width="170" height="100" rx="5"/><rect x="365" y="170" width="170" height="100" rx="5"/><rect x="525" y="170" width="170" height="100" rx="5"/><rect x="685" y="170" width="170" height="100" rx="5"/></g><g fill="#F4F1EC" font-size="17" font-weight="700" text-anchor="middle"><text x="450" y="57" data-bn="Frontend" data-en="Frontend">Frontend</text><text x="130" y="213" data-bn="Backend API" data-en="Backend API">Backend API</text><text x="290" y="213" data-bn="Database" data-en="Database">Database</text><text x="450" y="213" data-bn="Auth" data-en="Auth">Auth</text><text x="610" y="213" data-bn="Payment" data-en="Payment">Payment</text><text x="770" y="213" data-bn="Machine catalogue" data-en="Machine catalogue">Machine catalogue</text></g><g fill="#D8D2CA" font-size="11" text-anchor="middle"><text x="130" y="240" data-bn="পরিকল্পিত" data-en="Planned">পরিকল্পিত</text><text x="290" y="240" data-bn="পরিকল্পিত" data-en="Planned">পরিকল্পিত</text><text x="450" y="240" data-bn="পরিকল্পিত" data-en="Planned">পরিকল্পিত</text><text x="610" y="240" data-bn="পরিকল্পিত" data-en="Planned">পরিকল্পিত</text><text x="770" y="240" data-bn="পরিকল্পিত" data-en="Planned">পরিকল্পিত</text></g><text x="450" y="310" fill="#D97757" font-size="14" text-anchor="middle" data-bn="সব component পরিকল্পিত · Round 1-এ connected নয়" data-en="All components planned · not connected in Round 1">সব component পরিকল্পিত · Round 1-এ connected নয়</text></svg></div>
+<h3 class="subheading" data-bn="১০ দিনের build plan" data-en="10-day build plan">১০ দিনের build plan</h3><div class="day-plan">
+<article><b>01</b><strong data-bn="Scope ও user flow" data-en="Scope & user flows">Scope ও user flow</strong><span data-bn="Requirement, role, wireframe" data-en="Requirements, roles, wireframes">Requirement, role, wireframe</span></article>
+<article><b>02</b><strong data-bn="Frontend foundation" data-en="Frontend foundation">Frontend foundation</strong><span data-bn="Responsive UI ও navigation" data-en="Responsive UI and navigation">Responsive UI ও navigation</span></article>
+<article><b>03</b><strong data-bn="Catalogue ও search" data-en="Catalogue & search">Catalogue ও search</strong><span data-bn="Factory, machine, detail, filter" data-en="Factory, machine, detail, filters">Factory, machine, detail, filter</span></article>
+<article><b>04</b><strong data-bn="Booking flow" data-en="Booking flow">Booking flow</strong><span data-bn="Request, estimate, confirmation" data-en="Request, estimate, confirmation">Request, estimate, confirmation</span></article>
+<article><b>05</b><strong data-bn="Owner dashboard" data-en="Owner dashboard">Owner dashboard</strong><span data-bn="Listing ও booking management" data-en="Listing and booking management">Listing ও booking management</span></article>
+<article><b>06</b><strong data-bn="Backend ও database" data-en="Backend & database">Backend ও database</strong><span data-bn="Planned API, schema, access control" data-en="Planned API, schema, access control">Planned API, schema, access control</span></article>
+<article><b>07</b><strong data-bn="Auth ও payment" data-en="Auth & payment">Auth ও payment</strong><span data-bn="Sandbox integration and review" data-en="Sandbox integration and review">Sandbox integration and review</span></article>
+<article><b>08</b><strong data-bn="Machine catalogue" data-en="Machine catalogue">Machine catalogue</strong><span data-bn="Static catalogue filters" data-en="Static catalogue filters">Static catalogue filters</span></article>
+<article><b>09</b><strong data-bn="Integration ও QA" data-en="Integration & QA">Integration ও QA</strong><span data-bn="End-to-end and mobile testing" data-en="End-to-end and mobile testing">End-to-end and mobile testing</span></article>
+<article><b>10</b><strong data-bn="Deploy ও demo" data-en="Deploy & demo">Deploy ও demo</strong><span data-bn="Fixes, docs, pitch rehearsal" data-en="Fixes, docs, pitch rehearsal">Fixes, docs, pitch rehearsal</span></article>
+</div><p class="matcher-disclaimer" data-bn="Architecture ও build plan ভবিষ্যৎ কাজ; এই mockup-এ backend, database, payment বা AI service চালু নেই।" data-en="Architecture and build plan describe future work; no backend, database, payment, or AI service is active in this mockup.">Architecture ও build plan ভবিষ্যৎ কাজ; এই mockup-এ backend, database, payment বা AI service চালু নেই।</p>
+</div></section>
+<section class="ss-section" id="comparison" data-no-3d="true">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="তুলনা / THE COMPARISON" data-en="The Comparison">তুলনা / THE COMPARISON</div>
+  <h2 class="ss-heading ss-reveal" data-bn="কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span>" data-en="Book smart instead of <span>building a factory.</span>">কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="প্রাথমিক ধারণাভিত্তিক তুলনা—প্রকৃত খরচ পণ্য, মেশিন ও সময় অনুযায়ী পরিবর্তিত হতে পারে।" data-en="Illustrative comparison only—actual costs vary by product, machine, and duration.">প্রাথমিক ধারণাভিত্তিক তুলনা—প্রকৃত খরচ পণ্য, মেশিন ও সময় অনুযায়ী পরিবর্তিত হতে পারে।</p>
+  <div class="ss-compare-wrap ss-reveal"><table class="ss-compare"><thead><tr><th data-bn="বিষয়" data-en="FACTOR">বিষয়</th><th data-bn="নিজের কারখানা" data-en="OWN FACTORY">নিজের কারখানা</th><th data-bn="শিল্পশেয়ার" data-en="ShilpoShare">শিল্পশেয়ার</th></tr></thead><tbody>
+   <tr><th data-bn="প্রাথমিক বিনিয়োগ" data-en="Initial investment">প্রাথমিক বিনিয়োগ</th><td data-bn="মেশিন ও অবকাঠামোতে capital investment" data-en="Capital investment in machinery and infrastructure">মেশিন ও অবকাঠামোতে capital investment</td><td data-bn="প্রয়োজন অনুযায়ী ভাড়া; rate যাচাই বাকি" data-en="Rent as needed; rates to be validated">প্রয়োজন অনুযায়ী ভাড়া; rate যাচাই বাকি</td></tr>
+   <tr><th data-bn="শুরু করতে সময়" data-en="Time to start">শুরু করতে সময়</th><td data-bn="setup ও compliance-এর ওপর নির্ভরশীল" data-en="Depends on setup and compliance">setup ও compliance-এর ওপর নির্ভরশীল</td><td data-bn="availability ও booking-এর ওপর নির্ভরশীল" data-en="Depends on availability and booking">availability ও booking-এর ওপর নির্ভরশীল</td></tr>
+   <tr><th data-bn="মেশিনের মালিকানা" data-en="Machine ownership">মেশিনের মালিকানা</th><td data-bn="নিজে কিনতে হবে" data-en="Must purchase">নিজে কিনতে হবে</td><td data-bn="প্রয়োজনমতো ভাড়া" data-en="Rent as needed">প্রয়োজনমতো ভাড়া</td></tr>
+   <tr><th data-bn="রক্ষণাবেক্ষণ" data-en="Maintenance">রক্ষণাবেক্ষণ</th><td data-bn="নিজের দায়িত্ব" data-en="Your responsibility">নিজের দায়িত্ব</td><td data-bn="কারখানার সুবিধা অনুযায়ী" data-en="Based on factory terms">কারখানার সুবিধা অনুযায়ী</td></tr>
+   <tr><th data-bn="উৎপাদনের নমনীয়তা" data-en="Production flexibility">উৎপাদনের নমনীয়তা</th><td data-bn="নির্দিষ্ট সক্ষমতা" data-en="Fixed capacity">নির্দিষ্ট সক্ষমতা</td><td data-bn="সময় ও মেশিন বেছে নিন" data-en="Choose time and machine">সময় ও মেশিন বেছে নিন</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+<section class="ss-section" id="revenue" data-no-3d="true">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="আয়ের মডেল / REVENUE MODEL" data-en="Revenue Model">আয়ের মডেল / REVENUE MODEL</div>
+  <h2 class="ss-heading ss-reveal" data-bn="একাধিক উৎসে <span>টেকসই আয়।</span>" data-en="Multiple streams. <span>Sustainable revenue.</span>">একাধিক উৎসে <span>টেকসই আয়।</span></h2>
+  <div class="ss-revenue-grid">
+   <article class="ss-revenue-card ss-reveal"><small data-bn="০১ / বুকিং" data-en="01 / BOOKING">০১ / বুকিং</small><div class="metric" data-bn="১০–১৫%" data-en="10–15%">১০–১৫%</div><h3 data-bn="বুকিং কমিশন" data-en="Booking commission">বুকিং কমিশন</h3><p data-bn="প্রতিটি সফল মেশিন বা স্পেস বুকিং থেকে প্ল্যাটফর্ম কমিশন।" data-en="A platform commission from each successful machine or workspace booking.">প্রতিটি সফল মেশিন বা স্পেস বুকিং থেকে প্ল্যাটফর্ম কমিশন।</p></article>
+   <article class="ss-revenue-card ss-reveal"><small data-bn="০২ / তালিকাভুক্তি" data-en="02 / LISTING">০২ / তালিকাভুক্তি</small><div class="metric" data-bn="লিস্টিং ফি" data-en="Listing fee">লিস্টিং ফি</div><h3 data-bn="প্রিমিয়াম লিস্টিং" data-en="Premium listing">প্রিমিয়াম লিস্টিং</h3><p data-bn="কারখানার মালিকদের জন্য প্রিমিয়াম placement ও promotion সুবিধা (পরিকল্পিত)।" data-en="Premium placement and promotion options for factory owners (planned).">কারখানার মালিকদের জন্য ভেরিফায়েড ও প্রমোটেড লিস্টিং সুবিধা।</p></article>
+   <article class="ss-revenue-card ss-reveal"><small data-bn="০৩ / অংশীদার" data-en="03 / PARTNERS">০৩ / অংশীদার</small><div class="metric" data-bn="পার্টনারশিপ" data-en="Partnerships">পার্টনারশিপ</div><h3 data-bn="কাঁচামাল পার্টনারশিপ" data-en="Raw material partnerships">কাঁচামাল পার্টনারশিপ</h3><p data-bn="Planned partnership stream: উদ্যোক্তাদের কাঁচামাল সরবরাহকারী ও শিল্প-সেবা পার্টনারদের সঙ্গে সংযোগ।" data-en="Planned partnership stream: connect entrepreneurs with raw-material suppliers and industrial service partners.">উদ্যোক্তাদের কাঁচামাল সরবরাহকারী ও শিল্প-সেবা পার্টনারদের সঙ্গে সংযোগ।</p></article>
+  </div>
+ </div>
+</section>
+
+<div class="unit-economics"><h3 data-bn="Unit economics — assumptions to validate" data-en="Unit economics — assumptions to validate">Unit economics — assumptions to validate</h3><div class="unit-econ-grid">
+<div><small data-bn="গড় booking value" data-en="AVERAGE BOOKING VALUE">গড় booking value</small><strong>৳5,000*</strong><span data-bn="প্রতি booking-এর গড় মোট মূল্য" data-en="Average gross value per booking">প্রতি booking-এর গড় মোট মূল্য</span></div>
+<div><small data-bn="প্রতি booking commission" data-en="COMMISSION PER BOOKING">প্রতি booking commission</small><strong>ABV × 10–15%</strong><span data-bn="প্রস্তাবিত commission formula" data-en="Proposed commission formula">প্রস্তাবিত commission formula</span></div>
+<div><small data-bn="প্রতি factory মাসিক booking" data-en="MONTHLY BOOKINGS / FACTORY">প্রতি factory মাসিক booking</small><strong>20 / month*</strong><span data-bn="মাসে গড় booking সংখ্যা" data-en="Average bookings per month">মাসে গড় booking সংখ্যা</span></div></div>
+<p data-bn="মাসিক commission = average booking value × commission rate × monthly booking count। Payment fees, support, refunds ও customer acquisition বাদ দিয়ে contribution margin হিসাব করুন।" data-en="Monthly commission = average booking value × commission rate × monthly booking count. Calculate contribution margin after payment fees, support, refunds, and customer acquisition.">মাসিক commission = average booking value × commission rate × monthly booking count। Payment fees, support, refunds ও customer acquisition বাদ দিয়ে contribution margin হিসাব করুন।</p></div>
+<div class="scale-roadmap"><h3 data-bn="Scale roadmap" data-en="Scale roadmap">Scale roadmap</h3><div class="roadmap-grid">
+<article><small>PHASE 01</small><h4 data-bn="প্রাথমিক শিল্প ক্লাস্টার" data-en="Initial industrial clusters">প্রাথমিক শিল্প ক্লাস্টার</h4><p>Mirpur · Gazipur · Narayanganj</p><strong>Q1 2027 · Proposed pilot</strong><span data-bn="লক্ষ্য factory, machine ও booking: 5 factories · 20 machines · 50 bookings (proposed)" data-en="Target factories, machines, bookings: 50 factories · 250 machines · 1,000 entrepreneurs (proposed)">লক্ষ্য factory, machine ও booking: [FILL IN: target numbers]</span></article>
+<article><small>PHASE 02</small><h4 data-bn="অন্যান্য শিল্পাঞ্চল" data-en="Other industrial clusters">অন্যান্য শিল্পাঞ্চল</h4><p data-bn="নতুন cluster-এ সম্প্রসারণ" data-en="Expand into additional clusters">নতুন cluster-এ সম্প্রসারণ</p><strong>Q3–Q4 2027 · Proposed expansion</strong><span data-bn="লক্ষ্য শহর ও supply density: Dhaka, Chattogram and Sylhet · 20 factories · 100 machines (proposed)" data-en="Target cities and supply density: [FILL IN: target cities and listings]">লক্ষ্য শহর ও supply density: [FILL IN: target cities and listings]</span></article>
+<article><small>PHASE 03</small><h4 data-bn="সারা বাংলাদেশ" data-en="Nationwide">সারা বাংলাদেশ</h4><p data-bn="জাতীয় পর্যায়ে সম্প্রসারণ" data-en="Nationwide expansion">জাতীয় পর্যায়ে সম্প্রসারণ</p><strong>2028 onward · Conditional national scale</strong><span data-bn="লক্ষ্য উদ্যোক্তা ও factory: [FILL IN: target numbers]" data-en="Target entrepreneurs and factories: [FILL IN: target numbers]">লক্ষ্য উদ্যোক্তা ও factory: [FILL IN: target numbers]</span></article>
+</div></div>
+<section class="ss-section" id="impact" data-no-3d="true">
+ <div class="wrap ss-impact">
+  <div><div class="ss-kicker ss-reveal" data-bn="প্রভাব / OUR IMPACT" data-en="Our Impact">প্রভাব / OUR IMPACT</div><h2 class="ss-heading ss-reveal" data-bn="শিল্পের সক্ষমতা। <span>সবার জন্য।</span>" data-en="Industrial capacity. <span>Within everyone's reach.</span>">শিল্পের সক্ষমতা। <span>সবার জন্য।</span></h2><p class="ss-sub ss-reveal" data-bn="অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।" data-en="Put idle machines to work, lower the entry barrier for new entrepreneurs, and make better use of existing factory capacity to build a more inclusive industrial ecosystem.">অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।</p><div class="ss-impact-points"><div class="ss-impact-point" data-bn="নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ" data-en="Easier access to production for new entrepreneurs">নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ</div><div class="ss-impact-point" data-bn="কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়" data-en="Additional income from idle factory capacity">কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়</div><div class="ss-impact-point" data-bn="স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা" data-en="Support for local manufacturing and small industries">স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা</div><div class="ss-impact-point" data-bn="সম্পদের দক্ষ ব্যবহার ও সহযোগিতা" data-en="Efficient resource use and collaboration">সম্পদের দক্ষ ব্যবহার ও সহযোগিতা</div></div></div>
+  <a class="ss-sdg-badge ss-reveal" href="https://sdgs.un.org/goals/goal9" target="_blank" rel="noopener noreferrer" aria-label="United Nations Sustainable Development Goal 9, targets 9.2 and 9.3"><strong>9</strong><span data-bn="জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ৯ — লক্ষ্য ৯.২ ও ৯.৩" data-en="UN Sustainable Development Goal 9 — Targets 9.2 and 9.3">জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ৯ — লক্ষ্য ৯.২ ও ৯.৩</span></a>
+
+<div class="impact-metrics"><p class="assumption-note" data-bn="* পরিকল্পনার জন্য illustrative assumption/target; actual performance নয়।" data-en="* Illustrative planning assumptions/targets; not actual performance.">* পরিকল্পনার জন্য illustrative assumption/target; actual performance নয়.</p><h3 data-bn="Impact metrics ও SDG indicator mapping" data-en="Impact metrics & SDG indicator mapping">Impact metrics ও SDG indicator mapping</h3><p data-bn="নিচের সংখ্যাগুলো proposed pilot targets, achieved impact নয়। এগুলো project-level proxy; official UN indicator-এর সরাসরি পরিমাপ নয়।" data-en="The figures below are proposed pilot targets, not achieved impact. They are project-level proxies, not direct UN indicator measurements.">এগুলো project-level proxy, official UN indicator-এর সরাসরি পরিমাপ নয়। baseline ও target বাস্তব data দিয়ে পূরণ করুন।</p><div class="impact-metric-grid">
+<article><strong>100 hours*</strong><h4 data-bn="ব্যবহৃত idle machine hours" data-en="Idle machine hours utilized">ব্যবহৃত idle machine hours</h4><small data-bn="SDG 9.2.1 · উৎপাদনশিল্পের value added (project proxy)" data-en="SDG 9.2.1 · Manufacturing value added (project proxy)">SDG 9.2.1 · উৎপাদনশিল্পের value added (project proxy)</small></article>
+<article><strong>10 jobs*</strong><h4 data-bn="উৎপাদনে সৃষ্ট কর্মসংস্থান" data-en="Manufacturing jobs enabled">উৎপাদনে সৃষ্ট কর্মসংস্থান</h4><small data-bn="SDG 9.2.2 · উৎপাদনশিল্পে কর্মসংস্থান" data-en="SDG 9.2.2 · Manufacturing employment">SDG 9.2.2 · উৎপাদনশিল্পে কর্মসংস্থান</small></article>
+<article><strong>৳5,000 / month*</strong><h4 data-bn="কারখানা মালিকের অতিরিক্ত আয়" data-en="Additional factory-owner income">কারখানা মালিকের অতিরিক্ত আয়</h4><small data-bn="SDG 9.3.1 · ক্ষুদ্র শিল্পের value added (project proxy)" data-en="SDG 9.3.1 · Small-scale industry value added (project proxy)">SDG 9.3.1 · ক্ষুদ্র শিল্পের value added (project proxy)</small></article>
+<article><strong>10 enterprises*</strong><h4 data-bn="সেবা পাওয়া ক্ষুদ্র উদ্যোগ" data-en="Small-scale enterprises served">সেবা পাওয়া ক্ষুদ্র উদ্যোগ</h4><small>SDG 9.3.1 · Small-scale industry value added (project proxy)</small></article>
+<article><strong>Not in pilot scope</strong><h4 data-bn="formal credit access পাওয়া উদ্যোগ" data-en="Enterprises accessing formal credit">formal credit access পাওয়া উদ্যোগ</h4><small data-bn="SDG 9.3.2 · ঋণ বা credit line-সহ ক্ষুদ্র শিল্প" data-en="SDG 9.3.2 · Small-scale industries with a loan or line of credit">SDG 9.3.2 · ঋণ বা credit line-সহ ক্ষুদ্র শিল্প</small></article>
+</div></div><p class="competition-category" data-bn="Aethermind 2026 · Category: Industry and Enterprise Automation" data-en="Aethermind 2026 · Category: Industry and Enterprise Automation">Aethermind 2026 · Category: Industry and Enterprise Automation</p>
+ </div>
+</section>
+<section class="ss-section" id="faq">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="নিরাপত্তা ও FAQ" data-en="TRUST & FAQ">নিরাপত্তা ও FAQ</div>
+  <h2 class="ss-heading ss-reveal" data-bn="আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span>" data-en="Keep your ideas <span>protected.</span>">আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span></h2>
+  <div class="ss-faq ss-reveal">
+   <details><summary data-bn="ডিজাইন চুরির ভয় থাকবে না?" data-en="How do you protect my product design?">ডিজাইন চুরির ভয় থাকবে না?</summary><p data-bn="Planned feature: ডিজিটাল NDA ও reporting workflow ভবিষ্যৎ build scope-এ; Round 1 mockup-এ চালু নয়।" data-en="Planned feature: a digital NDA and reporting workflow are intended for a future release; neither is active in this Round 1 mockup.">Planned feature: ডিজিটাল NDA ও রিপোর্টিং workflow ভবিষ্যৎ build scope-এ; Round 1 mockup-এ চালু নয়।<span class="faq-tag" data-bn="Planned feature" data-en="Planned feature">Planned feature</span></p></details>
+   <details><summary data-bn="মেশিন বুকিংয়ের আগে কি কারখানা দেখা যাবে?" data-en="Can I inspect a factory before booking?">মেশিন বুকিংয়ের আগে কি কারখানা দেখা যাবে?</summary><p data-bn="Planned feature: factory visit বা inspection option ভবিষ্যৎ owner workflow ও factory policy অনুযায়ী নির্ধারণ করা হবে।" data-en="Planned feature: factory visits or inspections may be offered through a future owner workflow, subject to factory policy.">লিস্টিংয়ের তথ্য, ছবি ও সুবিধা দেখে প্রাথমিকভাবে বাছাই করা যাবে। বুকিংয়ের আগে ভিজিট বা যাচাইয়ের সুযোগ নির্ধারণ করা হবে কারখানার নীতিমালা অনুযায়ী।</p></details>
+   <details><summary data-bn="কত সময়ের জন্য মেশিন ভাড়া নেওয়া যাবে?" data-en="How long can I rent a machine?">কত সময়ের জন্য মেশিন ভাড়া নেওয়া যাবে?</summary><p data-bn="বুকিংয়ের জন্য ২ ঘণ্টা, ১ দিন ও ১ সপ্তাহের স্লট রাখা হবে। নির্দিষ্ট মেশিনের প্রাপ্যতা ও মালিকের শর্ত অনুযায়ী সময় বেছে নেওয়া যাবে।" data-en="Booking slots will include 2 hours, 1 day, and 1 week, subject to machine availability and owner terms.">বুকিংয়ের জন্য ২ ঘণ্টা, ১ দিন ও ১ সপ্তাহের স্লট রাখা হবে। নির্দিষ্ট মেশিনের প্রাপ্যতা ও মালিকের শর্ত অনুযায়ী সময় বেছে নেওয়া যাবে।</p></details>
+  </div>
+ </div>
+</section>
+<section class="ss-section" id="owners" data-no-3d="true">
+ <div class="wrap">
+  <div class="ss-kicker ss-reveal" data-bn="কারখানার মালিক / FACTORY OWNERS" data-en="Factory Owners">কারখানার মালিক / FACTORY OWNERS</div>
+  <h2 class="ss-heading ss-reveal" data-bn="অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span>" data-en="Earn from your <span>idle capacity.</span>">অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span></h2>
+  <p class="ss-sub ss-reveal" data-bn="আপনার মেশিন ও কর্মক্ষেত্রের খালি সময় ShilpoShare-এ তালিকাভুক্ত করার আগ্রহ জানান।" data-en="Tell us you're interested in listing your available machines and workspace on ShilpoShare.">আপনার মেশিন ও কর্মক্ষেত্রের খালি সময় ShilpoShare-এ তালিকাভুক্ত করার আগ্রহ জানান।</p>
+  <form class="waitlist-form ss-reveal" id="waitlistForm">
+   <label><span data-bn="আপনার নাম" data-en="Your name">আপনার নাম</span><input name="name" type="text" autocomplete="name" required placeholder="নাম লিখুন" data-placeholder-bn="নাম লিখুন" data-placeholder-en="Enter your name"></label>
+   <label><span data-bn="যোগাযোগের তথ্য" data-en="Email or phone">যোগাযোগের তথ্য</span><input name="contact" type="text" autocomplete="email" required placeholder="ইমেইল বা ফোন নম্বর" data-placeholder-bn="ইমেইল বা ফোন নম্বর" data-placeholder-en="Email or phone number"></label>
+   <button class="btn-primary" type="submit" data-bn="আগ্রহ জানান ↗" data-en="Join the interest list ↗">আগ্রহ জানান ↗</button>
+   <p class="form-note" data-bn="এটি প্রিভিউ ফর্ম; এখনো সার্ভারে তথ্য পাঠায় বা সংরক্ষণ করে না।" data-en="Preview form only; submissions are not sent to or stored on a server yet.">এটি প্রিভিউ ফর্ম; এখনো সার্ভারে তথ্য পাঠায় বা সংরক্ষণ করে না।</p>
+   <p class="form-status" id="waitlistStatus" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<section class="factory-gallery" id="factory-gallery" data-no-3d="true">
+ <div class="wrap">
+  <div class="factory-gallery-head">
+   <div>
+    <div class="ss-kicker" data-bn="উৎপাদনের জায়গা / FACTORY SPACES" data-en="Factory Spaces">উৎপাদনের জায়গা / FACTORY SPACES</div>
+    <h2 class="ss-heading" data-bn="মেশিন আছে। <span>সম্ভাবনাও আছে।</span>" data-en="Machines ready. <span>New possibilities ahead.</span>">মেশিন আছে। <span>সম্ভাবনাও আছে।</span></h2>
+    <p class="ss-sub" data-bn="সেলাই, প্রিন্টিং, প্যাকেজিং থেকে CNC কাটিং—আপনার পণ্যের জন্য দরকারি উৎপাদন সক্ষমতা এক জায়গায়।" data-en="From sewing and printing to packaging and CNC cutting, find the production capacity your product needs.">সেলাই, প্রিন্টিং, প্যাকেজিং থেকে CNC কাটিং—আপনার পণ্যের জন্য দরকারি উৎপাদন সক্ষমতা এক জায়গায়।</p>
+   </div>
+  </div>
+  <div class="factory-gallery-grid">
+   <article class="factory-gallery-card"><img src="assets/factories/sewing-line.svg" alt="Garment sewing production line" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="গার্মেন্টস সেলাই লাইন" data-en="Garment sewing line">গার্মেন্টস সেলাই লাইন</strong><span data-bn="বস্ত্র" data-en="Textile">বস্ত্র</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/printing-press.svg" alt="Digital printing press" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="ডিজিটাল প্রিন্টিং" data-en="Digital printing">ডিজিটাল প্রিন্টিং</strong><span data-bn="প্রিন্টিং" data-en="Printing">প্রিন্টিং</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/packaging-line.svg" alt="Industrial packaging line" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="প্যাকেজিং লাইন" data-en="Packaging line">প্যাকেজিং লাইন</strong><span data-bn="প্যাকেজিং" data-en="Packaging">প্যাকেজিং</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/cnc-cutter.svg" alt="CNC cutting machine" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="CNC কাটিং মেশিন" data-en="CNC cutting machine">CNC কাটিং মেশিন</strong><span data-bn="প্রকৌশল" data-en="Engineering">প্রকৌশল</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/embroidery.svg" alt="Industrial embroidery machine" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="এমব্রয়ডারি মেশিন" data-en="Embroidery machine">এমব্রয়ডারি মেশিন</strong><span data-bn="বস্ত্র" data-en="Textile">বস্ত্র</span></div></article>
+   <article class="factory-gallery-card"><img src="assets/factories/leather-cutting.svg" alt="Leather cutting workstation" width="1200" height="750" loading="lazy" decoding="async"><div class="factory-gallery-caption"><strong data-bn="লেদার কাটিং" data-en="Leather cutting">লেদার কাটিং</strong><span data-bn="চামড়াজাত পণ্য" data-en="Leather">চামড়াজাত পণ্য</span></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="ss-cta-band" data-no-3d="true">
+ <div class="wrap ss-cta-inner"><div class="ss-reveal"><h2 data-bn="আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।" data-en="Make your next product <br>happen here.">আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।</h2><p data-bn="কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।" data-en="Share factory capacity. Move your own brand forward.">কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।</p></div><a class="ss-cta-link ss-reveal" href="app.html#/owner-listing"><span data-bn="ShilpoShare-এর সঙ্গে যুক্ত হোন" data-en="Get started with ShilpoShare">ShilpoShare-এর সঙ্গে যুক্ত হোন</span><strong>↗</strong></a></div>
+</section>
+<footer class="ss-footer" data-no-3d="true"><div class="wrap ss-footer-inner"><div><div class="ss-footer-brand"><img class="footer-brand-logo" src="assets/shilposhare-logo.svg" alt="">Shilpo<span>Share</span></div><small data-bn="কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।" data-en="Factory capacity, within everyone's reach.<br>© 2026 ShilpoShare. All rights reserved.">কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।</small><small class="ai-assets-note">Illustration origins are not documented yet · see README.</small></div><div class="ss-footer-links"><a href="#problem" data-bn="সমস্যা" data-en="Problem">সমস্যা</a><a href="#solution" data-bn="সমাধান" data-en="Solution">সমাধান</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#faq" data-bn="নিরাপত্তা" data-en="Trust & FAQ">নিরাপত্তা</a><a href="#top" data-bn="উপরে যান ↑" data-en="Back to top ↑">উপরে যান ↑</a></div></div></footer>
+
+</main>
+<script>
+(()=>{
+ 'use strict';
+ let lang='bn';
+ const toggle=document.getElementById('langToggle');
+ function setLang(next){
+  lang=next;
+  document.documentElement.lang=lang;
+  document.dispatchEvent(new CustomEvent("ss:language",{detail:lang}));
+  document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.innerHTML=el.dataset[lang];});
+  document.querySelectorAll('[data-placeholder-bn][data-placeholder-en]').forEach(el=>{el.placeholder=el.dataset[lang==='bn'?'placeholderBn':'placeholderEn'];});
+  toggle.innerHTML=lang==='bn'?'<span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">BN</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';
+  toggle.setAttribute('aria-label',lang==='bn'?'Switch to English':'বাংলায় পরিবর্তন করুন');
+  const title=lang==='bn'?'ShilpoShare — কারখানা নেই? সমস্যা নেই।':'ShilpoShare — No factory? No problem.';
+  document.title=title;
+  const og=document.querySelector('meta[property="og:title"]');if(og)og.content=title;
+ }
+
+ toggle.addEventListener('click',()=>setLang(lang==='bn'?'en':'bn'));
+ const menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
+ const menuItems=()=>Array.from(links.querySelectorAll('a[href]'));
+ function closeMenu(returnFocus){
+  links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');menu.textContent='☰';
+  if(returnFocus)menu.focus();
+ }
+ function openMenu(){
+  links.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu');menu.textContent='✕';
+  if(menuItems()[0])menuItems()[0].focus();
+ }
+ menu.addEventListener('click',()=>links.classList.contains('open')?closeMenu(false):openMenu());
+ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
+ document.addEventListener('keydown',event=>{
+  if(!links.classList.contains('open'))return;
+  if(event.key==='Escape'){event.preventDefault();closeMenu(true);return;}
+  if(event.key!=='Tab')return;
+  const items=Array.from(document.querySelectorAll('.nav-inner a[href],.nav-inner button:not([disabled])')).filter(item=>item.offsetParent!==null);
+  const first=items[0],last=items[items.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+ });
+ window.addEventListener('resize',()=>{if(window.innerWidth>760&&links.classList.contains('open'))closeMenu(false);});
+ const areas=[{value:'Mirpur',bn:'মিরপুর',en:'Mirpur'},{value:'Gazipur',bn:'গাজীপুর',en:'Gazipur'},{value:'Narayanganj',bn:'নারায়ণগঞ্জ',en:'Narayanganj'}];
+ const machines=[
+  {value:'Sewing',bn:'সেলাই মেশিন',en:'Sewing machine',names:['Mirpur Stitch Lab','Gazipur Apparel Works','Narayanganj Needle House'],rates:[250,300,280]},
+  {value:'Printing',bn:'প্রিন্টিং মেশিন',en:'Printing machine',names:['Mirpur Print Studio','Gazipur Color Works','Narayanganj Press Hub'],rates:[400,450,420]},
+  {value:'Packaging',bn:'প্যাকেজিং মেশিন',en:'Packaging machine',names:['Mirpur Pack House','Gazipur PackLine','Narayanganj Packaging Lab'],rates:[350,320,380]},
+  {value:'CNC',bn:'CNC মেশিন',en:'CNC machine',names:['Mirpur Precision Lab','Gazipur CNC Works','Narayanganj Metal Studio'],rates:[700,650,750]}
+ ];
+ const factories=[];
+ machines.forEach(machine=>areas.forEach((area,index)=>{[0,1,2].forEach(copy=>factories.push({area:area.value,areaBn:area.bn,areaEn:area.en,machine:machine.value,machineBn:machine.bn,machineEn:machine.en,name:copy===0?machine.names[index]:area.en+' '+machine.value+(copy===1?' Studio':' Works'),rate:machine.rates[index]+copy*50}));}));
+ const search=document.getElementById('search');
+ search.addEventListener('submit',event=>{event.preventDefault();const params=new URLSearchParams({area:document.getElementById('area').value,machine:document.getElementById('machine').value,duration:document.getElementById('duration').value});window.location.href='./app.html#/factories?'+params.toString();});
+ document.getElementById('waitlistForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  document.getElementById('waitlistStatus').textContent=lang==='bn'?'এটি প্রিভিউ ফর্ম—আপনার তথ্য পাঠানো বা সংরক্ষণ করা হয়নি।':'This is a preview form—your details have not been sent or stored.';
+ });
+ const digits=n=>String(n).replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[Number(d)]),stats=Array.from(document.querySelectorAll('[data-count]'));
+ let counted=false;
+ function countStats(){
+  if(counted)return;counted=true;
+  stats.forEach(el=>{
+   const target=Number(el.dataset.count),suffix=el.textContent.trim().replace(/[০-৯0-9]/g,''),start=performance.now(),duration=1050;
+   function tick(now){const p=Math.min(1,(now-start)/duration),value=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=(lang==='bn'?digits(value):value)+suffix;if(p<1)requestAnimationFrame(tick);}
+   requestAnimationFrame(tick);
+  });
+ }
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){countStats();observer.disconnect();}},{threshold:.3});
+  const statsSection=document.querySelector('.stats');if(statsSection)observer.observe(statsSection);
+ }else countStats();
+})();
+</script>
+<script>
+(()=> {
+ const items=[...document.querySelectorAll('.ss-reveal')];
+ if(!('IntersectionObserver' in window)){items.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  });
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ items.forEach((el,i)=>{el.style.transitionDelay=(i%3)*65+'ms';observer.observe(el);});
+})();
+</script>
+<script type="module" src="js/theme.js?v=2"></script>
+
+<!-- Supplied scroll-driven 3D machines (global Three.js r128) -->
+<script>
+window.ShilpoConfig = {
+  sections: [
+    { selector: '#demo', machine: 'factory' },
+    { selector: '#problem', machine: 'robot' },
+    { selector: '#solution', machine: 'delta' },
+    { selector: '#how', machine: 'printer' },
+    { selector: '#faq', machine: 'laser' }
+  ],
+  autoSplit: false,
+  hideSelectors: ['[data-no-3d]', 'footer', '#owners'],
+  hideMargin: 40,
+  desktopMin: 900,
+  widthVW: 38,
+  top: 104,
+  zIndex: 5,
+  zoom: 1.15,
+  maxPixelRatio: 2,
+  showLabel: true
+};
+</script>
+<script>
+/* Start the scene; shilposhare-3d.js imports the locally vendored Three.js r160 module. */
+var sceneScript = document.createElement('script');
+sceneScript.src = './shilposhare-3d.js?v=20261203-local-r160';
+sceneScript.onerror = function () { console.error('ShilpoShare 3D: scene script failed to load.'); };
+document.body.appendChild(sceneScript);
+</script>
+</body></html>
