@@ -39,7 +39,7 @@ function mergeStatic(root,motion){
  root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||obj.userData.noMerge)return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}const material=obj.material;if(Array.isArray(material))return;const key=material.uuid;if(!parts.has(key))parts.set(key,{material,geometries:[]});const g=obj.geometry.clone();g.applyMatrix4(obj.matrixWorld);parts.get(key).geometries.push(g);});
  const merged=[];
  for(const {material,geometries} of parts.values()){const g=concatGeometry(geometries);GEOS.set("merged:"+GEOS.size,g);const mesh=new THREE.Mesh(g,material);mesh.frustumCulled=true;root.add(mesh);merged.push(g);for(const source of geometries)source.dispose();}
- root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||obj.userData.noMerge||merged.includes(obj.geometry))return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}if(obj.parent)obj.parent.remove(obj);});
+ const doomed=[];root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||obj.userData.noMerge||merged.includes(obj.geometry))return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}doomed.push(obj);});doomed.forEach(obj=>obj.parent&&obj.parent.remove(obj));
  if(merged.length){const silhouette=concatGeometry(merged),edges=new THREE.EdgesGeometry(silhouette,24);GEOS.set("silhouette:"+GEOS.size,edges);if(!outlineMaterial){outlineMaterial=new THREE.LineBasicMaterial({color:0x0E0E0E,transparent:true,opacity:.7,depthWrite:false});MATS.set("outline",outlineMaterial);}const lines=new THREE.LineSegments(edges,outlineMaterial);lines.renderOrder=3;root.add(lines);silhouette.dispose();}
 }
 function getShadowTexture(){
