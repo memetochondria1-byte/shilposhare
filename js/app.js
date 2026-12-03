@@ -20,10 +20,12 @@ function n(tag, attrs={}, children=[]) {
     else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(),value);
     else node.setAttribute(key,String(value));
   }
-  for (const child of (Array.isArray(children)?children:[children])) {
-    if (child === null || child === undefined) continue;
+  const appendChild = child => {
+    if (child === null || child === undefined) return;
+    if (Array.isArray(child)) { child.forEach(appendChild); return; }
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
-  }
+  };
+  appendChild(children);
   return node;
 }
 const bn = () => language()==="bn";
@@ -210,7 +212,7 @@ async function bookingPage(root,params) {
     try {
       const booking=await api.bookings.create({
         factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user?.id||"user-buyer",
-        factoryName:factory.name,machineName:machine.type,startAt,endAt:end.toISOString().slice(0,16),
+        factoryName:factory.name,machineName:machine.type,startAt,endAt:localEnd,
         durationHours:Number(duration.value),hourlyRate:Number(machine.hourlyRate),
         estimatedTotal:Number(machine.hourlyRate)*Number(duration.value)+Number(machine.operatorFee||0),
         operatorFee:Number(machine.operatorFee||0),demo:true
