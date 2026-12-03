@@ -2,117 +2,142 @@
 
 **A bilingual shared-production marketplace concept for Bangladesh.**
 
-Entrepreneurs can browse sample factories and machines, compare synthetic hourly/daily rates, and walk through a booking-request preview. Factory owners can complete a separate static listing form and see a local success preview.
+ShilpoShare is a proposed marketplace where small entrepreneurs can discover sample factory machines and workspace for short-term production, while factory owners can present idle capacity for hourly or daily rental. The initial concept focuses on Mirpur, Gazipur and Narayanganj.
 
-## Status
+## Competition status
 
-**Round 1 static frontend mockup, no backend/database/AI code.**
+**Aethermind 2026 — Round 1 static frontend mockup, no backend/database/AI code.**
 
-- No backend, database, schema, server API, external API integration, AI model, inference, or AI/ML code is part of this mockup.
-- All catalogue content and machine/factory illustrations are sample/demo content, not verified listings.
-- Booking and owner-listing forms are UI demonstrations. Their values are used only in temporary JavaScript screen state and are not transmitted or persisted. Refreshing the page resets the flow.
-- No real booking request, payment, identity check, factory verification, or NDA is performed.
-- Planned features are labelled as planned and are not active in Round 1.
+- This repository demonstrates a clickable frontend journey using hardcoded sample data.
+- There is no backend, database, schema, server API, external API integration, AI model, inference, or AI/ML code in this Round 1 mockup.
+- Search, filters, machine details, booking review/confirmation and owner listing are frontend demonstrations only.
+- Form values are not sent to a server and are not persisted. Booking confirmation exists only in temporary in-memory screen state and resets on refresh.
+- Factory names, photos, machine availability, rates and booking details are sample content, not verified real-world listings or market research.
+- No real booking, payment, factory verification, identity check or NDA is performed.
+- Any future backend, payment, verification, NDA or operator-support work is planned scope only.
 
-## Live link
+## Live demo
 
-https://shilposhare.vercel.app/
+- Landing page: https://shilposhare.vercel.app/
+- Demo app: https://shilposhare.vercel.app/app.html#/factories
+- Repository: https://github.com/memetochondria1-byte/shilposhare
 
-Demo app: https://shilposhare.vercel.app/app.html#/factories
+## Competition alignment
 
-## Competition
+- **Event:** Aethermind 2026
+- **Category:** Industry and Enterprise Automation
+- **SDG alignment:** Goal 9, Targets 9.2 and 9.3
+- **Initial concept locations:** Mirpur, Gazipur and Narayanganj, Bangladesh
 
-- Aethermind 2026
-- Category: Industry and Enterprise Automation
-- SDG 9 — Targets 9.2 and 9.3
+## Team
 
-## Team members
-
-Replace placeholders with the final team details.
-
-| Name | University | GitHub username |
+| Role | University | GitHub |
 |---|---|---|
-| [FILL IN: team member 1] | [FILL IN] | [FILL IN] |
-| [FILL IN: team member 2] | [FILL IN] | [FILL IN] |
-| [FILL IN: team member 3] | [FILL IN] | [FILL IN] |
-| [FILL IN: add/remove rows as needed] | [FILL IN] | [FILL IN] |
+| Project maintainer | Independent University, Bangladesh (IUB) | [memetochondria1-byte](https://github.com/memetochondria1-byte) |
 
-## Tech stack
+The full team roster was not available in the project information when this README was prepared. Add the remaining members' names, universities and GitHub usernames after confirming the final team list. Do not infer membership from repository contributors alone.
 
-Only technologies present in the repository:
+**Project/team label used for the repository license:** ShilpoShare Team.
+
+## Market sizing and validation approach
+
+No TAM/SAM/SOM figures, interview counts or survey results are claimed because no verifiable primary research dataset or source has been supplied.
+
+Use these definitions when the team completes its research:
+
+- **TAM:** Bangladesh-wide annual addressable rental value for relevant manufacturing machine-hours. Calculate from eligible machine capacity, bookable hours, utilization assumptions and validated rental rates.
+- **SAM:** The portion of TAM serviceable in the initial Mirpur, Gazipur and Narayanganj clusters, limited to relevant machine categories and reachable factory partners.
+- **SOM:** The share the team can realistically serve during the chosen pilot period, constrained by signed/consenting supply, operational capacity and validated demand.
+- **Primary research:** Interview factory owners and small entrepreneurs; record date, participant segment, consent, question set and anonymized findings. Run a documented survey only when the response count and collection method can be reported accurately.
+
+Until that work is complete, the landing page labels market sizing and research as unvalidated rather than inventing statistics.
+
+## Illustrative planning assumptions
+
+The website uses a **proposed 10–15% booking commission** as a business-model hypothesis, not an established market rate.
+
+For discussion only, the current unit-economics scenario uses:
+- Average booking value: **BDT 5,000** (illustrative assumption, not observed transaction data).
+- Bookings per factory per month: **20** (illustrative utilization assumption, not a forecast).
+- Gross platform commission per booking at 10–15%: **BDT 500–750**, before payment fees, support, refunds, taxes and customer acquisition costs.
+- Illustrative monthly gross commission per factory at those assumptions: **BDT 10,000–15,000**, before costs and only if all assumed bookings complete successfully.
+
+The roadmap and SDG cards show proposed pilot targets, not achieved impact. Validate them with factory partners and real pilot activity before presenting them as results.
+
+## Tech stack actually present
 
 - HTML5
 - CSS3
-- Vanilla JavaScript (native ES modules)
-- SVG illustrations and icons (inline and standalone)
-- Three.js r160, locally vendored for the landing-page 3D visual
-- GSAP and ScrollTrigger are vendored but not currently loaded by the page
-- Ador Bold local font file: `fonts/ador-bold.ttf`
-- Browser-native DOM, URLSearchParams, IntersectionObserver, requestAnimationFrame and form validation APIs
-- Browser localStorage is used only for the light/dark theme preference; booking and listing form values are not persisted
-- No framework, package manager, build step, backend or database
+- Vanilla JavaScript using native ES modules
+- Inline and standalone SVG illustrations/icons
+- Three.js r160, locally vendored for the landing-page and demo 3D visuals
+- GSAP 3.12.5 and ScrollTrigger 3.12.5 are present in `vendor/`, but are not loaded by the current page scripts
+- Local Ador Bold font file: `fonts/ador-bold.ttf`
+- Browser-native DOM, URL/hash routing, URLSearchParams, IntersectionObserver, requestAnimationFrame and native form validation
+- Browser `localStorage` is used only for the light/dark theme preference; booking and listing form values are not persisted
+- No frontend framework, package manager or build step
 
-## Third-party / open-source tools
+## Third-party / open-source tools and licenses
 
-| Tool / asset | Repository location | License / notes |
+| Tool / asset | Location | License / status |
 |---|---|---|
-| Three.js r160 | `vendor/three.module.min.js` | MIT; license copy: `vendor/THREE-LICENSE.txt` |
-| GSAP 3.12.5 | `vendor/gsap.min.js` | GreenSock Standard License; vendored, not loaded by current page scripts. Review https://gsap.com/standard-license |
-| ScrollTrigger 3.12.5 | `vendor/ScrollTrigger.min.js` | GreenSock Standard License; vendored, not loaded by current page scripts. Review https://gsap.com/standard-license |
-| Ador Bold font | `fonts/ador-bold.ttf` | [CONFIRM: font author/source and redistribution license; no font license file is in this repository] |
-| Icons | Inline/native SVG | No third-party icon library identified |
-| External CDNs / APIs | None used by the current page scripts | No active external CDN or API integration identified |
+| Three.js r160 | `vendor/three.module.min.js` | MIT; repository includes `vendor/THREE-LICENSE.txt` |
+| GSAP 3.12.5 | `vendor/gsap.min.js` | GreenSock Standard License; vendored but not loaded by current page scripts. Review the applicable terms at https://gsap.com/standard-license |
+| ScrollTrigger 3.12.5 | `vendor/ScrollTrigger.min.js` | GreenSock Standard License; vendored but not loaded by current page scripts. Review the applicable terms at https://gsap.com/standard-license |
+| Ador Bold | `fonts/ador-bold.ttf` | Source and redistribution permission are not documented in this repository. Confirm with the font provider before redistribution. |
+| Icons and illustrations | Inline SVG and `assets/` | No third-party icon package identified. Individual asset creators/origins are not documented yet. |
+| External CDN / API | None identified in current page scripts | No active external API integration is part of this mockup. |
 
-The root MIT license applies to project code only; it does not replace third-party licenses.
+The repository's MIT license applies to ShilpoShare project code only. It does not override the license terms of vendored libraries or fonts.
 
 ## AI Tools Used
 
-Disclose tools actually used by any team member. Current known development assistance:
+Known AI-assisted development disclosure for this repository:
 
 | Tool | Use | Scope |
 |---|---|---|
-| ChatGPT (OpenAI) | Planning, code assistance, code review and documentation/compliance editing | ShilpoShare planning and repository edits |
-| [FILL IN: other AI tool, or “None”] | [FILL IN: actual purpose, or “N/A”] | [FILL IN: files/assets, or “N/A”] |
-| [FILL IN: any AI tool used by any team member for code, research, data, images, video or audio; or “None”] | [FILL IN] | [FILL IN] |
+| ChatGPT (OpenAI) | Planning, implementation assistance, code review and documentation/compliance editing | ShilpoShare project planning and frontend repository work |
+| Other AI tools | No other tools are identified in the project information currently available | The team should confirm whether any member used AI tools for code, research, data, images, video or audio before submission |
 
-Do not assume or list tools that were not used. Confirm with every team member before submission.
+This section must reflect the actual use of every team member. Do not report a tool as unused until the full team has confirmed.
 
 ## AI-Generated Assets
 
-Asset origin cannot be determined reliably from SVG/source files alone. Ask the creator or supplier to confirm each item. Keep `[CONFIRM]` until verified. If an asset is confirmed AI-generated, add a visible “AI-generated” label next to that asset in the UI and an appropriate alt-text note. Do not label an unconfirmed asset as AI-generated.
+No asset is labelled as AI-generated because the source/origin of the existing SVGs and illustrations has not been confirmed by their creators. Unknown origin does **not** mean an asset is AI-generated.
 
-| Asset | Location | Origin |
+| Asset | Location | Current origin record |
 |---|---|---|
-| CNC cutter | `assets/factories/cnc-cutter.svg` | [CONFIRM] |
-| Embroidery machine | `assets/factories/embroidery.svg` | [CONFIRM] |
-| Garment press | `assets/factories/garment-press.svg` | [CONFIRM] |
-| Industrial sewing machine | `assets/factories/industrial-sewing.svg` | [CONFIRM] |
-| Laser cutter | `assets/factories/laser-cutter.svg` | [CONFIRM] |
-| Leather cutting | `assets/factories/leather-cutting.svg` | [CONFIRM] |
-| Packaging line | `assets/factories/packaging-line.svg` | [CONFIRM] |
-| Printing press | `assets/factories/printing-press.svg` | [CONFIRM] |
-| Quality table | `assets/factories/quality-table.svg` | [CONFIRM] |
-| Screen printing | `assets/factories/screen-print.svg` | [CONFIRM] |
-| Sewing line | `assets/factories/sewing-line.svg` | [CONFIRM] |
-| Warehouse floor | `assets/factories/warehouse-floor.svg` | [CONFIRM] |
-| Brand logo | `assets/shilposhare-logo.svg` | [CONFIRM] |
-| Favicon | `favicon.svg` | [CONFIRM] |
-| Social preview image | `og-image.svg` | [CONFIRM] |
-| Inline hero illustration and other inline SVGs | `index.html` | [CONFIRM] |
+| CNC cutter | `assets/factories/cnc-cutter.svg` | Not documented; creator confirmation needed |
+| Embroidery machine | `assets/factories/embroidery.svg` | Not documented; creator confirmation needed |
+| Garment press | `assets/factories/garment-press.svg` | Not documented; creator confirmation needed |
+| Industrial sewing machine | `assets/factories/industrial-sewing.svg` | Not documented; creator confirmation needed |
+| Laser cutter | `assets/factories/laser-cutter.svg` | Not documented; creator confirmation needed |
+| Leather cutting | `assets/factories/leather-cutting.svg` | Not documented; creator confirmation needed |
+| Packaging line | `assets/factories/packaging-line.svg` | Not documented; creator confirmation needed |
+| Printing press | `assets/factories/printing-press.svg` | Not documented; creator confirmation needed |
+| Quality table | `assets/factories/quality-table.svg` | Not documented; creator confirmation needed |
+| Screen printing | `assets/factories/screen-print.svg` | Not documented; creator confirmation needed |
+| Sewing line | `assets/factories/sewing-line.svg` | Not documented; creator confirmation needed |
+| Warehouse floor | `assets/factories/warehouse-floor.svg` | Not documented; creator confirmation needed |
+| Brand logo | `assets/shilposhare-logo.svg` | Not documented; creator confirmation needed |
+| Favicon | `favicon.svg` | Not documented; creator confirmation needed |
+| Social preview | `og-image.svg` | Not documented; creator confirmation needed |
+| Inline hero and other SVG artwork | `index.html` | Not documented; creator confirmation needed |
 
-Footer note: illustration origins are pending confirmation. The current UI does not claim that any particular asset is AI-generated.
+**Visible disclosure:** illustration origins are not yet documented. If the team confirms that a specific asset was AI-generated, add an “AI-generated” label beside that asset and disclose it here. Do not apply that label to unconfirmed assets.
 
-## Static demo and privacy
+## Demo privacy and limitations
 
-- The catalogue is hardcoded sample data.
-- The booking confirmation uses temporary in-memory screen state only; it is not a real reservation.
-- The owner listing form displays a success preview without sending or saving its values.
-- The theme preference is the only user preference stored in localStorage.
-- Do not enter real personal, payment, password, or confidential business information.
+- Catalogue data and prices are synthetic examples.
+- Booking review and confirmation are local visual states only, not reservations.
+- Owner listing submit shows a success preview only; values are neither transmitted nor stored.
+- Refreshing the page resets temporary booking/listing state.
+- The theme preference is the only user preference stored in browser localStorage.
+- Do not enter real personal, payment, password or confidential business information.
 
 ## Run locally
 
-No package manager or build step is required. Serve the repository root over HTTP so native ES modules load:
+No build step or package manager is required. Serve the repository root over HTTP so native ES modules load:
 
 ```bash
 git clone https://github.com/memetochondria1-byte/shilposhare.git
@@ -124,4 +149,4 @@ Open `http://localhost:8000/` or `http://localhost:8000/app.html#/factories`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Replace `[TEAM NAME]` in the copyright line before final submission.
+MIT. See [LICENSE](LICENSE). The copyright holder is listed as **ShilpoShare Team**; confirm that this is the team's preferred legal attribution before final submission.
