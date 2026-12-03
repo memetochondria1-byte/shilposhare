@@ -18,7 +18,8 @@ html[data-theme="light"] .ss3d-label{background:rgba(244,241,236,.86);color:#171
 
 /* Tablet: retain a visible, non-interactive floating scene between mobile and desktop layouts. */
 @media(min-width:768px) and (max-width:1099px){
- #ss3d-stage{display:grid!important;position:fixed;right:2vw;top:18vh;width:48vw;height:58vh;max-height:620px;z-index:1}
+ #ss3d-stage{display:grid!important;position:fixed;right:1.5vw;top:20vh;width:44vw;height:56vh;max-height:600px;z-index:1}
+ main .wrap{width:min(52vw,600px);margin-left:24px;margin-right:auto}
  main>*:not(#ss3d-stage){position:relative;z-index:2}
  .hero .copy{position:relative;z-index:2}
 }
