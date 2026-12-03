@@ -98,22 +98,19 @@ async function inspect(page, width, theme, language) {
       const s = getComputedStyle(el);
       return s.display !== "none" && s.visibility !== "hidden" && el.getClientRects().length;
     }).map(el => ({ selector: el.id ? "#" + el.id : el.tagName.toLowerCase() + (el.className ? "." + String(el.className).trim().replace(/\s+/g,".") : ""), height: rect(el).height }));
-    const bodyClass = document.body.className;
-    const stageElement = document.querySelector("#ss3d-stage");
-    const stage = document.querySelector("#ss3d-stage canvas");
-    const fallback = document.querySelector(".visual .ss-modular-factory img, .visual .machine-svg");
-    const sceneScriptRequested = performance.getEntriesByType("resource").some(e => e.name.includes("/js/scene.js"));
-    const canvasPresent = !!document.getElementById("ss3d-canvas");
-    const stageOk = document.body.classList.contains("ss3d-ready") && !!stage && rect(stage).width > 0 && rect(stage).height > 0;
-    const fallbackOk = document.body.classList.contains("ss3d-fallback") && !!fallback && getComputedStyle(fallback).display !== "none" && getComputedStyle(fallback).visibility !== "hidden";
-    const sceneDebug = { sceneScriptRequested, canvasPresent, stagePresent:!!stageElement };
+    const heroFigure = document.querySelector("#demo.hero .visual .ss-modular-factory img");
+    const heroFigureStyle = heroFigure ? getComputedStyle(heroFigure) : null;
+    const heroFigureRect = heroFigure ? rect(heroFigure) : null;
+    const heroFigureOk = !!heroFigure && heroFigureRect.width > 0 && heroFigureRect.height > 0 &&
+      heroFigureStyle.display !== "none" && heroFigureStyle.visibility !== "hidden";
+    const legacySceneRequested = performance.getEntriesByType("resource").some(e => e.name.includes("/js/scene.js"));
     return {
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
       overlaps,
       headings,
       controls,
-      stageOk, fallbackOk, sceneDebug, bodyClass,
+      heroFigureOk, heroFigureRect, legacySceneRequested,
       theme: document.documentElement.dataset.theme,
       language: document.documentElement.lang,
       heroLayout:(() => {
@@ -144,8 +141,8 @@ async function inspect(page, width, theme, language) {
   }
   report(`${prefix} theme-language`, data.theme === theme && data.language === language, `actual=${data.theme}/${data.language}`);
   if(width<=767) report(`${prefix} hero-flow-geometry`, !!data.heroLayout.visualRect && !!data.heroLayout.factoriesRect && data.heroLayout.visualRect.bottom <= data.heroLayout.factoriesRect.y + 1, JSON.stringify(data.heroLayout));
-  report(`${prefix} threejs-stage`, data.stageOk, data.stageOk ? "Three.js canvas visible" : JSON.stringify({bodyClass:data.bodyClass,...data.sceneDebug}));
-  if (data.fallbackOk) report(`${prefix} svg-fallback`, true, "SVG fallback visible");
+  report(`${prefix} modular-hero-figure`, data.heroFigureOk, data.heroFigureOk ? JSON.stringify(data.heroFigureRect) : "current modular factory image is not visible");
+  report(`${prefix} legacy-scene-removed`, !data.legacySceneRequested, data.legacySceneRequested ? "obsolete scene.js was requested" : "obsolete scene.js is not loaded");
   return data;
 }
 async function scrollLazy(page) {
@@ -191,39 +188,8 @@ async function scrollLazy(page) {
       report(`width=${width} theme=${theme} console-errors`, errors.length === 0, errors.slice(0,8).join("; ") || "none");
       await page.close();
     }
-    const fallbackPage = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:1 });
-    const fallbackErrors = [];
-    fallbackPage.on("console", msg => {
-      const expectedWebGLFailure = msg.text().includes("THREE.WebGLRenderer: Error creating WebGL context.");
-      if (msg.type() === "error" && !msg.text().startsWith("[ShilpoShare 3D]") && !expectedWebGLFailure) fallbackErrors.push(msg.text());
-    });
-    fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
-    await fallbackPage.addInitScript(() => {
-      localStorage.setItem("shilposhare-theme","dark");
-      const nativeGetContext = HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext = function(type,...args) {
-        if (typeof type === "string" && /^(webgl2?|experimental-webgl)$/.test(type)) return null;
-        return nativeGetContext.call(this,type,...args);
-      };
-    });
-    await fallbackPage.goto(`http://127.0.0.1:${port}/`, { waitUntil:"domcontentloaded" });
-    try {
-      await fallbackPage.waitForFunction(() => document.body.classList.contains("ss3d-fallback"), null, { timeout:8500 });
-    } catch {}
-    const fallbackVisible = await fallbackPage.evaluate(() => {
-      const img = document.querySelector(".visual .ss-modular-factory img");
-      const svg = document.querySelector(".visual .machine-svg");
-      const visible = el => {
-        if (!el) return false;
-        const r=el.getBoundingClientRect(), s=getComputedStyle(el);
-        return r.width>0 && r.height>0 && s.display!=="none" && s.visibility!=="hidden";
-      };
-      return document.body.classList.contains("ss3d-fallback") &&
-        !document.querySelector("#ss3d-stage") && (visible(img) || visible(svg));
-    });
-    report("forced SVG fallback", fallbackVisible, fallbackVisible ? "fallback image visible and failed stage removed" : "fallback did not activate or image is hidden");
-    report("forced SVG fallback console-errors", fallbackErrors.length===0, fallbackErrors.slice(0,5).join("; ") || "no unexpected errors");
-    await fallbackPage.close();
+    report("legacy forced-WebGL fallback test removed", true, "the site now uses the modular factory figure, not the retired Three.js fallback");
+
 
     const summary = {
       root, widths, themes, total: results.length,

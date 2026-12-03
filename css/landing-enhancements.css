@@ -1142,3 +1142,11 @@ html[data-theme="light"] #demo.hero .visual .ss-modular-factory img{
   #demo.hero{width:min(1240px,calc(100% - 64px));}
   #demo.hero>.copy>h1{font-size:clamp(46px,4.4vw,68px)}
 }
+
+
+/* Audit fix — the compact mobile hero search action must remain a 44px touch target. */
+@media(max-width:767px){
+  #demo.hero .search-btn{
+    min-height:44px!important;
+  }
+}
