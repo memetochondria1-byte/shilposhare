@@ -223,6 +223,11 @@ html[data-theme="light"] .ss-footer{background:#e9e3dc;color:#171716}
 html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-links{color:#625a54}
 
 .unit-cost-note,.unit-formula,.roadmap-disclaimer{font-size:12px;line-height:1.75;color:var(--muted);overflow-wrap:anywhere}.unit-cost-note,.roadmap-disclaimer{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--orange);background:rgba(217,119,87,.07)}.unit-formula{margin:12px 0 0}.unit-formula strong{color:var(--orange)}.roadmap-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.roadmap-grid article strong{display:block;font-size:12px;line-height:1.6;margin:8px 0}.roadmap-grid article span{display:block}.roadmap-grid article span b{color:var(--orange)}html[data-theme="light"] .unit-cost-note,html[data-theme="light"] .unit-formula,html[data-theme="light"] .roadmap-disclaimer{color:#625a54}@media(max-width:600px){.roadmap-grid,.unit-econ-grid{grid-template-columns:1fr}}
+
+/* Machinery categories stay static; no marquee or scroll-driven machine carousel. */
+.ticker{overflow:visible;white-space:normal}
+.ticker-track{display:flex;width:auto;justify-content:center;flex-wrap:wrap;animation:none}
+.ticker-track span{padding:4px 18px}
 </style><script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <link rel="stylesheet" href="css/3d.css?v=8">
 
@@ -268,7 +273,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top" aria-label="ShilpoShare home"><img class="brand-logo" src="assets/shilposhare-logo.svg" alt=""><span class="brand-name">ShilpoShare</span></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="app.html#/factories" data-bn="ডেমো অ্যাপ" data-en="Demo app">ডেমো অ্যাপ</a><a href="#factories" data-bn="কারখানা" data-en="Factories">কারখানা</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#entrepreneurs" data-bn="উদ্যোক্তা" data-en="Entrepreneurs">উদ্যোক্তা</a><a href="#owners" data-bn="মালিক" data-en="Owners">মালিক</a></nav><div class="nav-right"><button class="lang" id="langToggle" type="button" aria-label="Switch language"><span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span></button><button class="theme-toggle" type="button" data-theme-toggle data-bn="☀ লাইট" data-en="☀ Light">☀ লাইট</button><a class="nav-cta" href="app.html#/factories" data-bn="বুকিং শুরু করুন ↗" data-en="Start Booking ↗">বুকিং শুরু করুন ↗</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button></div></div></header>
 <main id="top"><section id="demo" class="wrap hero" aria-labelledby="heroTitle"><div class="copy"><div class="hero-eyebrow reveal" data-bn="বাংলাদেশের shared-production marketplace" data-en="BANGLADESH · SHARED-PRODUCTION MARKETPLACE">বাংলাদেশের shared-production marketplace</div><h1 class="reveal delay1" id="heroTitle" data-bn="কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span>" data-en="No factory? <span>No problem.</span><span>Rent the machine.</span>">কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span></h1><p class="english reveal delay2" data-bn="ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।" data-en="Rent machines and factory space by the hour. Build your brand without owning a factory.">ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।</p><div class="actions reveal delay2"><a class="btn-primary" href="app.html#/factories" data-bn="মেশিন খুঁজুন ↗" data-en="Find a Machine ↗">মেশিন খুঁজুন ↗</a><a class="btn-outline" href="app.html#/owner-listing" data-bn="কারখানা যুক্ত করুন ↗" data-en="List Your Factory ↗">কারখানা যুক্ত করুন ↗</a></div><div class="trust reveal delay3"><span data-bn="যাচাইকৃত কারখানা · Planned feature" data-en="Verified factories · Planned feature">যাচাইকৃত কারখানা · Planned feature</span><span data-bn="ডিজিটাল NDA · Planned feature" data-en="Digital NDA · Planned feature">ডিজিটাল NDA · Planned feature</span><span data-bn="নিরাপদ পেমেন্ট · Planned feature" data-en="Secure payment · Planned feature">নিরাপদ পেমেন্ট · Planned feature</span></div>
 <div id="factories" data-no-3d="true"><form class="search-card reveal delay3" id="search" role="search" aria-label="Find a factory"><div class="field"><label for="area" data-bn="এলাকা" data-en="Area / Location">এলাকা</label><select id="area" name="area"><option value="Mirpur" data-bn="মিরপুর" data-en="Mirpur">মিরপুর</option><option value="Gazipur" data-bn="গাজীপুর" data-en="Gazipur">গাজীপুর</option><option value="Narayanganj" data-bn="নারায়ণগঞ্জ" data-en="Narayanganj">নারায়ণগঞ্জ</option></select></div><div class="field"><label for="machine" data-bn="মেশিন" data-en="Machine type">মেশিন</label><select id="machine" name="machine"><option value="Sewing" data-bn="সেলাই" data-en="Sewing">সেলাই</option><option value="Printing" data-bn="প্রিন্টিং" data-en="Printing">প্রিন্টিং</option><option value="Packaging" data-bn="প্যাকেজিং" data-en="Packaging">প্যাকেজিং</option><option value="CNC" data-bn="CNC" data-en="CNC">CNC</option><option value="Leather" data-bn="চামড়ার কাজ" data-en="Leather">চামড়ার কাজ</option></select></div><div class="field"><label for="duration" data-bn="সময়" data-en="Duration">সময়</label><select id="duration" name="duration"><option value="2" data-bn="২ ঘণ্টা" data-en="2 hours">২ ঘণ্টা</option><option value="4" data-bn="৪ ঘণ্টা" data-en="4 hours">৪ ঘণ্টা</option><option value="8" data-bn="৮ ঘণ্টা" data-en="8 hours">৮ ঘণ্টা</option><option value="day" data-bn="১ দিন" data-en="1 day">১ দিন</option></select></div><button class="search-btn" id="searchBtn" type="submit" data-bn="অনুসন্ধান ↗" data-en="Search ↗">অনুসন্ধান ↗</button></form><p class="search-status" id="searchStatus" aria-live="polite"></p></div>
-<div class="visual" aria-label="ShilpoShare isometric machine illustration"><canvas id="ss3d-canvas" aria-hidden="true"></canvas>
+<div class="visual" aria-label="ShilpoShare isometric machine illustration">
 <svg class="machine-svg" viewBox="0 0 680 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D97757" opacity=".4"/></pattern></defs>
 
@@ -293,7 +298,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
  <p class="empty-state" id="emptyState" role="status" hidden data-bn="এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।" data-en="No sample factories match these filters. Try another area or machine.">এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।</p>
 </section>
 <div id="hazard-divider" data-no-3d="true" class="hazard" aria-hidden="true"></div><section id="platform-stats" data-no-3d="true" class="wrap stats" aria-label="Platform highlights"><div class="stat"><strong><em>Baseline pending</em></strong><span data-bn="নিজস্ব কারখানা বনাম ভাড়ার যাচাইকৃত cost comparison" data-en="Validated own-factory vs rental cost comparison">নিজস্ব কারখানা বনাম ভাড়ার যাচাইকৃত cost comparison</span></div><div class="stat"><strong>Baseline pending</strong><span data-bn="যাচাইকৃত production lead time" data-en="Validated production lead time">যাচাইকৃত production lead time</span></div><div class="stat"><strong data-count="3">৩ এলাকা</strong><span data-bn="মিরপুর · গাজীপুর · নারায়ণগঞ্জ" data-en="Mirpur · Gazipur · Narayanganj">মিরপুর · গাজীপুর · নারায়ণগঞ্জ</span></div><div class="stat"><strong data-bn="১২%" data-en="12%">১২%</strong><span data-bn="স্বচ্ছ প্ল্যাটফর্ম কমিশন" data-en="Transparent platform commission">স্বচ্ছ প্ল্যাটফর্ম কমিশন</span></div></section>
-<div id="machine-ticker" data-no-3d="true" class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
+<div id="machine-ticker" data-no-3d="true" class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
 
 <section class="ss-section" id="problem">
  <div class="wrap">
@@ -559,33 +564,5 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 </script>
 <script type="module" src="js/theme.js?v=2"></script>
 
-<!-- Supplied scroll-driven 3D machines (global Three.js r128) -->
-<script>
-window.ShilpoConfig = {
-  sections: [
-    { selector: '#demo', machine: 'factory' },
-    { selector: '#problem', machine: 'robot' },
-    { selector: '#solution', machine: 'delta' },
-    { selector: '#how', machine: 'printer' },
-    { selector: '#faq', machine: 'laser' }
-  ],
-  autoSplit: false,
-  hideSelectors: ['[data-no-3d]', 'footer', '#owners'],
-  hideMargin: 40,
-  desktopMin: 900,
-  widthVW: 38,
-  top: 104,
-  zIndex: 5,
-  zoom: 1.15,
-  maxPixelRatio: 2,
-  showLabel: true
-};
-</script>
-<script>
-/* Start the scene; shilposhare-3d.js imports the locally vendored Three.js r160 module. */
-var sceneScript = document.createElement('script');
-sceneScript.src = './shilposhare-3d.js?v=20261203-local-r160';
-sceneScript.onerror = function () { console.error('ShilpoShare 3D: scene script failed to load.'); };
-document.body.appendChild(sceneScript);
-</script>
+
 </body></html>
