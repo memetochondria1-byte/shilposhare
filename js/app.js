@@ -2,7 +2,7 @@ import "./theme.js";
 import * as api from "./data/api.js?v=core-20261203-3";
 import { initI18n, t, setLanguage, language } from "./i18n.js?v=core-20261203-3";
 import { route, startRouter, navigate } from "./router.js?v=round1-20261203-3";
-import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=core-20261203-3";
+import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=core-20261203-4";
 import { el, toast, factoryImg } from "./ui.js?v=round1-20261203-4";
 import { mountLayout } from "./layout.js?v=round1-20261203-5";
 
