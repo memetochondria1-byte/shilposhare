@@ -484,6 +484,31 @@ window.ShilpoConfig = {
   showLabel: true
 };
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="./shilposhare-3d.js?v=20261203-pages-fix"></script>
+<script>
+/* Load Three.js with a CDN fallback, then start the ShilpoShare scene. */
+(function () {
+  var sources = [
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+  ];
+  function loadThree(index) {
+    if (index >= sources.length) {
+      console.error('ShilpoShare 3D: Three.js could not be loaded from either CDN.');
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = sources[index];
+    s.onload = function () {
+      var scene = document.createElement('script');
+      scene.src = './shilposhare-3d.js?v=20261203-pages-fix2';
+      scene.onload = function () { console.info('ShilpoShare 3D scene loaded.'); };
+      scene.onerror = function () { console.error('ShilpoShare 3D: scene script failed to load.'); };
+      document.body.appendChild(scene);
+    };
+    s.onerror = function () { s.remove(); loadThree(index + 1); };
+    document.head.appendChild(s);
+  }
+  loadThree(0);
+})();
+</script>
 </body></html>
