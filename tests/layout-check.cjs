@@ -81,7 +81,11 @@ async function inspect(page, width, theme, language) {
         if (w > 4 && h > 4) overlaps.push({
           figure: fig.className?.baseVal || fig.className || fig.id || fig.tagName.toLowerCase(),
           text: node.id ? "#" + node.id : node.tagName.toLowerCase() + (node.className?.baseVal || node.className ? "." + String(node.className?.baseVal || node.className).trim().replace(/\s+/g,".") : ""),
-          width: Math.round(w), height: Math.round(h)
+          width: Math.round(w), height: Math.round(h),
+          figureRect:fr, textRect:tr,
+          figurePosition:getComputedStyle(fig).position,
+          figureGridRow:getComputedStyle(fig).gridRow,
+          figureGridColumn:getComputedStyle(fig).gridColumn
         });
       }
     }
@@ -111,12 +115,25 @@ async function inspect(page, width, theme, language) {
       controls,
       stageOk, fallbackOk, sceneDebug, bodyClass,
       theme: document.documentElement.dataset.theme,
-      language: document.documentElement.lang
+      language: document.documentElement.lang,
+      heroLayout:(() => {
+        const hero=document.querySelector("#demo"), copy=hero?.querySelector(".copy"),
+          visual=hero?.querySelector(".visual"), factories=hero?.querySelector("#factories");
+        return {
+          heroDisplay:hero?getComputedStyle(hero).display:null,
+          copyDisplay:copy?getComputedStyle(copy).display:null,
+          visualPosition:visual?getComputedStyle(visual).position:null,
+          visualGridRow:visual?getComputedStyle(visual).gridRow:null,
+          visualRect:visual?rect(visual):null,
+          factoriesGridRow:factories?getComputedStyle(factories).gridRow:null,
+          factoriesRect:factories?rect(factories):null
+        };
+      })()
     };
   }, { figureSelector });
   const prefix = `width=${width} theme=${theme} lang=${language}`;
   report(`${prefix} horizontal-overflow`, data.scrollWidth <= data.innerWidth, `scrollWidth=${data.scrollWidth}, viewport=${data.innerWidth}`);
-  report(`${prefix} figure-overlap`, data.overlaps.length === 0, data.overlaps.slice(0,12).map(x => `${x.figure} ↔ ${x.text} (${x.width}×${x.height}px)`).join("; ") || "no intersections >4px");
+  report(`${prefix} figure-overlap`, data.overlaps.length === 0, data.overlaps.slice(0,12).map(x => `${x.figure} [${x.figurePosition}; row ${x.figureGridRow}; ${Math.round(x.figureRect.x)},${Math.round(x.figureRect.y)} ${Math.round(x.figureRect.width)}×${Math.round(x.figureRect.height)}] ↔ ${x.text} [${Math.round(x.textRect.x)},${Math.round(x.textRect.y)} ${Math.round(x.textRect.width)}×${Math.round(x.textRect.height)}] (${x.width}×${x.height}px)`).join("; ") || "no intersections >4px");
   const misaligned = data.headings.filter(x => x.delta > 2);
   report(`${prefix} heading-alignment`, misaligned.length === 0, misaligned.map(x => `${x.heading}: ${x.delta.toFixed(1)}px`).join("; ") || `${data.headings.length} headings within 2px`);
   if (width <= 768) {
@@ -126,6 +143,7 @@ async function inspect(page, width, theme, language) {
     report(`${prefix} touch-targets`, true, "not required above 768px");
   }
   report(`${prefix} theme-language`, data.theme === theme && data.language === language, `actual=${data.theme}/${data.language}`);
+  if(width<=767) report(`${prefix} hero-flow-geometry`, !!data.heroLayout.visualRect && !!data.heroLayout.factoriesRect && data.heroLayout.visualRect.bottom <= data.heroLayout.factoriesRect.y + 1, JSON.stringify(data.heroLayout));
   report(`${prefix} threejs-stage`, data.stageOk, data.stageOk ? "Three.js canvas visible" : JSON.stringify({bodyClass:data.bodyClass,...data.sceneDebug}));
   if (data.fallbackOk) report(`${prefix} svg-fallback`, true, "SVG fallback visible");
   return data;
