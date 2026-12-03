@@ -790,3 +790,28 @@ main .wrap{
 @media(max-width:390px){
   .wrap,main .wrap{width:calc(100% - 28px)}
 }
+
+
+/* Task 5 follow-up — ground the live Three.js hero stage like the SVG fallback. */
+#ss3d-stage{position:fixed;isolation:isolate}
+#ss3d-stage::after{
+  content:"";
+  position:absolute;
+  left:24%;
+  right:24%;
+  bottom:7%;
+  height:7%;
+  border-radius:50%;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse,rgba(0,0,0,.2),rgba(0,0,0,.055) 48%,transparent 78%);
+  filter:blur(6px);
+}
+#ss3d-stage canvas{position:relative;z-index:1}
+#ss3d-stage .ss3d-label{z-index:2}
+html[data-theme="light"] #ss3d-stage::after{
+  background:radial-gradient(ellipse,rgba(14,14,14,.13),rgba(14,14,14,.035) 48%,transparent 78%);
+}
+@media(prefers-reduced-motion:reduce){
+  #ss3d-stage::after{filter:none}
+}
