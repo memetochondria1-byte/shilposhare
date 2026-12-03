@@ -114,9 +114,12 @@ route("/profile",async root=>{const user=await requireUser();if(!user)return;roo
 route("/admin",async root=>{const user=await requireUser();if(!user)return;if(user.role!=="admin"){toast(language()==="bn"?"শুধু অ্যাডমিন এই পেজ দেখতে পারবেন।":"Only admins can view this page.","error");navigate("/dashboard");return;}const pending=await api.admin.pendingFactories();root.append(el("h1",{text:language()==="bn"?"অ্যাডমিন প্যানেল":"Admin panel"}),el("p",{text:(language()==="bn"?"পর্যালোচনার অপেক্ষায় থাকা কারখানা: ":"Factories awaiting review: ")+pending.length}));});
 async function boot(){
  await api.initialize();await initI18n();await mountLayout();await renderNavbar();
- document.querySelector("#languageToggle").addEventListener("click",async()=>{await setLanguage(language()==="bn"?"en":"bn");document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";window.dispatchEvent(new Event("hashchange"));await renderNavbar();});
+ const languageButton=document.querySelector("#languageToggle");
+ const paintLanguageToggle=()=>{const bn=language()==="bn";languageButton.innerHTML=bn?'<span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">BN</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';languageButton.setAttribute("aria-label",bn?"Switch to English":"Switch to Bengali");};
+ paintLanguageToggle();
+ languageButton.addEventListener("click",async()=>{await setLanguage(language()==="bn"?"en":"bn");paintLanguageToggle();window.dispatchEvent(new Event("hashchange"));await renderNavbar();});
  document.querySelector("#resetDemo").addEventListener("click",async()=>{if(!confirm(language()==="bn"?"সব ডেমো ডেটা রিসেট হবে। চালিয়ে যাবেন?":"This will reset all demo data. Continue?"))return;await api.resetDemoData();await renderNavbar();toast(language()==="bn"?"ডেমো ডেটা রিসেট হয়েছে।":"Demo data has been reset.","success");navigate("/");});
- document.addEventListener("ss:language",()=>{document.querySelector("#languageToggle").textContent=language()==="bn"?"EN":"বাংলা";});
+ document.addEventListener("ss:language",paintLanguageToggle);
  window.addEventListener("hashchange",disposeAppScenes);window.addEventListener("pagehide",disposeAppScenes,{once:true});
  startRouter();window.addEventListener("hashchange",()=>renderNavbar());
 }
