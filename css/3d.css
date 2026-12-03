@@ -21,7 +21,7 @@ body.ss3d-ready .visual:before{opacity:.55}
   height:min(76vh,760px)!important;max-height:760px;max-width:none!important;
   pointer-events:none;opacity:.98;display:block;background:transparent!important;
   border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
-  filter:drop-shadow(0 18px 28px rgba(0,0,0,.16));mix-blend-mode:normal;
+  filter:none;mix-blend-mode:normal;
  }
  .ss-problem-grid,.ss-revenue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ss-steps{grid-template-columns:1fr 32px 1fr 32px 1fr;gap:8px}
@@ -120,7 +120,7 @@ html[data-theme="light"] .empty-state{color:#625a54}
   right:clamp(18px,3.2vw,64px);top:50%;transform:translateY(-48%);
   width:clamp(310px,30vw,470px)!important;height:auto!important;
   max-height:76vh;opacity:1!important;visibility:visible!important;
-  pointer-events:none;filter:drop-shadow(0 18px 28px rgba(0,0,0,.18));
+  pointer-events:none;filter:none;
  }
 }
 @media(max-width:1099px){
