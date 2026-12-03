@@ -7,6 +7,11 @@
  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset="1" stop-color="#B85D43"/></linearGradient>
  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7E1D9"/><stop offset="1" stop-color="#8E8983"/></linearGradient>
  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<style>
+@keyframes armGearTurn{to{transform:rotate(360deg)}}
+.arm-gear{transform-box:fill-box;transform-origin:center;animation:armGearTurn 22s linear infinite}
+@media(prefers-reduced-motion:reduce){.arm-gear{animation:none!important}}
+</style>
 </defs>
 <ellipse cx="214" cy="306" rx="145" ry="24" fill="#0E0E0E" opacity=".17" filter="url(#shadow)"/>
 <path d="M56 253 207 166 366 256 214 345Z" fill="#D8D2CA" opacity=".34"/>
