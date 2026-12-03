@@ -1,7 +1,6 @@
 /* ShilpoShare scroll-driven 3D machines
- * Needs three.js r128 loaded BEFORE this file:
- * <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
- * Then: <script src="/shilposhare-3d.js" defer></script>
+ * Imports the locally vendored Three.js r160 ES module below.
+ * Load this file after setting window.ShilpoConfig in index.html.
  *
  * HOW TO CUSTOMIZE: set window.ShilpoConfig before this script, e.g.
  * window.ShilpoConfig = { sections:[{selector:'#hero',machine:'robot'}], widthVW:44 }
