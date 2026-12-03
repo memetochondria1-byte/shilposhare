@@ -60,6 +60,9 @@ async function allApproved() {
 }
 function factoryCard(factory) {
   const first=(factory.machines||[])[0];
+  const activeMachines=(factory.machines||[]).filter(m=>m.active!==false);
+  const hourlyFrom=activeMachines.length?money(Math.min(...activeMachines.map(m=>Number(m.hourlyRate)||Infinity))):tr("—","—");
+  const dailyFrom=activeMachines.length?money(Math.min(...activeMachines.map(m=>Number(m.dailyRate||m.hourlyRate*7)||Infinity))):tr("—","—");
   return n("article",{class:"factory-card"},[
     factoryImg(factory.coverPhoto||factory.photos?.[0]||first?.image||"assets/factories/sewing-line.svg",factory.name,{type:first?.type||factory.area}),
     n("div",{class:"factory-card-details"},[
@@ -67,8 +70,8 @@ function factoryCard(factory) {
       n("h3",{text:factory.name}),
       n("p",{text:factory.description||tr("উদ্যোক্তাদের জন্য উৎপাদন স্পেস।","Production space for growing businesses.")}),
       n("div",{class:"factory-card-rates"},[
-        n("strong",{text:money(Math.min(...(factory.machines||[]).filter(m=>m.active!==false).map(m=>Number(m.hourlyRate)||Infinity)))+" / "+tr("ঘণ্টা থেকে","hr from")}),
-        n("span",{text:money(Math.min(...(factory.machines||[]).filter(m=>m.active!==false).map(m=>Number(m.dailyRate)||Infinity)))+" / "+tr("দিন থেকে","day from")})
+        n("strong",{text:hourlyFrom+" / "+tr("ঘণ্টা থেকে","hr from")}),
+        n("span",{text:dailyFrom+" / "+tr("দিন থেকে","day from")})
       ]),
       n("div",{class:"factory-card-bottom"},[
         n("span",{text:(factory.machines||[]).filter(m=>m.active!==false).length+" "+tr("টি available মেশিন","available machines")}),
@@ -82,7 +85,7 @@ function machineCard(factory,machine) {
     factoryImg(machine.image||"assets/factories/industrial-sewing.svg",machine.type,{type:machine.type}),
     n("div",{class:"machine-card-copy"},[
       n("div",{class:"factory-card-top"},[n("span",{class:"factory-card-area",text:machine.model||machine.type}),statusLabel(machine.active===false?"unavailable":"approved")]),
-      n("h3",{text:bn()?(machine.typeBn||machine.type):machine.type}),
+      n("h3",{text:bn()?(machine.name||machine.typeBn||machine.type):(machine.name||machine.type)}),
       n("p",{text:bn()?(machine.specsBn||machine.specs||"নিয়মিত রক্ষণাবেক্ষণ করা মেশিন"):(machine.specs||"Maintained production equipment")}),
       n("div",{class:"machine-price"},[
         n("strong",{text:money(machine.hourlyRate)+" / "+tr("ঘণ্টা","hour")}),
@@ -590,7 +593,7 @@ safeRoute("/factories",factoriesPage);
 safeRoute("/factory/:id",factoryDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
-safeRoute("/confirmation/:id",confirmationPage);
+safeRoute("/confirmation/:id",async(root,params)=>{const user=await requireUser();if(user){const booking=await api.bookings.get(params.id);if(!booking||booking.buyerId!==user.id){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}await confirmationPage(root,params);}});
 safeRoute("/edit-factory/:id",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editFactoryPage(root,params,user);}});
 safeRoute("/edit-machine/:factoryId/:machineId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editMachinePage(root,params,user);}});
 safeRoute("/post-factory",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postFactoryPage(root,user);}});
