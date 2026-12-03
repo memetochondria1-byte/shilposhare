@@ -493,7 +493,7 @@ window.ShilpoConfig = {
   if (!stage) return;
   const targets = [
     'h1','h2','h3','p','a','button','input','select','textarea','form',
-    'article','table','details','summary',
+    'article','table','details','summary','img','svg','.visual',
     '.ss-kicker','.ss-sub','.ss-problem-pair','.ss-problem-grid',
     '.ss-steps','.ss-timeline','.ss-compare-wrap','.ss-revenue-grid',
     '.ss-impact-points','.ss-faq','.waitlist-form','.factory-gallery-grid',
@@ -523,7 +523,7 @@ window.ShilpoConfig = {
   }
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
-  document.addEventListener('ss:language', schedule);
+  document.addEventListener('ss:language', event => { if (window.ShilpoMachines) window.ShilpoMachines.setLang(event.detail); schedule(); });
   window.addEventListener('load', schedule, { once: true });
   schedule();
 })();
