@@ -1,22 +1,11 @@
 /* Isolated modular factory visual. Existing page components and typography remain untouched. */
 .visual .ss-modular-factory{
-  position:relative;
-  z-index:1;
-  display:grid;
-  place-items:center;
-  width:100%;
-  height:100%;
-  min-width:0;
-  min-height:0;
-  pointer-events:none;
+  position:relative;z-index:1;display:grid;place-items:center;
+  width:100%;height:100%;min-width:0;min-height:0;pointer-events:none;
 }
 .visual .ss-modular-factory img{
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:100%;
-  object-fit:contain;
-  object-position:center;
+  display:block;width:100%;height:100%;max-width:100%;
+  object-fit:contain;object-position:center;
   filter:drop-shadow(0 24px 30px rgba(0,0,0,.22));
 }
 .visual.has-modular-factory>.machine-svg{display:none!important}
@@ -24,58 +13,58 @@
 /* Desktop: use the existing empty right-hand hero visual area. */
 @media(min-width:1100px){
   .hero .visual{
-    display:grid!important;
-    position:absolute;
-    left:calc(100% + clamp(12px,1.5vw,28px));
-    right:auto;
-    top:50%;
-    width:clamp(420px,45vw,700px);
-    height:min(82vh,760px);
-    min-height:0;
-    margin:0;
-    transform:translateY(-50%);
-    overflow:visible;
-    z-index:1;
+    display:grid!important;position:absolute;left:calc(100% + clamp(12px,1.5vw,28px));
+    right:auto;top:50%;width:clamp(420px,45vw,700px);height:min(82vh,760px);
+    min-height:0;margin:0;transform:translateY(-50%);overflow:visible;z-index:1;
   }
 }
 
 /* Tablet: keep the illustration inside the existing right hero column. */
 @media(min-width:768px) and (max-width:1099px){
   .hero .visual{
-    display:grid!important;
-    position:relative;
-    inset:auto;
-    width:100%;
-    height:clamp(320px,48vw,500px);
-    min-height:0;
-    margin:0;
-    transform:none;
-    overflow:visible;
+    display:grid!important;position:relative;inset:auto;width:100%;
+    height:clamp(320px,48vw,500px);min-height:0;margin:0;
+    transform:none;overflow:visible;
   }
 }
 
-/* Mobile: use the visual space already reserved by the current hero layout. */
+/* Mobile: keep the machine beside the hero copy, aligned vertically—not below it. */
 @media(max-width:767px){
-  .hero .visual{
-    display:grid!important;
-    position:absolute;
-    left:0;
-    right:0;
-    top:auto;
-    bottom:0;
-    width:100%;
-    height:clamp(235px,68vw,280px);
-    min-height:0;
-    margin:0;
-    padding:0;
-    transform:none;
-    overflow:visible;
-    z-index:1;
+  .hero{
+    position:relative;min-height:0;padding:38px 0 30px!important;
+    overflow:hidden;
   }
+  .hero .copy{width:100%;max-width:none;padding-right:37%;position:relative;z-index:2}
+  .hero .visual{
+    display:grid!important;position:absolute;left:auto;right:0;top:46%;bottom:auto;
+    width:38%;height:clamp(210px,62vw,280px);min-height:0;
+    margin:0;padding:0;transform:translateY(-50%);overflow:visible;z-index:1;
+  }
+  .hero .copy h1{font-size:clamp(30px,8.2vw,42px);line-height:1.14;letter-spacing:-1.2px}
+  .hero .copy .english{font-size:12px;line-height:1.5}
+  .hero .copy .actions{gap:8px}
+  .hero .copy .actions a{padding:11px 9px;font-size:10px}
+  .hero .copy .trust{font-size:9px;gap:7px 10px}
+  .hero .copy .search-card{grid-template-columns:1fr 1fr;gap:3px;padding:6px}
+  .hero .copy .field{padding:6px 4px}
+  .hero .copy .field label{font-size:8px}
+  .hero .copy .field select{font-size:9px}
+  .hero .copy .search-btn{min-height:38px;font-size:10px}
+  #ss3d-stage{
+    display:grid!important;position:absolute;left:auto;right:0;top:46%;bottom:auto;
+    width:38%;height:clamp(210px,62vw,280px);max-height:none;
+    transform:translateY(-50%);z-index:1;
+  }
+  #ss3d-stage .ss3d-label{left:0;bottom:3%;max-width:100%;padding:6px 7px}
+  #ss3d-stage .ss3d-label strong{font-size:9px}
+  #ss3d-stage .ss3d-label span{font-size:8px}
   .visual .ss-modular-factory img{filter:drop-shadow(0 12px 16px rgba(0,0,0,.2))}
 }
 @media(max-width:390px){
-  .hero .visual{height:clamp(235px,68vw,265px)}
+  .hero .copy{padding-right:39%}
+  .hero .visual,#ss3d-stage{width:40%;height:clamp(205px,64vw,250px)}
+  .hero .copy h1{font-size:clamp(28px,8vw,34px)}
+  .hero .copy .english{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
   .visual .ss-modular-factory img{filter:none}
