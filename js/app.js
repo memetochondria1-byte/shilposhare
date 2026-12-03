@@ -184,7 +184,7 @@ async function bookingPage(root,params) {
   const total=n("strong",{class:"estimate-total",text:money(machine.hourlyRate*4)});
   const breakdown=n("div",{class:"price-breakdown"},[
     n("div",{},[n("span",{text:tr("মেশিন ভাড়া","Machine rental")}),n("strong",{text:money(machine.hourlyRate)+" × "+tr("ঘণ্টা","hour")})]),
-    n("div",{},[n("span",{text:tr("অপারেটর ফি (ঐচ্ছিক নয়)","Operator fee (if applicable)")}),n("strong",{text:money(machine.operatorFee||0)})]),
+    n("div",{},[n("span",{text:tr("অপারেটর ফি (প্রযোজ্য হলে)","Operator fee (if applicable)")}),n("strong",{text:money(machine.operatorFee||0)})]),
     n("div",{class:"price-total"},[n("span",{text:tr("আনুমানিক মোট","Estimated total")}),total])
   ]);
   const updateEstimate=()=>{
@@ -212,17 +212,16 @@ async function bookingPage(root,params) {
     if(!form.reportValidity())return;
     const startAt=startDate.value+"T"+startTime.value+":00";
     const end=new Date(startAt);end.setHours(end.getHours()+Number(duration.value));
+    const localEnd=[end.getFullYear(),String(end.getMonth()+1).padStart(2,"0"),String(end.getDate()).padStart(2,"0")].join("-")+"T"+String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
     const user=await api.auth.getSession();
-    try {
-      const booking=await api.bookings.create({
-        factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user?.id||"user-buyer",
-        factoryName:factory.name,machineName:machine.type,startAt,endAt:localEnd,
-        durationHours:Number(duration.value),hourlyRate:Number(machine.hourlyRate),
-        estimatedTotal:Number(machine.hourlyRate)*Number(duration.value)+Number(machine.operatorFee||0),
-        operatorFee:Number(machine.operatorFee||0),demo:true
-      });
-      navigate("/confirmation/"+encodeURIComponent(booking.id));
-    } catch(error) { toast(error.message,"error"); }
+    pendingBookingDraft={
+      factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user?.id||"user-buyer",
+      factoryName:factory.name,machineName:machine.type,startAt,endAt:localEnd,
+      durationHours:Number(duration.value),hourlyRate:Number(machine.hourlyRate),
+      estimatedTotal:Number(machine.hourlyRate)*Number(duration.value)+Number(machine.operatorFee||0),
+      operatorFee:Number(machine.operatorFee||0),demo:true
+    };
+    navigate("/review-booking");
   });
   root.append(pageHead("BOOK A MACHINE",tr("ভাড়ার তথ্য দিন","Rental details"),factory.name+" · "+machine.type),demoNote(),form);
   updateEstimate();
