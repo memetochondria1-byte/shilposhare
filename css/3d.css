@@ -15,3 +15,15 @@ html[data-theme="light"] .ss3d-label{background:rgba(244,241,236,.86);color:#171
 @media(max-width:767px){.hero{position:relative;padding-bottom:230px;overflow:hidden}.hero .visual{display:grid!important;min-height:250px;height:68vw;max-height:330px;margin:8px 0 0}#ss3d-stage{display:grid!important;position:absolute;left:0;right:0;top:auto;bottom:0;width:100%;height:230px;max-height:34vh;z-index:1;background:radial-gradient(ellipse at center,rgba(217,119,87,.1),transparent 70%)}#ss3d-stage canvas{pointer-events:none}.ss3d-label{left:5%;bottom:5%;padding:7px 9px;max-width:82%;font-size:10px}.ss3d-label strong{font-size:11px}.ss3d-play{right:5%;bottom:6%;width:36px;height:36px}.hero .copy{z-index:2}}
 @media(max-width:390px){.hero{padding-bottom:210px}#ss3d-stage{height:210px}}
 @media(prefers-reduced-motion:reduce){#ss3d-stage{transition:none}.ss3d-label{backdrop-filter:none}}
+
+/* Tablet: retain a visible, non-interactive floating scene between mobile and desktop layouts. */
+@media(min-width:768px) and (max-width:1099px){
+ #ss3d-stage{display:grid!important;position:fixed;right:2vw;top:18vh;width:48vw;height:58vh;max-height:620px;z-index:1}
+ main>*:not(#ss3d-stage){position:relative;z-index:2}
+ .hero .copy{position:relative;z-index:2}
+}
+/* Keep the original SVG as a genuine fallback at every breakpoint. */
+@media(min-width:1100px){
+ body.ss3d-fallback .hero .visual{display:block!important;position:fixed!important;right:clamp(18px,3.2vw,64px);top:50%;width:clamp(310px,30vw,470px);height:auto;min-height:0;transform:translateY(-48%);z-index:1}
+ body.ss3d-fallback .hero .machine-svg{display:block!important;width:100%;max-width:100%;height:auto;opacity:1!important;visibility:visible!important}
+}
