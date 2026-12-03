@@ -249,7 +249,7 @@ async function reviewBookingPage(root) {
       try { const booking=await api.bookings.create(draft);pendingBookingDraft=null;navigate("/confirmation/"+encodeURIComponent(booking.id)); }
       catch(error){toast(error.message,"error");}
     },"btn btn-primary"),
-    link(tr("তথ্য পরিবর্তন করুন","Edit rental details"),"/factories","text-link")
+    link(tr("তথ্য পরিবর্তন করুন","Edit rental details"),"/book/"+encodeURIComponent(draft.factoryId)+"/"+encodeURIComponent(draft.machineId),"text-link")
   ]));
 }
 async function confirmationPage(root,params) {
@@ -291,7 +291,10 @@ async function ownerDashboard(root,user) {
     const item=n("article",{class:"owner-list-card"},[
       n("div",{},[n("h3",{text:factory.name}),n("p",{text:factory.area+" · "+(factory.machines?.length||0)+" "+tr("টি মেশিন","machines")})]),
       statusLabel(factory.status),
-      link(tr("Preview ↗","Preview ↗"),"/factory/"+factory.id,"text-link")
+      n("div",{class:"owner-card-actions"},[
+        link(tr("Preview ↗","Preview ↗"),"/factory/"+factory.id,"text-link"),
+        link(tr("+ মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"text-link")
+      ])
     ]);
     return item;
   })));
@@ -318,6 +321,10 @@ function bookingCard(booking,ownerActions=false) {
       btn(tr("Reject","Reject"),async()=>{const reason=prompt(tr("প্রত্যাখ্যানের কারণ (ডেমো)","Rejection reason (demo)"))||tr("মালিক গ্রহণ করেননি","Owner declined");await api.bookings.reject(booking.id,reason);toast(tr("ডেমো request rejected","Demo request rejected"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-outline")
     ]);
     card.append(actions);
+  } else if(ownerActions&&booking.status==="accepted") {
+    card.append(n("div",{class:"booking-actions"},[
+      btn(tr("Mark completed (demo)","Mark completed (demo)"),async()=>{await api.bookings.complete(booking.id);toast(tr("Demo booking completed","Demo booking completed"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-primary")
+    ]));
   }
   return card;
 }
@@ -369,6 +376,42 @@ async function postFactoryPage(root,user) {
     navigate("/factory/"+factory.id);
   });
   root.append(pageHead("OWNER · ADD LISTING",tr("কারখানা ও মেশিন যোগ করুন","Add factory & machine"),tr("একটি sample listing তৈরি করুন; এটি admin demo review-তে যাবে।","Create a sample listing; it will appear in the admin demo review queue.")),form);
+}
+
+async function postMachinePage(root,params,user) {
+  const factory=await api.factories.get(params.factoryId);
+  if(!factory||factory.ownerId!==user.id){root.append(emptyState(tr("কারখানা পাওয়া যায়নি","Factory not found"),tr("শুধু নিজের demo factory-তে মেশিন যোগ করা যাবে।","You can add machines only to your own demo factory."),link(tr("ড্যাশবোর্ড","Dashboard"),"/dashboard")));return;}
+  const name=input("machineName","text",{required:"",placeholder:"Industrial Sewing Machine"});
+  const category=select("category",[["Industrial Sewing Machine","Sewing"],["Digital Printing Machine","Printing"],["Packaging Machine","Packaging"],["CNC Cutting Machine","CNC"],["Embroidery Machine","Embroidery"],["Laser Engraver","Laser"]],"Industrial Sewing Machine");
+  const specs=n("textarea",{name:"specs",required:"",placeholder:tr("মডেল, ক্ষমতা, condition","Model, capacity and condition")});
+  const hourly=input("hourly","number",{required:"",min:"1",value:"250"});
+  const daily=input("daily","number",{required:"",min:"1",value:"1500"});
+  const availability=select("availability",[["yes",tr("Available","Available")],["no",tr("Unavailable","Unavailable")]],"yes");
+  const form=n("form",{class:"owner-form"},[
+    n("h2",{text:factory.name}),
+    field(tr("মেশিনের নাম","Machine name"),name),
+    field(tr("ক্যাটাগরি","Category"),category),
+    field(tr("Specifications","Specifications"),specs),
+    n("div",{class:"form-grid-two"},[
+      field(tr("ঘণ্টাপ্রতি মূল্য (৳)","Hourly rate (BDT)"),hourly),
+      field(tr("দৈনিক মূল্য (৳)","Daily rate (BDT)"),daily)
+    ]),
+    field(tr("Availability","Availability"),availability),
+    demoNote(),
+    n("button",{type:"submit",class:"btn btn-primary",text:tr("ডেমো মেশিন যোগ করুন","Add demo machine")})
+  ]);
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();if(!form.reportValidity())return;
+    await api.machines.create({
+      factoryId:factory.id,type:category.value,typeBn:category.options[category.selectedIndex].text,
+      model:"SS-DEMO-"+String(Date.now()).slice(-5),name:name.value.trim(),specs:specs.value.trim(),
+      hourlyRate:Number(hourly.value),dailyRate:Number(daily.value),operatorFee:0,minHours:1,
+      active:availability.value==="yes",image:"assets/factories/industrial-sewing.svg"
+    });
+    toast(tr("মেশিন যোগ হয়েছে।","Demo machine added."),"success");
+    navigate("/factory/"+factory.id);
+  });
+  root.append(pageHead("OWNER · ADD MACHINE",tr("কারখানায় মেশিন যোগ করুন","Add a machine to your factory"),tr("এই মেশিনটি আপনার demo factory listing-এ যুক্ত হবে।","This machine will be added to your demo factory listing.")),form);
 }
 
 async function bookingsPage(root,user) {
@@ -453,6 +496,7 @@ safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",confirmationPage);
 safeRoute("/post-factory",async root=>{const user=await requireUser();if(user)await postFactoryPage(root,user);});
+safeRoute("/post-machine/:factoryId",async(root,params)=>{const user=await requireUser();if(user)await postMachinePage(root,params,user);});
 safeRoute("/dashboard",async root=>{const user=await requireUser();if(user)await dashboard(root,user);});
 safeRoute("/owner",async root=>{const user=await requireUser();if(user)await ownerDashboard(root,user);});
 safeRoute("/bookings",async root=>{const user=await requireUser();if(user)await bookingsPage(root,user);});
