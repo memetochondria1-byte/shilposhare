@@ -119,6 +119,8 @@ async function home(root) {
     ]),
     pageHead("FACTORY NETWORK",tr("উৎপাদনের সক্ষমতা খুঁজুন","Find production capacity"),tr("মিরপুর, গাজীপুর ও নারায়ণগঞ্জের synthetic sample listing ঘুরে দেখুন।","Explore synthetic sample listings across Mirpur, Gazipur and Narayanganj.")),
     n("div",{class:"factory-card-grid"},factories.slice(0,3).map(factoryCard)),
+    pageHead("MACHINERY CATALOGUE",tr("সব মেশিন এক জায়গায়","Explore all available machines"),tr("প্রতিটি তালিকাভুক্ত মেশিনের ছবি, specification, hourly ও daily rate এবং booking link দেখুন।","Browse every listed machine with its image, specifications, hourly and daily rates, and booking link.")),
+    n("div",{class:"machine-card-grid"},factories.flatMap(factory=>(factory.machines||[]).map(machine=>machineCard(factory,machine,false)))),
     n("div",{class:"section-actions"},[link(tr("সব কারখানা দেখুন","Browse all factories"),"/factories","btn btn-primary"),link(tr("ডেমো বুকিং দেখুন","View demo bookings"),"/bookings","text-link")])
   );
 }
