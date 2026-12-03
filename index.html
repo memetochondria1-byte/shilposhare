@@ -298,8 +298,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 
 
 <style id="ss-3d-machinery-accents">
-/* Keep the CNC accent beside its existing copy; give the owner section
-   a real second column so the press never sits behind the contact form. */
+/* Keep the existing CNC accent and owner-section press isolated from content. */
 #problem .wrap{position:relative}
 #owners .wrap{
   display:grid;
@@ -312,9 +311,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
   display:block;width:100%;height:100%;object-fit:contain;
   object-position:center;filter:drop-shadow(0 22px 24px rgba(0,0,0,.32));
 }
-#problem .ss-3d-machine{
-  display:none;
-}
+#problem .ss-3d-machine{display:none}
 @media(min-width:1100px){
   #problem .ss-3d-machine{
     display:flex;position:absolute;right:-108px;top:-8px;
@@ -325,25 +322,26 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
   }
   #problem .wrap>*:not(.ss-3d-machine){position:relative;z-index:1}
 }
-@media(min-width:1280px){
+@media(min-width:1100px){
   #owners .wrap{
-    grid-template-columns:minmax(0,760px) minmax(0,1fr);
-    column-gap:48px;
+    grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr);
+    column-gap:clamp(28px,4vw,56px);
     row-gap:0;
-  }
-  #owners .ss-3d-machine{
-    display:flex;position:relative;grid-column:2;grid-row:1 / span 4;
-    align-self:center;justify-self:stretch;
-    width:100%;height:390px;margin:0;
-    align-items:center;justify-content:center;
-    pointer-events:none;z-index:0;
-    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.15),rgba(217,119,87,0) 72%);
+    align-items:center;
   }
   #owners .ss-kicker,#owners .ss-heading,#owners .ss-sub,#owners .waitlist-form{
     grid-column:1;position:relative;z-index:1;
   }
+  #owners .ss-3d-machine{
+    display:flex;position:relative;grid-column:2;grid-row:1 / span 4;
+    align-self:stretch;justify-self:stretch;
+    width:100%;height:100%;min-height:390px;margin:0;
+    align-items:center;justify-content:center;
+    pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.15),rgba(217,119,87,0) 72%);
+  }
 }
-@media(max-width:1279px){
+@media(max-width:1099px){
   #owners .ss-kicker{grid-row:1}
   #owners .ss-heading{grid-row:2}
   #owners .ss-sub{grid-row:3}
