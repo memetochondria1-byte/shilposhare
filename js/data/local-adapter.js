@@ -1,4 +1,4 @@
-import { DEMO_USERS, makeSeedFactories } from "./seed.js";
+import { DEMO_USERS, makeSeedFactories } from "./seed.js?v=round1-20261203";
 
 const STORES = ["users","factories","machines","photos","bookings","reviews","messages","notifications","waitlist","meta"];
 let stores = Object.create(null);
