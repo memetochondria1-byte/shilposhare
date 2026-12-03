@@ -14,10 +14,53 @@
 <body class="app-page">
 <div class="app-shell">
 <header id="sharedHeader"></header>
-<main id="appView" class="app-view container" tabindex="-1"></main>
+<main id="appView" class="app-view container" tabindex="-1" aria-live="polite">
+<section class="empty-state app-startup-state" role="status">
+<div class="empty-state-mark" aria-hidden="true">SS</div>
+<h1>ShilpoShare Demo</h1>
+<p>ডেমো অ্যাপ লোড হচ্ছে… / Loading demo app…</p>
+</section>
+</main>
 <footer id="sharedFooter"></footer>
 </div>
 <div id="toastHost" class="toast-host" aria-live="polite"></div>
+<script>
+(() => {
+  const showStartupError = (message) => {
+    const outlet = document.getElementById("appView");
+    if (!outlet || document.documentElement.dataset.appReady === "true") return;
+    const section = document.createElement("section");
+    section.className = "empty-state app-startup-error";
+    section.setAttribute("role", "alert");
+    const heading = document.createElement("h1");
+    heading.textContent = "Demo app could not start";
+    const detail = document.createElement("p");
+    detail.textContent = message || "A JavaScript module failed to load. Check your connection and try again.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "btn btn-primary";
+    retry.textContent = "Reload demo";
+    retry.addEventListener("click", () => location.reload());
+    section.append(heading, detail, retry);
+    outlet.replaceChildren(section);
+  };
+  window.addEventListener("error", event => {
+    if (event.target && event.target.tagName === "SCRIPT" && event.target.type === "module") {
+      showStartupError("A required JavaScript module could not be loaded. Check the deployment and try again.");
+    }
+  }, true);
+  window.addEventListener("unhandledrejection", event => {
+    if (document.documentElement.dataset.appReady !== "true") {
+      showStartupError(event.reason && event.reason.message ? event.reason.message : "The demo app failed during startup.");
+    }
+  });
+  window.setTimeout(() => {
+    if (document.documentElement.dataset.appReady !== "true") {
+      showStartupError("The demo app did not finish starting. The deployment may be incomplete or a JavaScript file may have failed to load.");
+    }
+  }, 12000);
+})();
+</script>
 <script type="module" src="js/app.js?v=28"></script>
 </body>
 </html>
