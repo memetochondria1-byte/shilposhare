@@ -768,3 +768,25 @@ html[data-theme="light"] .ss-compare-wrap::after{
   select,
   textarea{min-height:44px}
 }
+
+
+/* Task 4 follow-up — keep every page wrapper on the same container grid. */
+.wrap,
+main .wrap{
+  width:min(var(--ss-container-width,1240px),calc(100% - 64px));
+  max-width:var(--ss-container-width,1240px);
+  margin-inline:auto;
+}
+.ss-section,.ss-solution,.factory-gallery,.ss-cta-band{
+  padding-block:clamp(56px,8vw,112px);
+}
+@media(min-width:768px) and (max-width:1099px){
+  .wrap,main .wrap{width:calc(100% - 48px)}
+}
+@media(max-width:767px){
+  .wrap,main .wrap{width:calc(100% - 36px)}
+  .ss-section,.ss-solution,.factory-gallery,.ss-cta-band{padding-block:64px}
+}
+@media(max-width:390px){
+  .wrap,main .wrap{width:calc(100% - 28px)}
+}
