@@ -267,6 +267,32 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 @media(prefers-reduced-motion:reduce){.machine-svg{filter:none}}
 </style>
 
+
+<style id="static-machinery-grid">
+/* Factory machinery gallery stays in normal page flow on every viewport. */
+.factory-gallery{position:relative;overflow:visible;transform:none;animation:none}
+.factory-gallery-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  overflow:visible;
+  transform:none;
+  animation:none;
+  scroll-snap-type:none;
+}
+.factory-gallery-grid>.factory-gallery-card{
+  position:relative;
+  transform:none;
+  animation:none;
+  scroll-snap-align:none;
+}
+.factory-gallery-grid>.factory-gallery-card:hover{transform:none}
+@media(max-width:760px){
+  .factory-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .factory-gallery-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 
