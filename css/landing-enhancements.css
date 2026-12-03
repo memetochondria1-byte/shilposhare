@@ -989,3 +989,7 @@ html[data-theme="light"] #ss3d-stage::after{
     transform:none!important;
   }
 }
+
+
+/* Keep the FAQ's final paragraph margin inside its flow before the illustration. */
+#faq .ss-faq{display:flow-root}
