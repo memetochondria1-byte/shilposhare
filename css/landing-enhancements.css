@@ -198,3 +198,99 @@ html[lang="bn"] .ss-solution h4{
 @media(prefers-reduced-motion:reduce){
   .ss-gallery-machine img{animation:none!important}
 }
+
+
+/* Task 1 — mobile hero becomes a single, non-overlapping vertical flow. */
+@media(max-width:767px){
+  #demo.hero{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:0;
+    min-height:0;
+    padding:48px 0 40px;
+    overflow:visible;
+  }
+  #demo.hero>.copy{display:contents}
+  #demo.hero>.copy>.hero-eyebrow{grid-column:1;grid-row:1}
+  #demo.hero>.copy>h1{grid-column:1;grid-row:2}
+  #demo.hero>.copy>.english{grid-column:1;grid-row:3}
+  #demo.hero>.copy>.actions{grid-column:1;grid-row:4}
+  #demo.hero>.copy>.trust{grid-column:1;grid-row:5}
+  #demo.hero>.visual{
+    grid-column:1;
+    grid-row:6;
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    height:clamp(0px,92vw,380px);
+    max-height:380px;
+    min-height:0;
+    aspect-ratio:1/1;
+    margin:20px auto;
+    padding:0;
+    transform:none!important;
+    overflow:visible;
+    z-index:0;
+  }
+  #demo.hero>.copy>#factories{
+    grid-column:1;
+    grid-row:7;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  #demo.hero #ss3d-stage{
+    grid-column:1;
+    grid-row:6;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    height:clamp(0px,92vw,380px);
+    max-height:380px;
+    min-height:0;
+    margin:20px auto;
+    transform:none!important;
+    z-index:2;
+    background:radial-gradient(ellipse at center,rgba(217,119,87,.11),transparent 70%);
+  }
+  #demo.hero #ss3d-stage canvas{
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  #demo.hero .visual .ss-modular-factory{
+    width:100%;
+    height:100%;
+    min-height:0;
+  }
+  #demo.hero .visual .ss-modular-factory img{
+    width:100%;
+    max-width:340px;
+    height:100%;
+    object-fit:contain;
+    margin-inline:auto;
+  }
+  #demo.hero .search-card{
+    width:100%;
+    max-width:none;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:6px;
+    margin-top:0;
+    padding:8px;
+  }
+  #demo.hero .field{
+    min-width:0;
+    min-height:62px;
+    padding:8px 10px;
+  }
+  #demo.hero .field select{
+    min-height:44px;
+    line-height:1.4;
+  }
+  #demo.hero .search-btn{
+    min-height:48px;
+    grid-column:1/-1;
+  }
+}
