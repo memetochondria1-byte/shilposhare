@@ -194,7 +194,8 @@ async function scrollLazy(page) {
     const fallbackPage = await browser.newPage({ viewport:{width:390,height:844}, deviceScaleFactor:1 });
     const fallbackErrors = [];
     fallbackPage.on("console", msg => {
-      if (msg.type() === "error" && !msg.text().startsWith("[ShilpoShare 3D]")) fallbackErrors.push(msg.text());
+      const expectedWebGLFailure = msg.text().includes("THREE.WebGLRenderer: Error creating WebGL context.");
+      if (msg.type() === "error" && !msg.text().startsWith("[ShilpoShare 3D]") && !expectedWebGLFailure) fallbackErrors.push(msg.text());
     });
     fallbackPage.on("pageerror", error => fallbackErrors.push(error.message));
     await fallbackPage.addInitScript(() => {
