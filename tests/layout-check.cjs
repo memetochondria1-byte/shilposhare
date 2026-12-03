@@ -49,7 +49,7 @@ async function waitFor3D(page) {
   try {
     await page.waitForFunction(() =>
       document.body.classList.contains("ss3d-ready") ||
-      document.body.classList.contains("ss3d-fallback"), null, { timeout: 12000 });
+      document.body.classList.contains("ss3d-fallback"), null, { timeout: 8500 });
   } catch {}
 }
 async function inspect(page, width, theme, language) {
@@ -132,9 +132,9 @@ async function scrollLazy(page) {
     await page.evaluate(y => window.scrollTo(0, y), y);
     await page.waitForTimeout(55);
   }
-  await page.waitForTimeout(180);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(850);
+  await page.evaluate(() => window.scrollTo({ top:0, left:0, behavior:"instant" }));
+  await page.waitForTimeout(850);
 }
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
