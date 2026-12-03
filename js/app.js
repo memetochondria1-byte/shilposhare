@@ -272,9 +272,9 @@ async function reviewBookingPage(root) {
       summary(tr("মেশিন","Machine"),draft.machineName),
       summary(tr("শুরু","Starts"),draft.startAt),
       summary(tr("শেষ","Ends"),draft.endAt),
-      summary(tr("সময়কাল","Duration"),draft.durationHours+" hours"),
-      summary(tr("ঘণ্টাপ্রতি মূল্য","Hourly rate"),money(draft.hourlyRate)),
-      summary(tr("অপারেটর ফি","Operator fee"),money(draft.operatorFee)),
+      summary(tr("সময়কাল","Duration"),draft.durationCount+" "+(draft.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
+      summary(tr("প্রযোজ্য rate","Applied rate"),money(draft.appliedRate)+" / "+(draft.rateUnit==="daily"?tr("দিন","day"):tr("ঘণ্টা","hour"))),
+      summary(tr("অপারেটর ফি (একবার)","Operator fee (one-time)"),money(draft.operatorFee)),
       summary(tr("আনুমানিক মোট","Estimated total"),money(draft.estimatedTotal))
     ]),
     btn(tr("ডেমো বুকিং সাবমিট করুন","Submit demo booking"),async()=>{
@@ -296,7 +296,7 @@ async function confirmationPage(root,params) {
     n("div",{class:"booking-summary-grid"},[
       summary(tr("কারখানা","Factory"),booking.factoryName),
       summary(tr("মেশিন","Machine"),booking.machineName),
-      summary(tr("সময়কাল","Duration"),booking.durationHours+" "+tr("ঘণ্টা","hours")),
+      summary(tr("সময়কাল","Duration"),(booking.durationCount||booking.durationHours)+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
       summary(tr("শুরু","Starts"),new Date(booking.startAt).toLocaleString()),
       summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
       summary(tr("স্ট্যাটাস","Status"),"Pending · Demo")
@@ -320,15 +320,24 @@ async function ownerDashboard(root,user) {
   root.append(n("div",{class:"section-actions"},[link(tr("+ নতুন কারখানা যোগ করুন","+ Add a factory"),"/post-factory","btn btn-primary"),link(tr("সব বুকিং","All bookings"),"/bookings","btn btn-outline")]));
   root.append(n("h2",{class:"subsection-title",text:tr("আমার কারখানা","My factories")}));
   if(factories.length)root.append(n("div",{class:"owner-list"},factories.map(factory=>{
-    const item=n("article",{class:"owner-list-card"},[
+    const machineRows=(factory.machines||[]).map(machine=>n("div",{class:"owner-machine-row"},[
+      n("div",{},[n("strong",{text:machine.name||machine.type}),n("small",{text:(machine.active!==false?tr("Available","Available"):tr("Unavailable","Unavailable"))+" · "+money(machine.hourlyRate)+"/hr · "+money(machine.dailyRate||machine.hourlyRate*7)+"/day"})]),
+      n("div",{class:"owner-card-actions"},[
+        link(tr("Edit","Edit"),"/edit-machine/"+factory.id+"/"+machine.id,"text-link"),
+        btn(tr("Remove demo","Remove demo"),async()=>{if(!confirm(tr("এই demo machine মুছে ফেলবেন?","Remove this demo machine?")))return;try{await api.machines.remove(machine.id);toast(tr("মেশিন মুছে ফেলা হয়েছে।","Demo machine removed."),"success");window.dispatchEvent(new Event("hashchange"));}catch(error){toast(error.message,"error");}},"btn btn-outline")
+      ])
+    ]));
+    return n("article",{class:"owner-list-card owner-factory-card"},[
       n("div",{},[n("h3",{text:factory.name}),n("p",{text:factory.area+" · "+(factory.machines?.length||0)+" "+tr("টি মেশিন","machines")})]),
       statusLabel(factory.status),
       n("div",{class:"owner-card-actions"},[
         link(tr("Preview ↗","Preview ↗"),"/factory/"+factory.id,"text-link"),
-        link(tr("+ মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"text-link")
-      ])
+        link(tr("Edit factory","Edit factory"),"/edit-factory/"+factory.id,"text-link"),
+        link(tr("+ মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"text-link"),
+        btn(tr("Remove factory","Remove factory"),async()=>{if(!confirm(tr("এই demo factory ও এর machines মুছে ফেলবেন?","Remove this demo factory and its machines?")))return;try{await api.factories.remove(factory.id);toast(tr("Demo factory removed.","Demo factory removed."),"success");window.dispatchEvent(new Event("hashchange"));}catch(error){toast(error.message,"error");}},"btn btn-outline")
+      ]),
+      n("div",{class:"owner-machine-list"},machineRows)
     ]);
-    return item;
   })));
   else root.append(emptyState(tr("এখনো কারখানা যোগ করেননি","No factories yet"),tr("প্রথম factory listing তৈরি করুন।","Create your first factory listing."),link(tr("কারখানা যোগ করুন","Add a factory"),"/post-factory","btn btn-primary")));
   root.append(n("h2",{class:"subsection-title",text:tr("Incoming demo booking requests","Incoming demo booking requests")}));
@@ -347,6 +356,7 @@ function bookingCard(booking,ownerActions=false) {
     ]),
     link(tr("বিস্তারিত","Details"),"/booking/"+booking.id,"text-link")
   ]);
+  if(ownerActions)card.prepend(n("p",{class:"booking-buyer",text:tr("ক্রেতা: ","Buyer: ")+(booking.buyerName||"Demo Entrepreneur")+(booking.buyerEmail?" · "+booking.buyerEmail:"")}));
   if(ownerActions&&booking.status==="requested") {
     const actions=n("div",{class:"booking-actions"},[
       btn(tr("Accept demo","Accept demo"),async()=>{await api.bookings.accept(booking.id);toast(tr("ডেমো request accepted","Demo request accepted"),"success");window.dispatchEvent(new Event("hashchange"));},"btn btn-primary"),
@@ -361,6 +371,32 @@ function bookingCard(booking,ownerActions=false) {
   return card;
 }
 
+async function editFactoryPage(root,params,user) {
+  const factory=await api.factories.get(params.id);
+  if(!factory||factory.ownerId!==user.id){root.append(emptyState(tr("কারখানা পাওয়া যায়নি","Factory not found"),tr("শুধু নিজের demo factory সম্পাদনা করা যাবে।","You can edit only your own demo factory."),link(tr("ড্যাশবোর্ড","Dashboard"),"/dashboard")));return;}
+  const name=input("name","text",{required:"",maxlength:"80",value:factory.name});
+  const area=select("area",[["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],factory.area);
+  const address=input("address","text",{required:"",value:factory.address||""});
+  const description=n("textarea",{name:"description",required:"",maxlength:"300"},factory.description||"");
+  const form=n("form",{class:"owner-form"},[field(tr("কারখানার নাম","Factory name"),name),field(tr("এলাকা","Location"),area),field(tr("ঠিকানা","Address"),address),field(tr("বিবরণ","Description"),description),demoNote(),n("button",{type:"submit",class:"btn btn-primary",text:tr("পরিবর্তন সংরক্ষণ করুন","Save changes")})]);
+  form.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;await api.factories.update(factory.id,{name:name.value.trim(),area:area.value,address:address.value.trim(),description:description.value.trim()});toast(tr("Factory demo তথ্য আপডেট হয়েছে।","Demo factory updated."),"success");navigate("/factory/"+factory.id);});
+  root.append(pageHead("OWNER · EDIT FACTORY",tr("কারখানার তথ্য সম্পাদনা","Edit factory information"),factory.name),form);
+}
+async function editMachinePage(root,params,user) {
+  const factory=await api.factories.get(params.factoryId);
+  const machine=(factory?.machines||[]).find(m=>m.id===params.machineId);
+  if(!factory||factory.ownerId!==user.id||!machine){root.append(emptyState(tr("মেশিন পাওয়া যায়নি","Machine not found"),tr("শুধু নিজের কারখানার মেশিন সম্পাদনা করা যাবে।","You can edit machines belonging to your factory."),link(tr("ড্যাশবোর্ড","Dashboard"),"/dashboard")));return;}
+  const name=input("name","text",{value:machine.name||machine.type,required:""});
+  const type=select("type",[["Industrial Sewing Machine","Sewing"],["Digital Printing Machine","Printing"],["Packaging Machine","Packaging"],["CNC Cutting Machine","CNC"],["Embroidery Machine","Embroidery"],["Laser Engraver","Laser"]],machine.type);
+  const specs=n("textarea",{name:"specs",required:""},machine.specs||"");
+  const hourly=input("hourly","number",{required:"",min:"1",value:String(machine.hourlyRate)});
+  const daily=input("daily","number",{required:"",min:"1",value:String(machine.dailyRate||machine.hourlyRate*7)});
+  const operator=input("operator","number",{required:"",min:"0",value:String(machine.operatorFee||0)});
+  const availability=select("availability",[["yes",tr("Available","Available")],["no",tr("Unavailable","Unavailable")]],machine.active===false?"no":"yes");
+  const form=n("form",{class:"owner-form"},[field(tr("মেশিনের নাম","Machine name"),name),field(tr("ক্যাটাগরি","Category"),type),field(tr("Specifications","Specifications"),specs),n("div",{class:"form-grid-two"},[field(tr("Hourly rate (৳)","Hourly rate (BDT)"),hourly),field(tr("Daily rate (৳)","Daily rate (BDT)"),daily)]),field(tr("Operator fee (৳)","Operator fee (BDT)"),operator),field(tr("Availability","Availability"),availability),demoNote(),n("button",{type:"submit",class:"btn btn-primary",text:tr("মেশিন আপডেট করুন","Update machine")})]);
+  form.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;await api.machines.update(machine.id,{name:name.value.trim(),type:type.value,typeBn:type.options[type.selectedIndex].text,specs:specs.value.trim(),hourlyRate:Number(hourly.value),dailyRate:Number(daily.value),operatorFee:Number(operator.value),active:availability.value==="yes"});toast(tr("মেশিন demo তথ্য আপডেট হয়েছে।","Demo machine updated."),"success");navigate("/factory/"+factory.id);});
+  root.append(pageHead("OWNER · EDIT MACHINE",tr("মেশিন সম্পাদনা","Edit machine"),factory.name),form);
+}
 async function postFactoryPage(root,user) {
   const factoryName=input("factoryName","text",{required:"",maxlength:"80",placeholder:"Mirpur Creative Works"});
   const area=select("area",[["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],"Mirpur");
@@ -468,7 +504,11 @@ async function bookingDetailPage(root,params) {
   root.append(pageHead("BOOKING DETAIL",booking.reference||booking.id,tr("শুধু demo booking record।","Demo booking record only.")),n("section",{class:"content-card booking-detail"},[
     statusLabel(booking.status),summary(tr("কারখানা","Factory"),booking.factoryName),summary(tr("মেশিন","Machine"),booking.machineName),
     summary(tr("শুরু","Start"),booking.startAt),summary(tr("শেষ","End"),booking.endAt),
-    summary(tr("সময়কাল","Duration"),booking.durationHours+" hours"),summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
+    summary(tr("সময়কাল","Duration"),(booking.durationCount||booking.durationHours)+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
+    summary(tr("প্রযোজ্য rate","Applied rate"),money(booking.appliedRate||booking.hourlyRate)+" / "+(booking.rateUnit==="daily"?tr("দিন","day"):tr("ঘণ্টা","hour"))),
+    summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
+    booking.buyerName?summary(tr("ক্রেতা","Buyer"),booking.buyerName):null,
+    booking.buyerEmail?summary(tr("ক্রেতার ইমেইল","Buyer email"),booking.buyerEmail):null,
     booking.reason?n("p",{text:tr("কারণ: ","Reason: ")+booking.reason}):null
   ]),link(tr("← বুকিং তালিকা","← Booking list"),"/bookings"));
 }
@@ -527,6 +567,8 @@ safeRoute("/factory/:id",factoryDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",confirmationPage);
+safeRoute("/edit-factory/:id",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editFactoryPage(root,params,user);}});
+safeRoute("/edit-machine/:factoryId/:machineId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editMachinePage(root,params,user);}});
 safeRoute("/post-factory",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postFactoryPage(root,user);}});
 safeRoute("/post-machine/:factoryId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postMachinePage(root,params,user);}});
 safeRoute("/dashboard",async root=>{const user=await requireUser();if(user)await dashboard(root,user);});
