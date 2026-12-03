@@ -5,13 +5,6 @@ const adapter = local;
 export async function initialize() { await adapter.init(); }
 
 export const auth = {
-  async signUp(input) {
-    const email = String(input.email || "guest@demo.local").trim().toLowerCase();
-    const user = { id: adapter.uid("demo-user"), name: String(input.name || "Demo user").trim(), email, phone: input.phone || "", role: input.role === "owner" ? "owner" : "buyer", avatar: "", language: await adapter.getLanguage(), demo: true };
-    await adapter.saveStore("users", user);
-    await adapter.setSession(user);
-    return user;
-  },
   async signIn(email) {
     const user = (await adapter.listStore("users")).find(item => item.email === String(email).trim().toLowerCase());
     if (!user) throw Error(await message("ডেমো প্রোফাইল পাওয়া যায়নি।","Demo profile not found."));
