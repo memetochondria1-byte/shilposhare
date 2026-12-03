@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" fill="none" role="img" aria-labelledby="title desc">
+<title id="title">Isometric industrial packaging machine</title>
+<desc id="desc">A compact automated carton sealing and conveyor machine in charcoal, warm cream and terracotta.</desc>
+<defs>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4F1EC"/><stop offset="1" stop-color="#C9C1B8"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset="1" stop-color="#B95F45"/></linearGradient>
+ <filter id="shadow" x="20" y="20" width="480" height="390" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<ellipse cx="268" cy="350" rx="190" ry="31" fill="#000" opacity=".22" filter="url(#shadow)"/>
+<g stroke="#0E0E0E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M62 264 250 155l208 120-190 111L62 264Z" fill="#292827"/>
+ <path d="M62 264v39l206 122v-39L62 264Z" fill="#A84F36"/>
+ <path d="M268 386v39l190-111v-39L268 386Z" fill="#D97757"/>
+ <path d="M88 260 251 166l181 105-165 96L88 260Z" fill="url(#top)"/>
+ <path d="M128 237v-87l91-53 91 53v87" fill="#242322"/>
+ <path d="M128 150 219 97l91 53-91 53-91-53Z" fill="#4A4743"/>
+ <path d="M128 150v87l91 53v-87l-91-53Z" fill="#B85D43"/>
+ <path d="M219 203v87l91-53v-87l-91 53Z" fill="#D97757"/>
+ <path d="M151 156 219 117l68 39-68 39-68-39Z" fill="url(#top)"/>
+ <path d="M151 156v60l68 40v-60l-68-40Z" fill="#D8D2CA"/>
+ <path d="M219 196v60l68-40v-60l-68 40Z" fill="#B8B0A7"/>
+ <path d="M180 158v43m20-54v55m20-66v66" stroke="#0E0E0E" stroke-width="4" opacity=".75"/>
+ <path d="M318 205v-92l64-37 64 37v92" fill="#272625"/>
+ <path d="M318 113 382 76l64 37-64 37-64-37Z" fill="url(#orange)"/>
+ <path d="M318 113v92l64 37v-92l-64-37Z" fill="#A84F36"/>
+ <path d="M382 150v92l64-37v-92l-64 37Z" fill="#D97757"/>
+ <path d="M339 124v61l43 25v-61l-43-25Z" fill="#F4F1EC"/>
+ <path d="M382 149v61l43-25v-61l-43 25Z" fill="#BDB5AC"/>
+ <path d="M352 136v45m13-37v45m13-37v45" stroke="#D97757" stroke-width="4"/>
+ <path d="M303 261 382 215l86 50-79 46-86-50Z" fill="#343230"/>
+ <path d="M303 261v22l86 50v-22l-86-50Z" fill="#A84F36"/>
+ <path d="M389 311v22l79-46v-22l-79 46Z" fill="#D97757"/>
+ <path d="M322 263 383 228l64 37-61 35-64-37Z" fill="#D8D2CA"/>
+ <path d="m346 249 38-22 39 22-38 22-39-22Z" fill="#E8956F"/>
+ <path d="M151 294v35m-20-46v34m145 14v34m-20-45v34m-85-24v33m-20-45v33" stroke="#0E0E0E" stroke-width="8"/>
+ <circle cx="131" cy="329" r="9" fill="#D97757"/><circle cx="276" cy="365" r="9" fill="#D97757"/>
+ <path d="M103 270 252 184l177 102" stroke="#F4F1EC" stroke-width="3" stroke-dasharray="8 10" opacity=".55"/>
+ <path d="M382 76V48m-11 6 11-6 11 6" stroke="#D97757" stroke-width="5"/>
+</g>
+<g fill="#D97757"><circle cx="382" cy="48" r="5"/><circle cx="219" cy="97" r="5"/></g>
+</svg>
