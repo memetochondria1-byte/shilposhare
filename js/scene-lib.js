@@ -59,7 +59,7 @@ export function mountScene(canvas,initial="hero-machine",options={}){
  const camera=new THREE.OrthographicCamera(-4,4,3,-3,.1,100);camera.position.set(...CONFIG.camera.position);camera.lookAt(...CONFIG.camera.target);
  const groups=new Map();let current=null,currentName="",pendingName=initial,motionUntil=0,raf=0,disposed=false,paused=document.hidden||!document.hasFocus(),transition=null,last=0,clock=0,tilt={x:0,y:0},target={x:0,y:0},samples=[],tier=0;
  const names=PRESETS;
- function resize(){const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),hh=mobile?2.7:3.15,hw=hh*w/h;camera.left=-hw;camera.right=hw;camera.top=hh;camera.bottom=-hh;camera.updateProjectionMatrix();renderer.setSize(w,h,false);request();}
+ function resize(){const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),hh=mobile?2.4:3.15,hw=hh*w/h;camera.left=-hw;camera.right=hw;camera.top=hh;camera.bottom=-hh;camera.updateProjectionMatrix();renderer.setSize(w,h,false);request();}
  function request(){if(!disposed&&!paused&&!document.hidden&&!raf)raf=requestAnimationFrame(frame);}
  function frame(now){raf=0;if(disposed||paused||document.hidden)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;let moving=false;
   if(transition){const p=Math.min(1,(now-transition.start)/620),e=1-Math.pow(1-p,3);transition.from.scale.setScalar(1-.08*e);transition.to.scale.setScalar(.92+.08*e);moving=p<1;if(!moving){transition.from.visible=false;transition.from.scale.setScalar(1);transition=null;}}
