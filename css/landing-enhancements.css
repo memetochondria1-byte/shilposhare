@@ -198,3 +198,819 @@ html[lang="bn"] .ss-solution h4{
 @media(prefers-reduced-motion:reduce){
   .ss-gallery-machine img{animation:none!important}
 }
+
+
+/* Task 1 — mobile hero becomes a single, non-overlapping vertical flow. */
+@media(max-width:767px){
+  #demo.hero{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr);
+    align-items:start;
+    gap:0;
+    min-height:0;
+    padding:48px 0 40px;
+    overflow:visible;
+  }
+  #demo.hero>.copy{display:contents}
+  #demo.hero>.copy>.hero-eyebrow{grid-column:1;grid-row:1}
+  #demo.hero>.copy>h1{grid-column:1;grid-row:2}
+  #demo.hero>.copy>.english{grid-column:1;grid-row:3}
+  #demo.hero>.copy>.actions{grid-column:1;grid-row:4}
+  #demo.hero>.copy>.trust{grid-column:1;grid-row:5}
+  #demo.hero .visual{
+    grid-column:1;
+    grid-row:6;
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    height:clamp(0px,92vw,380px);
+    max-height:380px;
+    min-height:0;
+    aspect-ratio:1/1;
+    margin:20px auto;
+    padding:0;
+    transform:none!important;
+    overflow:visible;
+    z-index:0;
+  }
+  #demo.hero>.copy>#factories{
+    grid-column:1;
+    grid-row:7;
+    width:100%;
+    min-width:0;
+    margin:0;
+  }
+  #demo.hero #ss3d-stage{
+    grid-column:1;
+    grid-row:6;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    height:clamp(0px,92vw,380px);
+    max-height:380px;
+    min-height:0;
+    margin:20px auto;
+    transform:none!important;
+    z-index:2;
+    background:radial-gradient(ellipse at center,rgba(217,119,87,.11),transparent 70%);
+  }
+  #demo.hero #ss3d-stage canvas{
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  #demo.hero .visual .ss-modular-factory{
+    width:100%;
+    height:100%;
+    min-height:0;
+  }
+  #demo.hero .visual .ss-modular-factory img{
+    width:100%;
+    max-width:340px;
+    height:100%;
+    object-fit:contain;
+    margin-inline:auto;
+  }
+  #demo.hero .search-card{
+    width:100%;
+    max-width:none;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:6px;
+    margin-top:0;
+    padding:8px;
+  }
+  #demo.hero .field{
+    min-width:0;
+    min-height:62px;
+    padding:8px 10px;
+  }
+  #demo.hero .field select{
+    min-height:44px;
+    line-height:1.4;
+  }
+  #demo.hero .search-btn{
+    min-height:48px;
+    grid-column:1/-1;
+  }
+}
+
+
+/* Task 2 — preserve readable problem mapping labels at narrow widths. */
+#problem .problem-mapping>div{
+  grid-template-columns:minmax(160px,180px) minmax(0,1fr);
+  gap:18px;
+}
+#problem .problem-mapping p{
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.8;
+}
+@media(max-width:599px){
+  #problem .problem-mapping{
+    padding:6px 12px;
+  }
+  #problem .problem-mapping>div{
+    grid-template-columns:minmax(0,1fr);
+    gap:5px;
+    padding:14px 4px;
+  }
+  #problem .problem-mapping strong{
+    font-size:10px;
+    line-height:1.5;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  #problem .problem-mapping p{
+    width:100%;
+    font-size:13px;
+    line-height:1.8;
+  }
+}
+
+
+/* Task 3 — workflow and FAQ illustrations occupy real grid columns. */
+@media(min-width:1100px){
+  #how .wrap,#faq .wrap{
+    width:min(var(--max),calc(100% - 64px));
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:minmax(0,640px) minmax(320px,420px);
+    column-gap:clamp(32px,5vw,72px);
+    justify-content:space-between;
+    align-items:start;
+  }
+  #how .ss-kicker,#faq .ss-kicker{grid-column:1;grid-row:1}
+  #how .ss-heading,#faq .ss-heading{grid-column:1;grid-row:2}
+  #how .ss-sub{grid-column:1;grid-row:3}
+  #how .ss-timeline{grid-column:1;grid-row:4;width:100%;max-width:640px;margin:28px 0 0}
+  #faq .ss-faq{grid-column:1;grid-row:3;width:100%;max-width:640px;margin:24px 0 0}
+  #how .ss-machine-accent--workflow,
+  #faq .ss-machine-accent--inspection{
+    display:grid!important;
+    position:relative;
+    inset:auto;
+    grid-column:2;
+    grid-row:1 / span 4;
+    align-self:center;
+    justify-self:center;
+    width:min(100%,420px);
+    max-width:420px;
+    aspect-ratio:7/6;
+    margin:0;
+    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.13),rgba(217,119,87,0) 72%);
+    filter:drop-shadow(0 16px 20px rgba(0,0,0,.22));
+  }
+}
+@media(max-width:1099px){
+  #how .wrap,#faq .wrap{display:block}
+  #how .ss-machine-accent--workflow,
+  #faq .ss-machine-accent--inspection{
+    display:grid!important;
+    position:relative;
+    inset:auto;
+    width:min(320px,100%);
+    max-width:320px;
+    aspect-ratio:7/6;
+    margin:28px auto 0;
+    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.12),rgba(217,119,87,0) 72%);
+  }
+}
+#how .ss-machine-accent--workflow{right:auto;top:auto}
+#faq .ss-machine-accent--inspection{right:auto;top:auto}
+.ss-machine-accent img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+@media(prefers-reduced-motion:no-preference){
+  #how .ss-machine-accent--workflow img{animation:ss-accent-float 8s ease-in-out infinite}
+  #faq .ss-machine-accent--inspection img{animation:ss-accent-float 9s ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-machine-accent img{animation:none!important}
+}
+
+
+/* Task 4 — shared container, section rhythm, and predictable grid gaps. */
+:root{
+  --ss-container-width:1240px;
+  --ss-gap-1:8px;
+  --ss-gap-2:16px;
+  --ss-gap-3:24px;
+  --ss-gap-4:32px;
+  --ss-gap-5:48px;
+}
+main .ss-section>.wrap,
+main .ss-solution>.wrap,
+main .factory-gallery>.wrap,
+main .ss-cta-band>.wrap,
+main>.factory-results,
+main>#platform-stats{
+  width:min(var(--ss-container-width),calc(100% - 64px));
+  max-width:var(--ss-container-width);
+  margin-inline:auto;
+}
+.ss-section{
+  padding-block:clamp(56px,8vw,112px);
+}
+.ss-solution{
+  padding-block:clamp(56px,8vw,104px);
+}
+.factory-gallery{
+  padding-block:clamp(56px,8vw,112px);
+}
+.ss-cta-band{
+  padding-block:clamp(56px,8vw,96px);
+}
+.ss-heading{margin-bottom:16px}
+.ss-kicker{margin-bottom:16px}
+.ss-sub{margin-bottom:32px}
+.ss-problem-grid,.ss-revenue-grid,.factory-gallery-grid{
+  align-items:stretch;
+  gap:clamp(16px,2vw,24px);
+}
+.ss-card,.ss-revenue-card,.factory-gallery-card{
+  height:100%;
+  min-width:0;
+}
+.factory-gallery-card{
+  display:flex;
+  flex-direction:column;
+}
+.factory-gallery-card img{flex:0 0 auto}
+.factory-gallery-caption{margin-top:auto}
+.ss-steps{gap:clamp(8px,1.2vw,16px)}
+.ss-timeline{margin-top:32px}
+.ss-timeline-item{gap:var(--ss-gap-3)}
+.ss-faq{margin-top:32px}
+.ss-faq details{padding-block:20px}
+.ss-impact{gap:clamp(24px,4vw,48px)}
+.ss-impact-points{gap:var(--ss-gap-2)}
+@media(min-width:768px) and (max-width:1099px){
+  main .ss-section>.wrap,
+  main .ss-solution>.wrap,
+  main .factory-gallery>.wrap,
+  main .ss-cta-band>.wrap,
+  main>.factory-results,
+  main>#platform-stats{
+    width:min(var(--ss-container-width),calc(100% - 48px));
+  }
+}
+@media(max-width:767px){
+  main .ss-section>.wrap,
+  main .ss-solution>.wrap,
+  main .factory-gallery>.wrap,
+  main .ss-cta-band>.wrap,
+  main>.factory-results,
+  main>#platform-stats{
+    width:calc(100% - 36px);
+  }
+  .ss-section{padding-block:64px}
+  .ss-solution{padding-block:64px}
+  .factory-gallery{padding-block:64px}
+  .ss-cta-band{padding-block:64px}
+  .ss-sub{margin-bottom:26px}
+  .ss-timeline{margin-top:28px}
+  .ss-faq{margin-top:26px}
+  .ss-problem-grid,.ss-revenue-grid,.factory-gallery-grid{gap:16px}
+}
+@media(max-width:390px){
+  main .ss-section>.wrap,
+  main .ss-solution>.wrap,
+  main .factory-gallery>.wrap,
+  main .ss-cta-band>.wrap,
+  main>.factory-results,
+  main>#platform-stats{width:calc(100% - 28px)}
+}
+
+
+/* Task 5 — consistent figure slots, ambient glow, and contact shadows. */
+.ss-3d-machine{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:min(100%,520px);
+  height:auto;
+  min-height:0;
+  aspect-ratio:9/7;
+  margin:0 auto;
+  overflow:visible;
+  isolation:isolate;
+  background:transparent!important;
+}
+#problem .ss-3d-machine,#owners .ss-3d-machine{
+  width:min(100%,520px);
+  height:auto;
+  min-height:0;
+  aspect-ratio:9/7;
+  justify-self:center;
+  align-self:center;
+  margin:0;
+  background:transparent;
+}
+.ss-3d-machine::before,
+.ss-gallery-machine::before,
+#demo.hero .visual::before{
+  content:"";
+  position:absolute;
+  inset:5% 8% 10%;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 52%,rgba(217,119,87,.16),rgba(217,119,87,.045) 48%,transparent 74%);
+}
+.ss-3d-machine::after,
+.ss-gallery-machine::after,
+#demo.hero .visual .ss-modular-factory::after{
+  content:"";
+  position:absolute;
+  left:17%;
+  right:17%;
+  bottom:5%;
+  height:8%;
+  border-radius:50%;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse,rgba(0,0,0,.22),rgba(0,0,0,.08) 42%,transparent 76%);
+  filter:blur(5px);
+}
+.ss-3d-machine img,
+.ss-gallery-machine img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:520px;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.22));
+}
+.ss-gallery-machine{
+  display:grid!important;
+  position:relative;
+  flex:0 1 min(42%,520px);
+  width:min(42%,520px);
+  max-width:520px;
+  height:auto;
+  aspect-ratio:9/7;
+  margin:0 0 0 24px;
+  place-items:center;
+  overflow:visible;
+  isolation:isolate;
+  pointer-events:none;
+  background:transparent;
+  filter:none;
+}
+.ss-gallery-machine img{max-width:520px}
+#demo.hero .visual{
+  position:relative;
+  width:min(100%,520px);
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:9/7;
+  margin-inline:auto;
+  isolation:isolate;
+  overflow:visible;
+}
+#demo.hero .visual .ss-modular-factory{
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  min-height:0;
+}
+#demo.hero .visual .ss-modular-factory img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:520px;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.22));
+}
+@media(min-width:768px) and (max-width:1099px){
+  #problem .ss-3d-machine,#owners .ss-3d-machine{
+    width:min(100%,420px);
+    max-width:420px;
+  }
+  .ss-3d-machine img{max-width:420px}
+  .ss-gallery-machine{
+    width:min(100%,420px);
+    max-width:420px;
+    margin:24px auto 0;
+  }
+  .ss-gallery-machine img{max-width:420px}
+  .factory-gallery-head{display:block}
+  #demo.hero .visual{
+    width:min(100%,420px);
+    max-width:420px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin-inline:auto;
+  }
+  #demo.hero .visual .ss-modular-factory img{max-width:420px}
+}
+@media(max-width:767px){
+  #problem .ss-3d-machine,#owners .ss-3d-machine{
+    width:min(100%,340px);
+    max-width:340px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:22px auto 12px;
+  }
+  .ss-3d-machine img{max-width:340px}
+  .ss-gallery-machine{
+    width:min(100%,340px);
+    max-width:340px;
+    margin:24px auto 0;
+  }
+  .ss-gallery-machine img{max-width:340px}
+  #demo.hero .visual{
+    width:min(100%,340px);
+    max-width:340px;
+    height:auto;
+    min-height:min(92vw,340px);
+    max-height:none;
+    aspect-ratio:1/1;
+    margin:20px auto;
+  }
+  #demo.hero #ss3d-stage{
+    width:min(100%,340px);
+    height:auto;
+    min-height:min(92vw,340px);
+    max-height:none;
+    aspect-ratio:1/1;
+    margin:20px auto;
+  }
+  #demo.hero .visual .ss-modular-factory img{max-width:340px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ss-3d-machine img,.ss-gallery-machine img,
+  #demo.hero .visual .ss-modular-factory img{
+    animation:ss-figure-float 7s ease-in-out infinite;
+  }
+}
+@keyframes ss-figure-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-3d-machine img,.ss-gallery-machine img,
+  #demo.hero .visual .ss-modular-factory img{
+    animation:none!important;
+    transform:none!important;
+  }
+}
+html[data-theme="light"] .ss-3d-machine::before,
+html[data-theme="light"] .ss-gallery-machine::before,
+html[data-theme="light"] #demo.hero .visual::before{
+  background:radial-gradient(ellipse at 50% 52%,rgba(217,119,87,.13),rgba(217,119,87,.035) 48%,transparent 74%);
+}
+html[data-theme="light"] .ss-3d-machine::after,
+html[data-theme="light"] .ss-gallery-machine::after,
+html[data-theme="light"] #demo.hero .visual .ss-modular-factory::after{
+  background:radial-gradient(ellipse,rgba(0,0,0,.13),rgba(0,0,0,.045) 42%,transparent 76%);
+}
+
+
+/* Task 7 — keep the comparison table inside its own scroll container on mobile. */
+.ss-compare-wrap{
+  position:relative;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:var(--orange) transparent;
+}
+.ss-compare{
+  width:100%;
+  min-width:620px;
+  border-collapse:separate;
+  border-spacing:0;
+}
+.ss-compare thead th:first-child,
+.ss-compare tbody th{
+  position:sticky;
+  left:0;
+  z-index:2;
+  background:#171716;
+  box-shadow:5px 0 10px rgba(0,0,0,.12);
+}
+.ss-compare thead th:first-child{z-index:3}
+.ss-compare-wrap::after{
+  content:"";
+  position:absolute;
+  z-index:4;
+  top:0;
+  right:0;
+  bottom:0;
+  width:22px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(14,14,14,.18));
+}
+html[data-theme="light"] .ss-compare thead th:first-child,
+html[data-theme="light"] .ss-compare tbody th{
+  background:#e9e3dc;
+  box-shadow:5px 0 10px rgba(14,14,14,.08);
+}
+html[data-theme="light"] .ss-compare-wrap::after{
+  background:linear-gradient(90deg,transparent,rgba(14,14,14,.10));
+}
+@media(max-width:599px){
+  .ss-compare-wrap{border-radius:0}
+  .ss-compare th,.ss-compare td{padding:14px 16px}
+}
+
+
+/* Final validation refinements: FAQ grid span, 44px form controls, and scroll hint scope. */
+@media(min-width:1100px){
+  #faq .ss-machine-accent--inspection{grid-row:1 / span 3}
+}
+@media(max-width:768px){
+  main form input,
+  main form select,
+  main form button,
+  main form textarea,
+  main form a{min-height:44px}
+}
+#demo.hero .visual::before{
+  width:auto;
+  height:auto;
+  aspect-ratio:auto;
+  border-radius:0;
+}
+#problem .ss-3d-machine img,
+#owners .ss-3d-machine img{
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.22));
+}
+@media(min-width:684px){
+  .ss-compare-wrap::after{display:none}
+}
+@media(max-width:683px){
+  .ss-compare-wrap::after{display:block}
+}
+
+@media(max-width:768px){
+  button,
+  form a,
+  input,
+  select,
+  textarea{min-height:44px}
+}
+
+
+/* Task 5 follow-up — ground the live Three.js hero stage like the SVG fallback. */
+#ss3d-stage{position:fixed;isolation:isolate}
+#ss3d-stage::after{
+  content:"";
+  position:absolute;
+  left:24%;
+  right:24%;
+  bottom:7%;
+  height:7%;
+  border-radius:50%;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse,rgba(0,0,0,.2),rgba(0,0,0,.055) 48%,transparent 78%);
+  filter:blur(6px);
+}
+#ss3d-stage canvas{position:relative;z-index:1}
+#ss3d-stage .ss3d-label{z-index:2}
+html[data-theme="light"] #ss3d-stage::after{
+  background:radial-gradient(ellipse,rgba(14,14,14,.13),rgba(14,14,14,.035) 48%,transparent 78%);
+}
+@media(prefers-reduced-motion:reduce){
+  #ss3d-stage::after{filter:none}
+}
+
+
+/* Keep the hero's dedicated copy column intact while the lower sections use the shared wide grid. */
+@media(min-width:1100px){
+  main>.hero.wrap{
+    width:min(630px,calc(46vw - 30px));
+    max-width:none;
+    margin-left:clamp(32px,4vw,72px);
+    margin-right:auto;
+  }
+}
+@media(min-width:1450px){
+  main>.hero.wrap{
+    width:min(680px,calc(45vw - 30px));
+  }
+}
+@media(min-width:768px) and (max-width:1099px){
+  main>.hero.wrap{
+    width:min(52vw,600px);
+    max-width:none;
+    margin-left:24px;
+    margin-right:auto;
+  }
+}
+
+
+/* Preserve the desktop hero's original right-side placement while keeping the figure slot ratio. */
+@media(min-width:1100px){
+  #demo.hero .visual{
+    position:absolute;
+    left:calc(100% + clamp(12px,1.5vw,28px));
+    right:auto;
+    top:50%;
+    bottom:auto;
+    width:min(100%,520px);
+    height:auto;
+    aspect-ratio:9/7;
+    margin:0;
+    transform:translateY(-50%);
+    z-index:1;
+  }
+}
+@media(min-width:1100px){
+  body.ss3d-fallback #demo.hero .visual{
+    position:fixed!important;
+    left:auto!important;
+    right:clamp(18px,3.2vw,64px);
+    top:50%;
+    bottom:auto;
+    width:min(520px,42vw);
+    height:auto;
+    aspect-ratio:9/7;
+    transform:translateY(-48%);
+  }
+}
+
+
+/* Layout QA fixes — keep all hero visual rules attached to the nested visual block. */
+@media(max-width:768px){
+  #langToggle,
+  .theme-toggle,
+  #menuBtn{
+    height:44px!important;
+    min-height:44px!important;
+    box-sizing:border-box;
+  }
+}
+/* Explicit named grid areas keep decorative figures outside all text columns. */
+@media(min-width:1100px){
+  #how .wrap{
+    display:grid!important;
+    grid-template-columns:minmax(0,640px) minmax(320px,420px);
+    grid-template-areas:
+      "kicker figure"
+      "heading figure"
+      "intro figure"
+      "content figure";
+    column-gap:clamp(32px,5vw,72px);
+    justify-content:space-between;
+    align-items:start;
+  }
+  #how .ss-kicker{grid-area:kicker}
+  #how .ss-heading{grid-area:heading}
+  #how .ss-sub{grid-area:intro}
+  #how .ss-timeline{
+    grid-area:content;
+    width:100%;
+    max-width:640px;
+    margin:28px 0 0;
+  }
+  #how .ss-machine-accent--workflow{
+    grid-area:figure;
+    position:relative!important;
+    inset:auto!important;
+    width:min(100%,420px)!important;
+    max-width:420px;
+    aspect-ratio:7/6;
+    margin:0;
+    align-self:center;
+    justify-self:center;
+  }
+  #faq .wrap{
+    display:grid!important;
+    grid-template-columns:minmax(0,640px) minmax(320px,420px);
+    grid-template-areas:
+      "kicker figure"
+      "heading figure"
+      "content figure";
+    column-gap:clamp(32px,5vw,72px);
+    justify-content:space-between;
+    align-items:start;
+  }
+  #faq .ss-kicker{grid-area:kicker}
+  #faq .ss-heading{grid-area:heading}
+  #faq .ss-faq{
+    grid-area:content;
+    width:100%;
+    max-width:640px;
+    margin:24px 0 0;
+  }
+  #faq .ss-machine-accent--inspection{
+    grid-area:figure;
+    position:relative!important;
+    inset:auto!important;
+    width:min(100%,420px)!important;
+    max-width:420px;
+    aspect-ratio:7/6;
+    margin:0;
+    align-self:center;
+    justify-self:center;
+  }
+}
+
+
+
+
+/* Dedicated tablet hero: preserve a readable copy column and a separate machine column. */
+@media(min-width:768px) and (max-width:1099px){
+  main>.hero.wrap{
+    width:calc(100% - 48px);
+    max-width:var(--ss-container-width,1240px);
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+    column-gap:clamp(20px,3vw,32px);
+    align-items:center;
+    min-height:calc(100svh - 82px);
+    padding:clamp(42px,6vh,64px) 0;
+  }
+  #demo.hero>.copy{
+    grid-column:1;
+    grid-row:1;
+    min-width:0;
+    max-width:none;
+  }
+  #demo.hero .visual{
+    grid-column:2;
+    grid-row:1;
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:420px;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0 auto;
+    transform:none!important;
+  }
+  #ss3d-stage{
+    right:clamp(12px,2vw,24px);
+    top:22vh;
+    width:clamp(280px,39vw,430px);
+    height:54vh;
+    max-height:520px;
+    transform:none;
+  }
+  body.ss3d-ready #demo.hero .visual{display:none!important}
+  body.ss3d-fallback #demo.hero .visual{
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:420px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0 auto;
+    transform:none!important;
+  }
+}
+
+
+/* Keep the FAQ's final paragraph margin inside its flow before the illustration. */
+#faq .ss-faq{display:flow-root}
+
+
+/* Keep expanded FAQ copy in normal flow before the illustration below 1100px. */
+#faq .ss-faq{display:flow-root}
+@media(max-width:1099px){
+  #faq .ss-machine-accent--inspection{margin-top:64px}
+}
+
+
+/* Explicit light-theme equivalents for the new ambient figure colors and shadows. */
+html[data-theme="light"] #demo.hero #ss3d-stage{
+  background:radial-gradient(ellipse at center,rgba(217,119,87,.07),transparent 72%);
+}
+html[data-theme="light"] #how .ss-machine-accent--workflow,
+html[data-theme="light"] #faq .ss-machine-accent--inspection{
+  background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.08),rgba(217,119,87,0) 72%);
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.12));
+}
+html[data-theme="light"] .ss-3d-machine img,
+html[data-theme="light"] #problem .ss-3d-machine img,
+html[data-theme="light"] #owners .ss-3d-machine img,
+html[data-theme="light"] .ss-gallery-machine img,
+html[data-theme="light"] #demo.hero .visual .ss-modular-factory img{
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.12));
+}
