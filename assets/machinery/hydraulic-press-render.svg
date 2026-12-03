@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="t d">
+<title id="t">Hydraulic industrial press 3D render</title><desc id="d">A detailed isometric hydraulic workshop press with heavy steel frame, ram cylinder, guarded press bed, hydraulic hoses, pressure gauge and orange safety details.</desc>
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".2" stop-color="#d9dde0"/><stop offset=".48" stop-color="#858e95"/><stop offset=".7" stop-color="#e9ecee"/><stop offset="1" stop-color="#555e66"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#aeb6bc"/><stop offset=".5" stop-color="#59636b"/><stop offset="1" stop-color="#20272d"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#414a51"/><stop offset="1" stop-color="#101519"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2a582"/><stop offset=".55" stop-color="#d97757"/><stop offset="1" stop-color="#913f2d"/></linearGradient>
+ <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#515b63"/><stop offset=".25" stop-color="#f8fafb"/><stop offset=".5" stop-color="#89939b"/><stop offset=".75" stop-color="#fff"/><stop offset="1" stop-color="#505960"/></linearGradient>
+ <radialGradient id="floor"><stop stop-color="#d97757" stop-opacity=".18"/><stop offset="1" stop-color="#d97757" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="20"/></filter>
+</defs>
+<ellipse cx="456" cy="607" rx="335" ry="54" fill="#000" opacity=".25" filter="url(#shadow)"/><ellipse cx="460" cy="535" rx="355" ry="175" fill="url(#floor)"/>
+<!-- base chassis -->
+<path d="M174 518 523 345 776 468 425 643Z" fill="#14191d" stroke="#080c0f" stroke-width="5"/>
+<path d="M174 518 425 643 425 676 174 551Z" fill="#333b41" stroke="#080c0f" stroke-width="4"/>
+<path d="M425 643 776 468 776 501 425 676Z" fill="#11161a" stroke="#080c0f" stroke-width="4"/>
+<path d="M203 506 523 348 743 455 425 615Z" fill="url(#steel)" stroke="#1b2228" stroke-width="5"/>
+<path d="M203 506 425 615 425 633 203 524Z" fill="#6b747c"/><path d="M425 615 743 455 743 473 425 633Z" fill="#353e45"/>
+<!-- machine bed -->
+<path d="M285 462 518 346 692 431 459 548Z" fill="#232b31" stroke="#0c1115" stroke-width="5"/>
+<path d="M285 462 459 548 459 572 285 486Z" fill="#414a51" stroke="#0c1115" stroke-width="4"/>
+<path d="M459 548 692 431 692 455 459 572Z" fill="#141a1e" stroke="#0c1115" stroke-width="4"/>
+<path d="M309 457 518 354 666 426 459 530Z" fill="url(#steel)" stroke="#151b20" stroke-width="3"/>
+<path d="M337 457 518 367 637 425 459 514Z" fill="#343d44" stroke="#151b20" stroke-width="3"/>
+<path d="M361 455 518 377 612 423 459 501Z" fill="#171d22" stroke="#899198" stroke-width="2"/>
+<!-- four upright columns -->
+<path d="M270 145 345 108 395 133 320 171Z" fill="#20272d" stroke="#0a0e11" stroke-width="4"/>
+<path d="M270 145 320 171 320 469 270 443Z" fill="url(#steel)" stroke="#10161a" stroke-width="5"/>
+<path d="M320 171 395 133 395 430 320 469Z" fill="url(#side)" stroke="#10161a" stroke-width="5"/>
+<path d="M583 133 658 96 707 120 632 158Z" fill="#20272d" stroke="#0a0e11" stroke-width="4"/>
+<path d="M583 133 632 158 632 455 583 430Z" fill="url(#steel)" stroke="#10161a" stroke-width="5"/>
+<path d="M632 158 707 120 707 417 632 455Z" fill="url(#side)" stroke="#10161a" stroke-width="5"/>
+<!-- top bridge -->
+<path d="M270 145 583 0 707 60 395 215Z" fill="#171d22" stroke="#080c0f" stroke-width="5"/>
+<path d="M270 145 395 207 395 256 270 194Z" fill="url(#steel)" stroke="#11171c" stroke-width="4"/>
+<path d="M395 207 707 60 707 110 395 256Z" fill="url(#side)" stroke="#11171c" stroke-width="4"/>
+<path d="M291 141 583 7 685 57 395 201Z" fill="url(#steel)" stroke="#f5f7f8" stroke-opacity=".35" stroke-width="3"/>
+<!-- hydraulic cylinder -->
+<path d="M423 111 516 66 589 102 496 148Z" fill="#272f35" stroke="#080c0f" stroke-width="4"/>
+<path d="M423 111 496 148 496 240 423 203Z" fill="url(#side)" stroke="#10161a" stroke-width="4"/>
+<path d="M496 148 589 102 589 194 496 240Z" fill="url(#steel)" stroke="#10161a" stroke-width="4"/>
+<ellipse cx="496" cy="147" rx="73" ry="36" fill="#e0e4e7" stroke="#1b2228" stroke-width="4"/>
+<ellipse cx="496" cy="147" rx="52" ry="25" fill="#59636b" stroke="#252d33" stroke-width="3"/>
+<path d="M474 220 518 198 542 210 498 232Z" fill="#20272d" stroke="#080c0f" stroke-width="3"/>
+<path d="M498 232 542 210 542 361 498 383Z" fill="url(#chrome)" stroke="#171d22" stroke-width="4"/>
+<path d="M509 244 531 233 531 355 509 366Z" fill="#f4f6f7" opacity=".35"/>
+<path d="M477 375 562 333 586 345 501 388Z" fill="url(#dark)" stroke="#080c0f" stroke-width="4"/>
+<!-- press head and tooling -->
+<path d="M398 370 500 320 590 364 488 415Z" fill="url(#steel)" stroke="#11171c" stroke-width="4"/>
+<path d="M398 370 488 415 488 446 398 401Z" fill="#5c666e" stroke="#11171c" stroke-width="4"/>
+<path d="M488 415 590 364 590 395 488 446Z" fill="#252d33" stroke="#11171c" stroke-width="4"/>
+<path d="M460 443 517 415 548 430 491 459Z" fill="url(#orange)" stroke="#6c3528" stroke-width="3"/>
+<path d="M491 459 548 430 548 469 491 498Z" fill="#6a747c" stroke="#11171c" stroke-width="3"/>
+<!-- workpiece and die -->
+<path d="M385 474 466 434 543 471 462 511Z" fill="#aeb5ba" stroke="#20272d" stroke-width="4"/>
+<path d="M385 474 462 511 462 527 385 490Z" fill="#59636b" stroke="#20272d" stroke-width="3"/>
+<path d="M462 511 543 471 543 487 462 527Z" fill="#313940" stroke="#20272d" stroke-width="3"/>
+<path d="M423 470 465 449 505 469 463 490Z" fill="url(#orange)" stroke="#743b2d" stroke-width="3"/>
+<!-- hydraulic hose and gauge -->
+<path d="M555 129 C633 126 655 185 620 229 S590 302 659 319" fill="none" stroke="#141a1f" stroke-width="15" stroke-linecap="round"/>
+<path d="M555 129 C633 126 655 185 620 229 S590 302 659 319" fill="none" stroke="#6e7981" stroke-width="4" stroke-linecap="round"/>
+<path d="M650 304 694 282 729 299 685 321Z" fill="#222a30" stroke="#080c0f" stroke-width="3"/>
+<ellipse cx="685" cy="282" rx="28" ry="14" fill="#e7ecee" stroke="#151b20" stroke-width="4"/>
+<ellipse cx="685" cy="282" rx="20" ry="9" fill="#8ea7b2"/><path d="M685 282 695 276" stroke="#d97757" stroke-width="3"/>
+<!-- side power unit -->
+<path d="M671 356 752 316 806 342 725 383Z" fill="#20272d" stroke="#080c0f" stroke-width="4"/>
+<path d="M671 356 725 383 725 470 671 443Z" fill="url(#steel)" stroke="#10161a" stroke-width="4"/>
+<path d="M725 383 806 342 806 429 725 470Z" fill="url(#side)" stroke="#10161a" stroke-width="4"/>
+<path d="M687 366 727 386 727 427 687 407Z" fill="#1b2228" stroke="#10161a" stroke-width="3"/>
+<g stroke="#9ca5ab" stroke-width="4"><path d="M696 373 696 402 M706 378 706 407 M716 383 716 412"/></g>
+<circle cx="759" cy="379" r="8" fill="#d97757" stroke="#252c31" stroke-width="3"/><circle cx="783" cy="367" r="5" fill="#aeb5ba"/>
+<!-- safety guards and hazard stripe -->
+<path d="M247 435 247 481 280 498 280 452Z" fill="#d97757" stroke="#151b20" stroke-width="3"/>
+<path d="M247 435 280 452 280 462 247 445Z" fill="#f1eee9"/>
+<path d="M635 456 701 423 701 437 635 470Z" fill="url(#orange)"/>
+<path d="M640 456 652 450 M662 445 674 439 M684 434 696 428" stroke="#1b2024" stroke-width="5"/>
+<!-- bolts, edge highlights, feet -->
+<g fill="#eef1f2" stroke="#3c444a" stroke-width="2"><circle cx="281" cy="155" r="5"/><circle cx="382" cy="207" r="5"/><circle cx="594" cy="113" r="5"/><circle cx="646" cy="149" r="5"/><circle cx="277" cy="442" r="5"/><circle cx="638" cy="433" r="5"/><circle cx="422" cy="532" r="5"/><circle cx="735" cy="473" r="5"/></g>
+<path d="M272 147 583 2 704 61" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="4"/>
+<path d="M270 194 395 256 707 110" fill="none" stroke="#d97757" stroke-width="4"/>
+<path d="M174 518 425 643 776 468" fill="none" stroke="#d97757" stroke-width="4" opacity=".65"/>
+</svg>
