@@ -126,9 +126,9 @@ export function mountScene(canvas,initial="hero-machine",options={}){
  function request(){if(!disposed&&!paused&&!document.hidden&&!raf)raf=requestAnimationFrame(frame);}
  function frame(now){raf=0;if(disposed||paused||document.hidden)return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;clock+=dt;if(mobile&&lastRender&&now-lastRender<1000/30){request();return;}lastRender=now;let moving=false;
   if(transition){const p=Math.min(1,(now-transition.start)/620),e=1-Math.pow(1-p,3);transition.from.scale.setScalar(1-.08*e);transition.to.scale.setScalar(.92+.08*e);moving=p<1;if(!moving){transition.from.visible=false;transition.from.scale.setScalar(1);transition=null;}}
-  if(current&&now<motionUntil)(current.userData.motion||[]).forEach(m=>{if(m.t==="gear")m.o.rotation.z=clock*CONFIG.speed.gear*(m.rev?-1:1);if(m.t==="arm")m.o.rotation.z=-.38+Math.sin(clock*.45)*.06;if(m.t==="carton")m.o.position.x=-2.6+Math.sin(clock*.5)*.16;if(m.t==="sparkle"){m.o.rotation.y=clock*.3;m.o.rotation.z=clock*.2;}});
+  if(current&&now<motionUntil){const movingParts=current.userData.motion;for(let i=0;i<movingParts.length;i++){const m=movingParts[i];if(m.t==="gear")m.o.rotation.z=clock*CONFIG.speed.gear*(m.rev?-1:1);else if(m.t==="arm")m.o.rotation.z=-.38+Math.sin(clock*.45)*.06;else if(m.t==="carton")m.o.position.x=-2.6+Math.sin(clock*.5)*.16;else if(m.t==="sparkle"){m.o.rotation.y=clock*.3;m.o.rotation.z=clock*.2;}}}
   tilt.x+=(target.x-tilt.x)*.09;tilt.y+=(target.y-tilt.y)*.09;if(current){current.rotation.y=tilt.x;current.rotation.x=tilt.y;}moving=moving||now<motionUntil||Math.abs(target.x-tilt.x)>.001||Math.abs(target.y-tilt.y)>.001;
-  renderer.render(scene,camera);samples.push(dt*1000);if(samples.length>60)samples.shift();if(samples.length===60&&samples.reduce((a,b)=>a+b,0)/60>20)degrade();
+  renderer.render(scene,camera);samples.push(dt*1000);if(samples.length>60)samples.shift();if(samples.length===60){let total=0;for(let i=0;i<60;i++)total+=samples[i];if(total/60>20)degrade();}
   if(moving)request();
  }
  function degrade(){if(tier===0&&ratio>1){tier=1;ratio=Math.max(1,ratio-.2);renderer.setPixelRatio(ratio);resize();}else if(tier===1){tier=2;samples=[];}else if(tier>=2&&options.onSlow)options.onSlow();}
