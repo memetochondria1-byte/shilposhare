@@ -28,7 +28,7 @@ const LABELS={
  const title=document.createElement("strong"),sub=document.createElement("span");label.append(title,sub);stage.append(canvas,label);
  const hero=document.querySelector(".hero"),svg=document.querySelector(".visual .machine-svg");(mobile&&hero?hero:document.body).append(stage);
  let scene,observer,timer,disposed=false;
- function setLabel(name){const p=LABELS[name]||LABELS["factory-mini"],en=document.documentElement.lang==="en";title.textContent=p[en?1:0];sub.textContent=p[en?3:2];}
+ function setLabel(name){const p=LABELS[name]||LABELS["factory-mini"],en=document.documentElement.lang==="en";title.textContent=p[en?1:0];sub.textContent=(p[en?3:2]||"")+(en?" · Rate varies":" · ভাড়া আলোচনা সাপেক্ষ");}
  function fallback(){document.body.classList.remove("ss3d-ready");document.body.classList.add("ss3d-fallback");stage.remove();if(svg){svg.style.opacity="1";svg.style.visibility="visible";svg.style.display="block";}}
  const langChange=()=>setLabel(scene?.currentPreset||"factory-mini");document.addEventListener("ss:language",langChange);
  try{
