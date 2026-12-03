@@ -294,3 +294,36 @@ html[lang="bn"] .ss-solution h4{
     grid-column:1/-1;
   }
 }
+
+
+/* Task 2 — preserve readable problem mapping labels at narrow widths. */
+#problem .problem-mapping>div{
+  grid-template-columns:minmax(160px,180px) minmax(0,1fr);
+  gap:18px;
+}
+#problem .problem-mapping p{
+  min-width:0;
+  overflow-wrap:anywhere;
+  line-height:1.8;
+}
+@media(max-width:599px){
+  #problem .problem-mapping{
+    padding:6px 12px;
+  }
+  #problem .problem-mapping>div{
+    grid-template-columns:minmax(0,1fr);
+    gap:5px;
+    padding:14px 4px;
+  }
+  #problem .problem-mapping strong{
+    font-size:10px;
+    line-height:1.5;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  #problem .problem-mapping p{
+    width:100%;
+    font-size:13px;
+    line-height:1.8;
+  }
+}
