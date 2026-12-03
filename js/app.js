@@ -130,7 +130,7 @@ async function factoriesPage(root) {
   root.append(pageHead("DISCOVER",tr("কারখানা ও মেশিন খুঁজুন","Find factories & machines"),tr("এলাকা, মেশিনের ধরন ও ভাড়ার সময় দিয়ে নমুনা তালিকা filter করুন।","Filter sample listings by location, machine type and rental duration.")));
   const search=input("q","search",{placeholder:tr("কারখানার নাম লিখুন","Search factory name"),value:params.get("q")||""});
   const area=select("area",[["all",tr("সব এলাকা","All locations")],["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],params.get("area")||"all");
-  const category=select("category",[["all",tr("সব মেশিন","All machine types")],["sewing", "Sewing"],["printing","Printing"],["packaging","Packaging"],["CNC","CNC"],["embroidery","Embroidery"],["laser","Laser"],["Leather","Leather"]],params.get("machine")||"all");
+  const category=select("category",[["all",tr("সব মেশিন","All machine types")],["sewing", "Sewing"],["printing","Printing"],["packaging","Packaging"],["CNC","CNC"],["embroidery","Embroidery"],["laser","Laser"],["leather","Leather"]],(params.get("machine")||"all").toLowerCase());
   const duration=select("duration",[["2","2 "+tr("ঘণ্টা","hours")],["4","4 "+tr("ঘণ্টা","hours")],["8","8 "+tr("ঘণ্টা","hours")],["24","1 "+tr("দিন","day")]],params.get("duration")==="day"?"24":params.get("duration")||"4");
   const priceUnit=select("priceUnit",[["hourly",tr("ঘণ্টাপ্রতি","Hourly")],["daily",tr("দৈনিক","Daily")]],"hourly");
   const maxPrice=select("maxPrice",[["all",tr("যেকোনো মূল্য","Any price")],["300","৳300"],["500","৳500"],["700","৳700"],["1000","৳1,000"],["2000","৳2,000"],["3000","৳3,000"],["5000","৳5,000"]],"all");
@@ -199,7 +199,7 @@ async function machineDetail(root,params) {
   root.append(factoryImg(machine.image||factory.coverPhoto,machine.name||machine.type,{eager:true,type:machine.type}));
   if((factory.photos||[]).length>1)root.append(n("div",{class:"machine-photo-gallery"},factory.photos.slice(1).map((photo,index)=>factoryImg(photo,factory.name+" · "+tr("অতিরিক্ত ছবি ","Additional photo ")+(index+1),{type:machine.type}))));
   root.append(n("section",{class:"content-card machine-detail-panel"},[
-    n("div",{class:"detail-meta"},[statusLabel("approved"),n("span",{text:factory.address||factory.area}),n("span",{text:machine.model||machine.type})]),
+    n("div",{class:"detail-meta"},[statusLabel("approved"),n("span",{text:factory.address||factory.area}),n("span",{text:machine.model||machine.type}),n("span",{text:tr("উপলভ্যতা: Available (sample)","Availability: Available (sample)")})]),
     n("h2",{text:tr("মেশিনের specification","Machine specifications")}),
     n("p",{text:bn()?(machine.specsBn||machine.specs||"নমুনা মেশিনের বিবরণ"):(machine.specs||"Sample machine specifications")}),
     n("div",{class:"booking-summary-grid"},[
@@ -647,7 +647,7 @@ function safeRoute(path,handler) {
 }
 safeRoute("/",home);
 safeRoute("/login",root=>renderLogin(root));
-safeRoute("/signup",root=>renderSignup(root));
+safeRoute("/signup",root=>renderLogin(root));
 safeRoute("/factories",factoriesPage);
 safeRoute("/owner-listing",ownerListingPage);
 safeRoute("/factory/:id",factoryDetail);
@@ -655,10 +655,10 @@ safeRoute("/machine/:factoryId/:machineId",machineDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",confirmationPage);
-safeRoute("/edit-factory/:id",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editFactoryPage(root,params,user);}});
-safeRoute("/edit-machine/:factoryId/:machineId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editMachinePage(root,params,user);}});
-safeRoute("/post-factory",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postFactoryPage(root,user);}});
-safeRoute("/post-machine/:factoryId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postMachinePage(root,params,user);}});
+safeRoute("/edit-factory/:id",ownerListingPage);
+safeRoute("/edit-machine/:factoryId/:machineId",ownerListingPage);
+safeRoute("/post-factory",ownerListingPage);
+safeRoute("/post-machine/:factoryId",ownerListingPage);
 safeRoute("/dashboard",async root=>{const user=await requireUser();if(user)await dashboard(root,user);});
 safeRoute("/owner",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await ownerDashboard(root,user);}});
 safeRoute("/bookings",async root=>{const user=await requireUser();if(user)await bookingsPage(root,user);});
