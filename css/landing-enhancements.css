@@ -744,3 +744,11 @@ html[data-theme="light"] .ss-compare-wrap::after{
 @media(max-width:683px){
   .ss-compare-wrap::after{display:block}
 }
+
+@media(max-width:768px){
+  button,
+  form a,
+  input,
+  select,
+  textarea{min-height:44px}
+}
