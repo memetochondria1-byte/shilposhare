@@ -1,4 +1,4 @@
-import * as local from "./local-adapter.js";
+import * as local from "./local-adapter.js?v=30";
 const message = (bn, en) => local.getLanguage().then(lang => lang === "bn" ? bn : en);
 export const DATA_MODE = "memory";
 const adapter = local;
