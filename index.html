@@ -489,6 +489,11 @@ html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-li
   document.title=title;
   const og=document.querySelector('meta[property="og:title"]');if(og)og.content=title;
  }
+ document.addEventListener('ss:language',()=>{
+  const summary=document.getElementById('matcherPromptSummary');
+  if(!summary||!summary.dataset.prompt)return;
+  summary.textContent=(lang==='bn'?'আপনার পণ্য: ':'Your product: ')+summary.dataset.prompt;
+ });
  toggle.addEventListener('click',()=>setLang(lang==='bn'?'en':'bn'));
  const menu=document.getElementById('menuBtn'),links=document.getElementById('navLinks');
  const menuItems=()=>Array.from(links.querySelectorAll('a[href]'));
@@ -535,7 +540,8 @@ html[data-theme="light"] .ss-footer small,html[data-theme="light"] .ss-footer-li
   };
   const machine=document.getElementById('matcherMachine'),reason=document.getElementById('matcherReason');
   const prompt=document.getElementById('matcherDescription').value.trim();
-  document.getElementById('matcherPromptSummary').textContent=(lang==='bn'?'আপনার পণ্য: ':'Your product: ')+(prompt||(lang==='bn'?'নমুনা পণ্য':'Sample product'));
+  const promptSummary=document.getElementById('matcherPromptSummary');promptSummary.dataset.prompt=prompt;
+  promptSummary.textContent=(lang==='bn'?'আপনার পণ্য: ':'Your product: ')+(prompt||(lang==='bn'?'নমুনা পণ্য':'Sample product'));
   machine.dataset.bn=samples[category].bn[0];machine.dataset.en=samples[category].en[0];
   reason.dataset.bn=samples[category].bn[1];reason.dataset.en=samples[category].en[1];
   machine.textContent=samples[category][lang][0];reason.textContent=samples[category][lang][1];
