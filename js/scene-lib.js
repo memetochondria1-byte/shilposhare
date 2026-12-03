@@ -31,21 +31,21 @@ function coinStack(root,x,count,color){const items=Array.from({length:count},(_,
 function concatGeometry(geometries){
  const list=geometries.map(g=>g.index?g.toNonIndexed():g),names=["position","normal","uv"],out=new THREE.BufferGeometry();
  for(const name of names){if(!list.every(g=>g.getAttribute(name)))continue;const item=list[0].getAttribute(name),total=list.reduce((n,g)=>n+g.getAttribute(name).array.length,0),arr=new item.array.constructor(total);let offset=0;for(const g of list){const a=g.getAttribute(name).array;arr.set(a,offset);offset+=a.length;}out.setAttribute(name,new THREE.BufferAttribute(arr,item.itemSize));}
- out.computeBoundingSphere();return out;
+ out.computeBoundingSphere();list.forEach((g,i)=>{if(g!==geometries[i])g.dispose();});return out;
 }
 function mergeStatic(root,motion){
  const moving=new Set(motion.map(m=>m.o)),parts=new Map(),all=[];
  root.updateMatrixWorld(true);
- root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh)return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}const material=obj.material;if(Array.isArray(material))return;const key=material.uuid;if(!parts.has(key))parts.set(key,{material,geometries:[]});const g=obj.geometry.clone();g.applyMatrix4(obj.matrixWorld);parts.get(key).geometries.push(g);});
+ root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||obj.userData.noMerge)return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}const material=obj.material;if(Array.isArray(material))return;const key=material.uuid;if(!parts.has(key))parts.set(key,{material,geometries:[]});const g=obj.geometry.clone();g.applyMatrix4(obj.matrixWorld);parts.get(key).geometries.push(g);});
  const merged=[];
  for(const {material,geometries} of parts.values()){const g=concatGeometry(geometries);GEOS.set("merged:"+GEOS.size,g);const mesh=new THREE.Mesh(g,material);mesh.frustumCulled=true;root.add(mesh);merged.push(g);for(const source of geometries)source.dispose();}
- root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||merged.includes(obj.geometry))return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}if(obj.parent)obj.parent.remove(obj);});
+ root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||obj.userData.noMerge||merged.includes(obj.geometry))return;let p=obj;while(p&&p!==root){if(moving.has(p))return;p=p.parent;}if(obj.parent)obj.parent.remove(obj);});
  if(merged.length){const silhouette=concatGeometry(merged),edges=new THREE.EdgesGeometry(silhouette,24);GEOS.set("silhouette:"+GEOS.size,edges);if(!outlineMaterial){outlineMaterial=new THREE.LineBasicMaterial({color:0x0E0E0E,transparent:true,opacity:.7,depthWrite:false});MATS.set("outline",outlineMaterial);}const lines=new THREE.LineSegments(edges,outlineMaterial);lines.renderOrder=3;root.add(lines);silhouette.dispose();}
 }
 function getShadowTexture(){
  if(shadowTexture)return shadowTexture;const canvas=document.createElement("canvas");canvas.width=canvas.height=128;const ctx=canvas.getContext("2d"),g=ctx.createRadialGradient(64,64,3,64,64,62);g.addColorStop(0,"rgba(0,0,0,.42)");g.addColorStop(.38,"rgba(0,0,0,.22)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,128,128);shadowTexture=new THREE.CanvasTexture(canvas);shadowTexture.colorSpace=THREE.SRGBColorSpace;return shadowTexture;
 }
-function addShadow(root){if(!shadowMaterial){shadowMaterial=new THREE.MeshBasicMaterial({map:getShadowTexture(),transparent:true,opacity:.35,depthWrite:false,toneMapped:false});MATS.set("soft-shadow",shadowMaterial);}let g=GEOS.get("shadow-plane");if(!g){g=new THREE.PlaneGeometry(1,1);GEOS.set("shadow-plane",g);}const m=new THREE.Mesh(g,shadowMaterial);m.rotation.x=-Math.PI/2;m.position.set(0,-1.28,-.08);m.scale.set(5.1,2.9,1);m.renderOrder=-1;root.add(m);}
+function addShadow(root){if(!shadowMaterial){shadowMaterial=new THREE.MeshBasicMaterial({map:getShadowTexture(),transparent:true,opacity:.35,depthWrite:false,toneMapped:false});MATS.set("soft-shadow",shadowMaterial);}let g=GEOS.get("shadow-plane");if(!g){g=new THREE.PlaneGeometry(1,1);GEOS.set("shadow-plane",g);}const m=new THREE.Mesh(g,shadowMaterial);m.rotation.x=-Math.PI/2;m.position.set(0,-1.28,-.08);m.scale.set(5.1,2.9,1);m.renderOrder=-1;m.userData.noMerge=true;root.add(m);}
 function build(name){
  const root=new THREE.Group(),O=C.orange,D=C.darkOrange,G=C.grey,B=C.black,P=C.paper,L=C.lightOrange,motion=[];
  if(name==="hero-machine"){
