@@ -4,8 +4,9 @@ function apply(theme){
  document.documentElement.dataset.theme=next;
  try{localStorage.setItem(KEY,next)}catch{}
  document.querySelectorAll("[data-theme-toggle]").forEach(button=>{
-  button.textContent=next==="dark"?(bn?"☀ লাইট":"☀ Light"):(bn?"☾ ডার্ক":"☾ Dark");
-  button.setAttribute("aria-label",next==="dark"?(bn?"লাইট থিমে পরিবর্তন করুন":"Switch to light mode"):(bn?"ডার্ক থিমে পরিবর্তন করুন":"Switch to dark mode"));
+  const label=next==="dark"?(bn?"লাইট":"Light"):(bn?"ডার্ক":"Dark");
+  button.innerHTML='<span class="theme-icon" aria-hidden="true">'+(next==="dark"?"☀":"☾")+'</span><span class="theme-label">'+label+'</span>';
+  button.setAttribute("aria-label",next==="dark"?(bn?"লাইট থিম চালু করুন":"Switch to light mode"):(bn?"ডার্ক থিম চালু করুন":"Switch to dark mode"));
   button.setAttribute("aria-pressed",String(next==="light"));
  });
 }
