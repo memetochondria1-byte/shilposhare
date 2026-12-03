@@ -94,7 +94,7 @@ function machineCard(factory,machine,ownerView=false) {
       ownerView
         ? link(tr("মেশিন সম্পাদনা","Edit machine"),"/edit-machine/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-outline")
         : factory.status==="approved"&&machine.active!==false
-          ? link(tr("মেশিন ভাড়া নিন ↗","Rent this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
+          ? link(tr("মেশিনের বিস্তারিত ↗","View machine details ↗"),"/machine/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
           : n("span",{class:"demo-disclaimer",text:tr("এই মেশিনটি এখন বুকিংয়ের জন্য উপলভ্য নয়","This machine is not currently available for booking")})
     ])
   ]);
@@ -189,6 +189,30 @@ async function factoryDetail(root,params) {
     link(tr("মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"btn btn-primary")
   ]));
   root.append(link(tr("← সব কারখানা","← All factories"),"/factories"));
+}
+
+async function machineDetail(root,params) {
+  const factory=await api.factories.get(params.factoryId);
+  const machine=(factory?.machines||[]).find(item=>item.id===params.machineId);
+  if(!factory||factory.status!=="approved"||!machine||machine.active===false){
+    root.append(emptyState(tr("মেশিনটি পাওয়া যায়নি","Machine not found"),tr("এই demo machine এখন booking-এর জন্য available নয়।","This demo machine is not currently available for booking."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;
+  }
+  root.append(pageHead("MACHINE DETAIL",machine.name||machine.type,factory.name+" · "+(factory.area||"Bangladesh")));
+  root.append(factoryImg(machine.image||factory.coverPhoto,machine.name||machine.type,{eager:true,type:machine.type}));
+  root.append(n("section",{class:"content-card machine-detail-panel"},[
+    n("div",{class:"detail-meta"},[statusLabel("approved"),n("span",{text:factory.address||factory.area}),n("span",{text:machine.model||machine.type})]),
+    n("h2",{text:tr("মেশিনের specification","Machine specifications")}),
+    n("p",{text:bn()?(machine.specsBn||machine.specs||"নমুনা মেশিনের বিবরণ"):(machine.specs||"Sample machine specifications")}),
+    n("div",{class:"booking-summary-grid"},[
+      summary(tr("প্রতি ঘণ্টা","Hourly rate"),money(machine.hourlyRate)),
+      summary(tr("প্রতি দিন","Daily rate"),money(machine.dailyRate||machine.hourlyRate*7)),
+      summary(tr("অপারেটর ফি","Operator fee"),money(machine.operatorFee||0)),
+      summary(tr("ন্যূনতম সময়","Minimum duration"),String(machine.minHours||2)+" "+tr("ঘণ্টা","hours"))
+    ]),
+    demoNote(tr("এটি synthetic machine data; rate ও availability বাস্তব নয়।","Synthetic machine data; rates and availability are not real.")),
+    link(tr("এই মেশিন বুক করুন ↗","Request this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
+  ]));
+  root.append(link(tr("← কারখানার machine list","← Back to factory machine list"),"/factory/"+encodeURIComponent(factory.id),"text-link"));
 }
 
 function localDateValue(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
@@ -599,6 +623,7 @@ safeRoute("/login",root=>renderLogin(root));
 safeRoute("/signup",root=>renderSignup(root));
 safeRoute("/factories",factoriesPage);
 safeRoute("/factory/:id",factoryDetail);
+safeRoute("/machine/:factoryId/:machineId",machineDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",async(root,params)=>{const user=await requireUser();if(user){const booking=await api.bookings.get(params.id);if(!booking||booking.buyerId!==user.id){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}await confirmationPage(root,params);}});
