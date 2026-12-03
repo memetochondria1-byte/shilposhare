@@ -996,3 +996,21 @@ html[data-theme="light"] #ss3d-stage::after{
 @media(max-width:1099px){
   #faq .ss-machine-accent--inspection{margin-top:64px}
 }
+
+
+/* Explicit light-theme equivalents for the new ambient figure colors and shadows. */
+html[data-theme="light"] #demo.hero #ss3d-stage{
+  background:radial-gradient(ellipse at center,rgba(217,119,87,.07),transparent 72%);
+}
+html[data-theme="light"] #how .ss-machine-accent--workflow,
+html[data-theme="light"] #faq .ss-machine-accent--inspection{
+  background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.08),rgba(217,119,87,0) 72%);
+  filter:drop-shadow(0 12px 16px rgba(0,0,0,.12));
+}
+html[data-theme="light"] .ss-3d-machine img,
+html[data-theme="light"] #problem .ss-3d-machine img,
+html[data-theme="light"] #owners .ss-3d-machine img,
+html[data-theme="light"] .ss-gallery-machine img,
+html[data-theme="light"] #demo.hero .visual .ss-modular-factory img{
+  filter:drop-shadow(0 10px 14px rgba(0,0,0,.12));
+}
