@@ -6,6 +6,11 @@
  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D8D2CA"/><stop offset="1" stop-color="#8F8881"/></linearGradient>
  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset="1" stop-color="#B85D43"/></linearGradient>
  <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<style>
+@keyframes scanPulse{0%,100%{opacity:.35}50%{opacity:1}}
+.station-scan{animation:scanPulse 4.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.station-scan{animation:none!important}}
+</style>
 </defs>
 <ellipse cx="215" cy="305" rx="150" ry="22" fill="#0E0E0E" opacity=".16" filter="url(#shadow)"/>
 <path d="m55 250 157-91 153 88-157 92z" fill="#D8D2CA" opacity=".28"/>
