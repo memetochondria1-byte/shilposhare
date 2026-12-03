@@ -72,3 +72,129 @@
   .ss-compare th,.ss-compare td{font-size:12px}
   .factory-gallery-caption strong{font-size:13px}
 }
+
+
+/* Page-wide refinement for every section after the hero.
+   Keep the inherited Ador / Space Grotesk font stack; only tune scale and rhythm. */
+.ss-heading{
+  font-size:clamp(32px,4.35vw,48px);
+  line-height:1.16;
+  letter-spacing:-1.15px;
+}
+.ss-sub{
+  font-size:15px;
+  line-height:1.85;
+}
+.ss-section h3,
+.ss-solution h3{
+  font-size:20px;
+  line-height:1.42;
+}
+.ss-person h3{font-size:22px;line-height:1.3}
+.ss-revenue-card h3{font-size:19px}
+.ss-section h4,
+.ss-solution h4{
+  font-size:14px;
+  line-height:1.55;
+}
+.ss-section p:not(.ss-sub),
+.ss-solution p:not(.ss-sub){
+  font-size:13.5px;
+  line-height:1.82;
+}
+.ss-card p,.ss-person p,.ss-revenue-card p{
+  font-size:13px;
+  line-height:1.82;
+}
+.ss-timeline-copy p,.ss-faq details p{
+  font-size:13.5px;
+  line-height:1.85;
+}
+.ss-faq summary{font-size:18px;line-height:1.5}
+.ss-compare th,.ss-compare td{
+  font-size:13.5px;
+  line-height:1.7;
+}
+.ss-compare thead th{font-size:11px}
+.ss-compare tbody th{font-size:12.5px}
+.ss-impact-point{font-size:13px;line-height:1.8}
+.ss-section .subheading,
+.ss-section .unit-economics>h3,
+.ss-section .scale-roadmap>h3,
+.ss-section .impact-metrics>h3{
+  font-size:18px;
+  line-height:1.45;
+}
+.unit-econ-grid span,.roadmap-grid span,.roadmap-grid p,
+.market-evidence span,.impact-metric-grid small,
+.sample-note,.form-note,.assumption-note,
+.roadmap-disclaimer,.faq-tag{
+  font-size:11.5px;
+  line-height:1.7;
+}
+.unit-econ-grid small,.roadmap-grid small{font-size:10.5px}
+.unit-econ-grid strong,.impact-metric-grid strong{font-size:17px}
+.impact-metric-grid h4{font-size:14px;line-height:1.5}
+.pain-points ul{font-size:13.5px;line-height:1.85}
+.pain-points p{font-size:13px;line-height:1.75}
+.factory-gallery-caption strong{font-size:15px}
+.factory-gallery-caption span{font-size:10.5px}
+.stats .stat span{font-size:12.5px;line-height:1.7}
+.ss-cta-band p{font-size:14px;line-height:1.85}
+
+/* Bengali headings should not inherit tight Latin tracking. */
+html[lang="bn"] .ss-heading,
+html[lang="bn"] .ss-section h3,
+html[lang="bn"] .ss-solution h3,
+html[lang="bn"] .ss-section h4,
+html[lang="bn"] .ss-solution h4{
+  letter-spacing:0;
+}
+
+/* Factory Spaces has a genuine open area beside its single-column intro.
+   This transparent illustration stays in the header gutter, above the gallery grid. */
+.ss-gallery-machine{display:none}
+@media(min-width:1100px){
+  .factory-gallery-head{align-items:center}
+  .ss-gallery-machine{
+    display:block;
+    flex:0 0 clamp(145px,16vw,190px);
+    width:clamp(145px,16vw,190px);
+    margin:0 4px 0 24px;
+    pointer-events:none;
+    opacity:.96;
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.25));
+  }
+  .ss-gallery-machine img{
+    display:block;
+    width:100%;
+    height:auto;
+    object-fit:contain;
+    animation:ss-gallery-float 8.5s ease-in-out infinite;
+  }
+}
+@keyframes ss-gallery-float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@media(max-width:1099px){
+  .ss-gallery-machine{display:none!important}
+}
+@media(max-width:760px){
+  .ss-heading{font-size:clamp(28px,7.6vw,36px);letter-spacing:-.45px;line-height:1.2}
+  .ss-sub{font-size:14px;line-height:1.82}
+  .ss-section h3,.ss-solution h3{font-size:18.5px}
+  .ss-person h3{font-size:20px}
+  .ss-revenue-card h3{font-size:18px}
+  .ss-section h4,.ss-solution h4{font-size:13.5px}
+  .ss-section p:not(.ss-sub),.ss-solution p:not(.ss-sub){font-size:13px;line-height:1.8}
+  .ss-card p,.ss-person p,.ss-revenue-card p{font-size:12.8px}
+  .ss-faq summary{font-size:16px}
+  .ss-faq details p{font-size:13px}
+  .ss-compare th,.ss-compare td{font-size:12.5px}
+  .ss-impact-point{font-size:12.8px}
+  .factory-gallery-caption strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ss-gallery-machine img{animation:none!important}
+}
