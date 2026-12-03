@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 360" role="img" aria-labelledby="title desc">
+<title id="title">Isometric industrial robotic arm</title>
+<desc id="desc">A compact terracotta and charcoal robotic arm on an isometric machine base.</desc>
+<defs>
+ <linearGradient id="baseTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4F1EC"/><stop offset="1" stop-color="#BDB6AE"/></linearGradient>
+ <linearGradient id="baseSide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D8D2CA"/><stop offset="1" stop-color="#8F8881"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset="1" stop-color="#B85D43"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E7E1D9"/><stop offset="1" stop-color="#8E8983"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<ellipse cx="214" cy="306" rx="145" ry="24" fill="#0E0E0E" opacity=".17" filter="url(#shadow)"/>
+<path d="M56 253 207 166 366 256 214 345Z" fill="#D8D2CA" opacity=".34"/>
+<g class="arm-float">
+ <path d="m111 246 96-55 108 61-97 56z" fill="#0E0E0E" opacity=".16"/>
+ <path d="m125 225 81-47 92 53-82 48z" fill="url(#baseTop)" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+ <path d="m125 225v29l91 53v-28z" fill="#CC785C" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+ <path d="m216 307 82-48v-28l-82 48z" fill="#D97757" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+ <path d="m155 231 51-30 57 33-52 30z" fill="#2A2927" stroke="#0E0E0E" stroke-width="4"/>
+ <path d="m172 215 34-20 38 22-34 20z" fill="#8F8881"/>
+ <path d="m190 216 21-12 20 12-21 12z" fill="#E8956F"/>
+ <path d="m204 205 3-48 21-13 15 9-3 49-21 13z" fill="url(#orange)" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+ <path d="m228 144 16 9 2 48-16-9z" fill="#A84F36" stroke="#0E0E0E" stroke-width="4"/>
+ <path d="m210 158 24-14 16 9-24 14z" fill="#F4F1EC" stroke="#0E0E0E" stroke-width="4"/>
+ <g>
+  <path d="m225 151 23-13 17 10-23 13z" fill="#D8D2CA" stroke="#0E0E0E" stroke-width="4"/>
+  <path d="m247 143 43-51 18 4-41 57z" fill="url(#orange)" stroke="#0E0E0E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m290 92 18 4 8 18-18 8-18-11z" fill="#CC785C" stroke="#0E0E0E" stroke-width="4"/>
+  <path d="m301 101 22-12 15 9-21 13z" fill="url(#metal)" stroke="#0E0E0E" stroke-width="4"/>
+  <path d="m326 98 12 6-8 39-13-7z" fill="#D97757" stroke="#0E0E0E" stroke-width="4"/>
+  <path d="m318 137 13 6-9 18-13-7z" fill="#0E0E0E"/>
+  <path d="m311 152 9 5-5 17-8-5z" fill="#D8D2CA" stroke="#0E0E0E" stroke-width="3"/>
+  <path d="m304 169 8 4-8 12-8-4z" fill="#D97757" stroke="#0E0E0E" stroke-width="3"/>
+ </g>
+ <path d="m240 153 9 5 2 14-9-5z" fill="#F4F1EC" opacity=".65"/>
+ <circle cx="239" cy="151" r="10" fill="#D8D2CA" stroke="#0E0E0E" stroke-width="4"/>
+ <circle cx="239" cy="151" r="3" fill="#D97757"/>
+ <path d="m288 96 10-6 7 4-10 7z" fill="#F4F1EC" opacity=".8"/>
+</g>
+<g transform="translate(77 245)">
+ <path d="m0 17 29-17 34 19-29 17z" fill="#0E0E0E" stroke="#0E0E0E" stroke-width="3"/>
+ <path d="m0 17v13l34 20V37z" fill="#CC785C" stroke="#0E0E0E" stroke-width="3"/>
+ <path d="m34 50 29-17V19L34 37z" fill="#A84F36" stroke="#0E0E0E" stroke-width="3"/>
+ <circle cx="28" cy="20" r="5" fill="#E8956F"/>
+</g>
+<g class="arm-gear" transform="translate(314 205)" fill="none" stroke="#D97757" stroke-width="3" opacity=".9">
+ <circle r="13"/><circle r="5" stroke="#D8D2CA"/>
+ <path d="M0-20v5M0 15v5M20 0h-5M-15 0h-5M14-14l-4 4M-10 10l-4 4M14 14l-4-4M-10-10l-4-4"/>
+</g>
+<circle cx="291" cy="229" r="4" fill="#E8956F"/>
+</svg>
