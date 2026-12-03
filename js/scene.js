@@ -11,7 +11,7 @@ const STORY=[["hero-machine","top"],["problem-split","problem"],["connected-cabl
  const onDrag=()=>{if(!dragged){dragged=true;hideHint();}};
  canvas.addEventListener("pointerdown",onDrag,{passive:true});if(mobile)hideHint();else hintTimer=setTimeout(hideHint,4000);
  const showFallback=()=>{document.body.classList.remove("ss3d-ready");document.body.classList.add("ss3d-fallback");canvas.remove();const svg=document.querySelector(".visual .machine-svg");if(svg){svg.classList.add("ss-machine-fallback");svg.style.opacity="1";svg.style.visibility="visible";svg.style.display="block";stage.append(svg);}stage.classList.add("is-fallback");hint.remove();};
- const load=async(cancelled)=>{const lib=await import("./scene-lib.js?v=4");if(cancelled())throw new Error("3D load attempt cancelled");return lib.mountScene(canvas,"hero-machine",{mobile});};
+ const load=async(cancelled)=>{const lib=await import("./scene-lib.js?v=5");if(cancelled())throw new Error("3D load attempt cancelled");return lib.mountScene(canvas,"hero-machine",{mobile});};
  const loadWithTimeout=async()=>{let cancelled=false,timer=0;try{return await Promise.race([load(()=>cancelled),new Promise((_,reject)=>{timer=setTimeout(()=>{cancelled=true;reject(new Error("3D boot timeout"));},6000);})]);}finally{clearTimeout(timer);}};
  try{
   let loaded=false;for(let attempt=0;attempt<2&&!loaded;attempt++){try{scene=await loadWithTimeout();loaded=true;}catch(error){if(attempt===1)throw error;await new Promise(r=>setTimeout(r,250));}}
