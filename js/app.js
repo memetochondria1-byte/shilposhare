@@ -490,7 +490,7 @@ async function bookingsPage(root,user) {
   const visible=user.role==="admin"?rows:rows.filter(b=>user.role==="owner"?b.ownerId===user.id:b.buyerId===user.id);
   root.append(pageHead("BOOKING MANAGEMENT",tr("বুকিং ব্যবস্থাপনা","Booking management"),tr("সব status, rental date, machine ও estimated price এক জায়গায় দেখুন।","Review booking status, rental dates, machines and estimated prices.")),demoNote());
   const filters=select("status",[
-    ["all",tr("সব স্ট্যাটাস","All statuses")],["requested",tr("Pending","Pending")],["accepted",tr("Accepted","Accepted")],["rejected",tr("Rejected","Rejected")],["completed",tr("Completed","Completed")]
+    ["all",tr("সব স্ট্যাটাস","All statuses")],["requested",tr("Pending","Pending")],["accepted",tr("Accepted","Accepted")],["rejected",tr("Rejected","Rejected")],["completed",tr("Completed","Completed")],["cancelled",tr("Cancelled","Cancelled")]
   ],"all");
   const list=n("div",{class:"booking-list"});
   const draw=()=> {
