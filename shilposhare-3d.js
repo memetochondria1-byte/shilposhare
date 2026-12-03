@@ -7,9 +7,14 @@
  * window.ShilpoConfig = { sections:[{selector:'#hero',machine:'robot'}], widthVW:44 }
  * Machine keys: factory, robot, delta, printer, laser, cnc, agv
  */
-(function () {
-  if (!window.THREE) { console.error('ShilpoShare 3D: load three.js first'); return; }
-  var T = THREE;
+(async function () {
+  var T;
+  try {
+    T = await import('./vendor/three.module.min.js');
+  } catch (err) {
+    console.error('ShilpoShare 3D: local Three.js module failed to load.', err);
+    return;
+  }
 
   /* ---------- CONFIG (edit here or via window.ShilpoConfig) ---------- */
   var CONFIG = {
@@ -59,7 +64,7 @@
 
   var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.maxPixelRatio));
-  renderer.outputEncoding = T.sRGBEncoding;
+  if ('outputColorSpace' in renderer && T.SRGBColorSpace) renderer.outputColorSpace = T.SRGBColorSpace;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
