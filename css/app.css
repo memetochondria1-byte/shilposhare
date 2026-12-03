@@ -346,3 +346,5 @@ html[data-theme="light"] .factory-card-rates{border-color:#e5ddd5}
 html[data-theme="light"] .duration-control span{color:#625a54}
 
 .machine-photo-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:16px 0 24px}.machine-photo-gallery .factory-image{min-height:160px}.owner-success{margin:22px auto}.owner-success .summary-item{margin:8px 0}
+
+.prototype-note{display:block;margin-top:4px;color:var(--muted);font-size:10px;line-height:1.5}
