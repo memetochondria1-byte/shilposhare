@@ -179,9 +179,9 @@ async function factoryDetail(root,params) {
   ]));
   root.append(factoryImg(factory.coverPhoto||factory.photos?.[0]||"assets/factories/sewing-line.svg",factory.name,{eager:true}));
   root.append(pageHead("AVAILABLE MACHINES",tr("মেশিন বেছে নিন","Choose a machine"),tr("প্রতিটি মেশিনের specification ও estimated rate দেখে booking শুরু করুন।","Review machine specifications and estimated rates before booking.")));
-  const visibleMachines=user?.role==="owner"&&factory.ownerId===user.id?(factory.machines||[]):(factory.machines||[]).filter(m=>m.active!==false);
-  if(visibleMachines.length)root.append(n("div",{class:"machine-card-grid"},visibleMachines.map(m=>machineCard(factory,m,user?.role==="owner"&&factory.ownerId===user.id))));
-  else root.append(emptyState(tr("কোনো available machine নেই","No available machines"),tr("এই factory-তে এখন booking-এর জন্য কোনো machine available নেই।","This factory has no machines currently available for booking.")));
+  const listedMachines=factory.machines||[];
+  if(listedMachines.length)root.append(n("div",{class:"machine-card-grid"},listedMachines.map(m=>machineCard(factory,m,user?.role==="owner"&&factory.ownerId===user.id))));
+  else root.append(emptyState(tr("কোনো machine তালিকাভুক্ত নেই","No machines listed"),tr("এই factory-তে এখনো কোনো machine তালিকাভুক্ত করা হয়নি।","This factory has not listed any machines yet.")));
   if(user?.role==="owner"&&factory.ownerId===user.id)root.append(n("div",{class:"section-actions"},[
     link(tr("কারখানা সম্পাদনা","Edit factory"),"/edit-factory/"+factory.id,"btn btn-outline"),
     link(tr("মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"btn btn-primary")
