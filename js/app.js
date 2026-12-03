@@ -328,7 +328,7 @@ async function confirmationPage(root) {
     link(tr("কারখানা মালিক হিসেবে listing দিন","List a machine as an owner"),"/owner-listing","text-link")
   ]));
 }
-function summary(label,value)function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
+function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
 
 async function ownerDashboard(root,user) {
   const [factoryRows,allBookings]=await Promise.all([api.factories.list({ownerId:user.id}),api.bookings.listAll()]);
