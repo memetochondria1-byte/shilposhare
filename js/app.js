@@ -1,8 +1,8 @@
 import "./theme.js";
-import * as api from "./data/api.js?v=round1-20261203";
-import { initI18n, t, setLanguage, language } from "./i18n.js?v=round1-20261203";
+import * as api from "./data/api.js?v=core-20261203-2";
+import { initI18n, t, setLanguage, language } from "./i18n.js?v=core-20261203-2";
 import { route, startRouter, navigate } from "./router.js";
-import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=round1-20261203";
+import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=core-20261203-2";
 import { el, toast, factoryImg } from "./ui.js?v=round1-20261203";
 import { mountLayout } from "./layout.js?v=round1-20261203";
 
