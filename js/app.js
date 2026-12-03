@@ -44,7 +44,7 @@ const field = (label,control,hint="") => n("label",{class:"demo-field"},[
 const select = (name,items,value) => { const control=n("select",{name},items.map(item=>n("option",{value:item[0],text:item[1]}))); control.value=value; return control; };
 const input = (name,type="text",attrs={}) => n("input",{name,type,...attrs});
 const statusLabel = status => {
-  const labels={requested:tr("অপেক্ষমাণ","Pending"),accepted:tr("গৃহীত","Accepted"),rejected:tr("প্রত্যাখ্যাত","Rejected"),completed:tr("সম্পন্ন","Completed"),cancelled:tr("বাতিল","Cancelled"),approved:tr("যাচাইকৃত","Verified"),pending:tr("যাচাই বাকি","Review pending"),unavailable:tr("এখন অনুপলভ্য","Unavailable")};
+  const labels={requested:tr("অপেক্ষমাণ","Pending"),accepted:tr("গৃহীত","Accepted"),rejected:tr("প্রত্যাখ্যাত","Rejected"),completed:tr("সম্পন্ন","Completed"),cancelled:tr("বাতিল","Cancelled"),approved:tr("ডেমো অনুমোদিত","Demo approved"),pending:tr("যাচাই বাকি","Review pending"),unavailable:tr("এখন অনুপলভ্য","Unavailable")};
   return n("span",{class:"status-pill status-"+status,text:labels[status]||status});
 };
 const emptyState = (title,desc,cta=null) => n("section",{class:"empty-state"},[
@@ -441,7 +441,7 @@ async function postFactoryPage(root,user) {
       coverPhoto:"assets/factories/warehouse-floor.svg",photos:["assets/factories/warehouse-floor.svg"]
     });
     await api.machines.create({
-      factoryId:factory.id,type:category.value,typeBn:category.options[category.selectedIndex].text,
+      factoryId:factory.id,name:machineName.value.trim(),type:category.value,typeBn:category.options[category.selectedIndex].text,
       model:"SS-DEMO-"+String(Date.now()).slice(-5),specs:specs.value.trim(),hourlyRate:Number(hourly.value),
       dailyRate:Number(daily.value),operatorFee:0,minHours:1,active:availability.value==="yes",
       image:"assets/factories/industrial-sewing.svg"
