@@ -1,0 +1,82 @@
+/* Isolated modular factory visual. Existing page components and typography remain untouched. */
+.visual .ss-modular-factory{
+  position:relative;
+  z-index:1;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  pointer-events:none;
+}
+.visual .ss-modular-factory img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  object-fit:contain;
+  object-position:center;
+  filter:drop-shadow(0 24px 30px rgba(0,0,0,.22));
+}
+.visual.has-modular-factory>.machine-svg{display:none!important}
+
+/* Desktop: use the existing empty right-hand hero visual area. */
+@media(min-width:1100px){
+  .hero .visual{
+    display:grid!important;
+    position:absolute;
+    left:calc(100% + clamp(12px,1.5vw,28px));
+    right:auto;
+    top:50%;
+    width:clamp(420px,45vw,700px);
+    height:min(82vh,760px);
+    min-height:0;
+    margin:0;
+    transform:translateY(-50%);
+    overflow:visible;
+    z-index:1;
+  }
+}
+
+/* Tablet: keep the illustration inside the existing right hero column. */
+@media(min-width:768px) and (max-width:1099px){
+  .hero .visual{
+    display:grid!important;
+    position:relative;
+    inset:auto;
+    width:100%;
+    height:clamp(320px,48vw,500px);
+    min-height:0;
+    margin:0;
+    transform:none;
+    overflow:visible;
+  }
+}
+
+/* Mobile: use the visual space already reserved by the current hero layout. */
+@media(max-width:767px){
+  .hero .visual{
+    display:grid!important;
+    position:absolute;
+    left:0;
+    right:0;
+    top:auto;
+    bottom:0;
+    width:100%;
+    height:clamp(235px,68vw,280px);
+    min-height:0;
+    margin:0;
+    padding:0;
+    transform:none;
+    overflow:visible;
+    z-index:1;
+  }
+  .visual .ss-modular-factory img{filter:drop-shadow(0 12px 16px rgba(0,0,0,.2))}
+}
+@media(max-width:390px){
+  .hero .visual{height:clamp(235px,68vw,265px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .visual .ss-modular-factory img{filter:none}
+}
