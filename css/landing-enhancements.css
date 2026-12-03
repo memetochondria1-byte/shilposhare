@@ -885,8 +885,6 @@ html[data-theme="light"] #ss3d-stage::after{
   }
   #how .ss-machine-accent--workflow{
     grid-area:figure;
-    grid-column:auto;
-    grid-row:auto;
     position:relative!important;
     inset:auto!important;
     width:min(100%,420px)!important;
@@ -917,8 +915,6 @@ html[data-theme="light"] #ss3d-stage::after{
   }
   #faq .ss-machine-accent--inspection{
     grid-area:figure;
-    grid-column:auto;
-    grid-row:auto;
     position:relative!important;
     inset:auto!important;
     width:min(100%,420px)!important;
@@ -993,3 +989,10 @@ html[data-theme="light"] #ss3d-stage::after{
 
 /* Keep the FAQ's final paragraph margin inside its flow before the illustration. */
 #faq .ss-faq{display:flow-root}
+
+
+/* Keep expanded FAQ copy in normal flow before the illustration below 1100px. */
+#faq .ss-faq{display:flow-root}
+@media(max-width:1099px){
+  #faq .ss-machine-accent--inspection{margin-top:64px}
+}
