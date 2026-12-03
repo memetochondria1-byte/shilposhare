@@ -202,6 +202,7 @@ async function bookingPage(root,params) {
   }
   const today=localDateValue();
   const startDate=input("date","date",{required:"",min:today,value:today});
+  const productDetails=n("textarea",{name:"productDetails",rows:"3",required:"",placeholder:tr("যে পণ্য তৈরি করবেন, পরিমাণ ও বিশেষ চাহিদা লিখুন","Describe the product, quantity, and production requirements")});
   const startTime=select("time",[["09:00","09:00"],["10:00","10:00"],["13:00","13:00"],["14:00","14:00"],["16:00","16:00"]],"09:00");
   const unit=select("unit",[["hourly",tr("ঘণ্টাভিত্তিক","Hourly")],["daily",tr("দিনভিত্তিক","Daily")]],"hourly");
   const duration=select("duration",[["2","2"],["4","4"],["6","6"],["8","8"]],"4");
@@ -237,6 +238,7 @@ async function bookingPage(root,params) {
     field(tr("শুরুর সময়","Start time"),startTime),
     field(tr("ভাড়ার ধরন","Rental unit"),unit),
     field(tr("সময়কাল","Duration"),n("div",{class:"duration-control"},[duration,durationLabel])),
+    field(tr("পণ্যের বিবরণ ও পরিমাণ","Product details & quantity"),productDetails,tr("ডেমো তথ্য শুধু browser memory-তে থাকবে।","Demo details stay in browser memory only.")),
     n("aside",{class:"price-card"},[
       n("span",{class:"eyebrow",text:"PRICE ESTIMATE · DEMO"}),
       breakdown,
@@ -254,7 +256,7 @@ async function bookingPage(root,params) {
     pendingBookingDraft={
       factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user.id,
       buyerName:user.name||"Demo Entrepreneur",buyerEmail:user.email||"buyer@demo.com",buyerPhone:user.phone||"",
-      factoryName:factory.name,machineName:machine.name||machine.type,startAt,endAt:localEnd,
+      factoryName:factory.name,machineName:machine.name||machine.type,productDetails:productDetails.value.trim(),startAt,endAt:localEnd,
       durationHours:estimate.hours,durationCount:estimate.amount,durationUnit:unit.value,
       hourlyRate:Number(machine.hourlyRate),dailyRate:Number(machine.dailyRate||machine.hourlyRate*7),
       appliedRate:estimate.rate,rateUnit:unit.value,operatorFee:estimate.operator,
@@ -276,6 +278,7 @@ async function reviewBookingPage(root) {
     n("div",{class:"booking-summary-grid"},[
       summary(tr("কারখানা","Factory"),draft.factoryName),
       summary(tr("মেশিন","Machine"),draft.machineName),
+      summary(tr("পণ্যের বিবরণ","Product details"),draft.productDetails||tr("দেওয়া হয়নি","Not provided")),
       summary(tr("শুরু","Starts"),draft.startAt),
       summary(tr("শেষ","Ends"),draft.endAt),
       summary(tr("সময়কাল","Duration"),draft.durationCount+" "+(draft.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
@@ -302,6 +305,7 @@ async function confirmationPage(root,params) {
     n("div",{class:"booking-summary-grid"},[
       summary(tr("কারখানা","Factory"),booking.factoryName),
       summary(tr("মেশিন","Machine"),booking.machineName),
+      summary(tr("পণ্যের বিবরণ","Product details"),booking.productDetails||tr("দেওয়া হয়নি","Not provided")),
       summary(tr("সময়কাল","Duration"),(booking.durationCount||booking.durationHours)+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
       summary(tr("শুরু","Starts"),new Date(booking.startAt).toLocaleString()),
       summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
