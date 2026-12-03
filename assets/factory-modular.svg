@@ -5,7 +5,7 @@
   <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4F1EC"/><stop offset="1" stop-color="#BDB6AE"/></linearGradient>
   <linearGradient id="shellSide" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#D8D2CA"/><stop offset="1" stop-color="#8F8881"/></linearGradient>
   <linearGradient id="darkFace" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#302D2A"/><stop offset="1" stop-color="#11100F"/></linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset="1" stop-color="#B85D43"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E8956F"/><stop offset=".68" stop-color="#CC785C"/><stop offset="1" stop-color="#B85D43"/></linearGradient>
   <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFDF9"/><stop offset="1" stop-color="#E7E0D8"/></linearGradient>
   <radialGradient id="glow"><stop stop-color="#D97757" stop-opacity=".27"/><stop offset="1" stop-color="#D97757" stop-opacity="0"/></radialGradient>
   <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
