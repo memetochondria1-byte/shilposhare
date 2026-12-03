@@ -211,7 +211,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
 
 <header class="nav"><div class="wrap nav-inner"><a class="brand" href="#top" aria-label="ShilpoShare home"><img class="brand-logo" src="assets/shilposhare-logo.svg" alt=""><span class="brand-name">ShilpoShare</span></a><nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="app.html#/factories" data-bn="ডেমো অ্যাপ" data-en="Demo app">ডেমো অ্যাপ</a><a href="#factories" data-bn="কারখানা" data-en="Factories">কারখানা</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#entrepreneurs" data-bn="উদ্যোক্তা" data-en="Entrepreneurs">উদ্যোক্তা</a><a href="#owners" data-bn="মালিক" data-en="Owners">মালিক</a></nav><div class="nav-right"><button class="lang" id="langToggle" type="button" aria-label="Switch language"><span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span></button><button class="theme-toggle" type="button" data-theme-toggle data-bn="☀ লাইট" data-en="☀ Light">☀ লাইট</button><a class="nav-cta" href="#search" data-bn="বুকিং শুরু করুন ↗" data-en="Start Booking ↗">বুকিং শুরু করুন ↗</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button></div></div></header>
 <main id="top"><section id="demo" class="wrap hero" aria-labelledby="heroTitle"><div class="copy"><h1 class="reveal delay1" id="heroTitle" data-bn="কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span>" data-en="No factory? <span>No problem.</span><span>Rent the machine.</span>">কারখানা নেই? সমস্যা নেই।<span>ভাড়ায় নিন মেশিন।</span></h1><p class="english reveal delay2" data-bn="ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।" data-en="Rent machines and factory space by the hour. Build your brand without owning a factory.">ঘণ্টা বা দিনের হিসেবে মেশিন ও কারখানার জায়গা ভাড়া নিন। নিজের কারখানা ছাড়াই গড়ুন নিজের ব্র্যান্ড।</p><div class="actions reveal delay2"><a class="btn-primary" href="#search" data-bn="মেশিন খুঁজুন ↗" data-en="Find a Machine ↗">মেশিন খুঁজুন ↗</a><a class="btn-outline" href="#owners" data-bn="কারখানা যুক্ত করুন ↗" data-en="List Your Factory ↗">কারখানা যুক্ত করুন ↗</a></div><div class="trust reveal delay3"><span data-bn="যাচাইকৃত কারখানা" data-en="Verified factories">যাচাইকৃত কারখানা</span><span data-bn="ডিজিটাল গোপনীয়তা চুক্তি" data-en="Digital confidentiality agreement">ডিজিটাল গোপনীয়তা চুক্তি</span><span data-bn="নিরাপদ পেমেন্ট" data-en="Secure payments">নিরাপদ পেমেন্ট</span></div>
-<div id="factories"><form class="search-card reveal delay3" id="search" role="search" aria-label="Find a factory"><div class="field"><label for="area" data-bn="এলাকা" data-en="Area / Location">এলাকা</label><select id="area" name="area"><option value="Mirpur" data-bn="মিরপুর" data-en="Mirpur">মিরপুর</option><option value="Gazipur" data-bn="গাজীপুর" data-en="Gazipur">গাজীপুর</option><option value="Narayanganj" data-bn="নারায়ণগঞ্জ" data-en="Narayanganj">নারায়ণগঞ্জ</option></select></div><div class="field"><label for="machine" data-bn="মেশিন" data-en="Machine type">মেশিন</label><select id="machine" name="machine"><option value="Sewing" data-bn="সেলাই" data-en="Sewing">সেলাই</option><option value="Printing" data-bn="প্রিন্টিং" data-en="Printing">প্রিন্টিং</option><option value="Packaging" data-bn="প্যাকেজিং" data-en="Packaging">প্যাকেজিং</option><option value="CNC" data-bn="CNC" data-en="CNC">CNC</option><option value="Leather" data-bn="চামড়ার কাজ" data-en="Leather">চামড়ার কাজ</option></select></div><div class="field"><label for="duration" data-bn="সময়" data-en="Duration">সময়</label><select id="duration" name="duration"><option value="2" data-bn="২ ঘণ্টা" data-en="2 hours">২ ঘণ্টা</option><option value="4" data-bn="৪ ঘণ্টা" data-en="4 hours">৪ ঘণ্টা</option><option value="8" data-bn="৮ ঘণ্টা" data-en="8 hours">৮ ঘণ্টা</option><option value="day" data-bn="১ দিন" data-en="1 day">১ দিন</option></select></div><button class="search-btn" id="searchBtn" type="submit" data-bn="অনুসন্ধান ↗" data-en="Search ↗">অনুসন্ধান ↗</button></form><p class="search-status" id="searchStatus" aria-live="polite"></p></div>
+<div id="factories" data-no-3d="true"><form class="search-card reveal delay3" id="search" role="search" aria-label="Find a factory"><div class="field"><label for="area" data-bn="এলাকা" data-en="Area / Location">এলাকা</label><select id="area" name="area"><option value="Mirpur" data-bn="মিরপুর" data-en="Mirpur">মিরপুর</option><option value="Gazipur" data-bn="গাজীপুর" data-en="Gazipur">গাজীপুর</option><option value="Narayanganj" data-bn="নারায়ণগঞ্জ" data-en="Narayanganj">নারায়ণগঞ্জ</option></select></div><div class="field"><label for="machine" data-bn="মেশিন" data-en="Machine type">মেশিন</label><select id="machine" name="machine"><option value="Sewing" data-bn="সেলাই" data-en="Sewing">সেলাই</option><option value="Printing" data-bn="প্রিন্টিং" data-en="Printing">প্রিন্টিং</option><option value="Packaging" data-bn="প্যাকেজিং" data-en="Packaging">প্যাকেজিং</option><option value="CNC" data-bn="CNC" data-en="CNC">CNC</option><option value="Leather" data-bn="চামড়ার কাজ" data-en="Leather">চামড়ার কাজ</option></select></div><div class="field"><label for="duration" data-bn="সময়" data-en="Duration">সময়</label><select id="duration" name="duration"><option value="2" data-bn="২ ঘণ্টা" data-en="2 hours">২ ঘণ্টা</option><option value="4" data-bn="৪ ঘণ্টা" data-en="4 hours">৪ ঘণ্টা</option><option value="8" data-bn="৮ ঘণ্টা" data-en="8 hours">৮ ঘণ্টা</option><option value="day" data-bn="১ দিন" data-en="1 day">১ দিন</option></select></div><button class="search-btn" id="searchBtn" type="submit" data-bn="অনুসন্ধান ↗" data-en="Search ↗">অনুসন্ধান ↗</button></form><p class="search-status" id="searchStatus" aria-live="polite"></p></div>
 <div class="visual" aria-label="ShilpoShare isometric machine illustration"><canvas id="ss3d-canvas" aria-hidden="true"></canvas>
 <svg class="machine-svg" viewBox="0 0 680 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D97757" opacity=".4"/></pattern></defs>
@@ -231,15 +231,15 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
 <!-- gear on floor --> <g transform="translate(85 460) scale(.75)" class="gear"><circle r="42" fill="#D97757" class="outline"/><circle r="26" fill="#111"/><circle r="9" fill="#f4f1ec"/><path d="M-7-58h14v17H-7zM-7 41h14v17H-7zM-58-7h17v14h-17zM41-7h17v14H41z" fill="#D97757" class="outline"/></g>
 <circle cx="612" cy="485" r="5" fill="#D97757" class="light"/>
 </svg></div></section>
-<section class="wrap factory-results" id="searchResults" aria-live="polite" aria-labelledby="resultsTitle" hidden>
+<section class="wrap factory-results" id="searchResults" data-no-3d="true" aria-live="polite" aria-labelledby="resultsTitle" hidden>
  <div class="factory-results-head"><div><p class="ss-kicker" data-bn="নমুনা তালিকা" data-en="Sample listings">ডেমো লিস্টিং / SAMPLE LISTINGS</p><h2 id="resultsTitle" class="ss-heading" data-bn="আপনার জন্য মেশিন" data-en="Machines for your search">আপনার জন্য মেশিন</h2></div><p class="sample-note" data-bn="এগুলো নমুনা কার্ড; বাস্তব কারখানা বা যাচাইকরণের তথ্য নয়।" data-en="Sample cards only; these are not real factory or verification records.">এগুলো নমুনা কার্ড; বাস্তব কারখানা বা যাচাইকরণের তথ্য নয়।</p></div>
  <div class="factory-grid" id="factoryGrid"></div>
  <p class="empty-state" id="emptyState" role="status" hidden data-bn="এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।" data-en="No sample factories match these filters. Try another area or machine.">এই শর্তে কোনো নমুনা কারখানা পাওয়া যায়নি। অন্য এলাকা বা মেশিন বেছে দেখুন।</p>
 </section>
-<div class="hazard" aria-hidden="true"></div><section class="wrap stats" aria-label="Platform highlights"><div class="stat"><strong><em>১০–৫০ লাখ</em> → ২,০০০ টাকা</strong><span data-bn="নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া" data-en="Factory setup cost vs. renting production space">নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া</span></div><div class="stat"><strong data-count="1">১ দিনে</strong><span data-bn="উৎপাদন শুরু করুন" data-en="Start production">উৎপাদন শুরু করুন</span></div><div class="stat"><strong data-count="3">৩ এলাকা</strong><span data-bn="মিরপুর · গাজীপুর · নারায়ণগঞ্জ" data-en="Mirpur · Gazipur · Narayanganj">মিরপুর · গাজীপুর · নারায়ণগঞ্জ</span></div><div class="stat"><strong data-bn="১০–১৫%" data-en="10–15%">১০–১৫%</strong><span data-bn="স্বচ্ছ প্ল্যাটফর্ম কমিশন" data-en="Transparent platform commission">স্বচ্ছ প্ল্যাটফর্ম কমিশন</span></div></section>
-<div class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
+<div id="hazard-divider" data-no-3d="true" class="hazard" aria-hidden="true"></div><section id="platform-stats" data-no-3d="true" class="wrap stats" aria-label="Platform highlights"><div class="stat"><strong><em>১০–৫০ লাখ</em> → ২,০০০ টাকা</strong><span data-bn="নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া" data-en="Factory setup cost vs. renting production space">নিজস্ব কারখানার প্রাথমিক খরচ বনাম ভাড়া</span></div><div class="stat"><strong data-count="1">১ দিনে</strong><span data-bn="উৎপাদন শুরু করুন" data-en="Start production">উৎপাদন শুরু করুন</span></div><div class="stat"><strong data-count="3">৩ এলাকা</strong><span data-bn="মিরপুর · গাজীপুর · নারায়ণগঞ্জ" data-en="Mirpur · Gazipur · Narayanganj">মিরপুর · গাজীপুর · নারায়ণগঞ্জ</span></div><div class="stat"><strong data-bn="১০–১৫%" data-en="10–15%">১০–১৫%</strong><span data-bn="স্বচ্ছ প্ল্যাটফর্ম কমিশন" data-en="Transparent platform commission">স্বচ্ছ প্ল্যাটফর্ম কমিশন</span></div></section>
+<div id="machine-ticker" data-no-3d="true" class="ticker" aria-label="Available machine categories"><div class="ticker-track"><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span><span>সেলাই মেশিন <b>✳</b></span><span>প্রিন্টিং <b>✳</b></span><span>প্যাকেজিং <b>✳</b></span><span>চামড়া <b>✳</b></span><span>CNC <b>✳</b></span><span>কাটিং <b>✳</b></span><span>এমব্রয়ডারি <b>✳</b></span></div></div>
 
-<section class="ss-section" id="problem">
+<section class="ss-section" id="problem" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="সমস্যা / THE PROBLEM" data-en="The Problem">সমস্যা / THE PROBLEM</div>
   <h2 class="ss-heading ss-reveal" data-bn="সম্ভাবনা আছে। <span>সংযোগ নেই।</span>" data-en="The opportunity is there. <span>The connection is missing.</span>">সম্ভাবনা আছে। <span>সংযোগ নেই।</span></h2>
@@ -256,7 +256,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </div>
  </div>
 </section>
-<section class="ss-solution" id="solution">
+<section class="ss-solution" id="solution" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="আমাদের সমাধান / OUR SOLUTION" data-en="Our Solution">আমাদের সমাধান / OUR SOLUTION</div>
   <h2 class="ss-heading ss-reveal" data-bn="একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span>" data-en="One platform. <span>Three simple steps.</span>">একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span></h2>
@@ -268,7 +268,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </div>
  </div>
 </section>
-<section class="ss-section" id="how">
+<section class="ss-section" id="how" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="কীভাবে কাজ করে / HOW IT WORKS" data-en="How It Works">কীভাবে কাজ করে / HOW IT WORKS</div>
   <h2 class="ss-heading ss-reveal" data-bn="আইডিয়া থেকে <span>উৎপাদন।</span>" data-en="From idea to <span>production.</span>">আইডিয়া থেকে <span>উৎপাদন।</span></h2>
@@ -282,7 +282,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </div>
  </div>
 </section>
-<section class="ss-section" id="comparison">
+<section class="ss-section" id="comparison" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="তুলনা / THE COMPARISON" data-en="The Comparison">তুলনা / THE COMPARISON</div>
   <h2 class="ss-heading ss-reveal" data-bn="কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span>" data-en="Book smart instead of <span>building a factory.</span>">কারখানা কেনার বদলে <span>স্মার্টভাবে বুক করুন।</span></h2>
@@ -296,7 +296,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </tbody></table></div>
  </div>
 </section>
-<section class="ss-section" id="revenue">
+<section class="ss-section" id="revenue" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="আয়ের মডেল / REVENUE MODEL" data-en="Revenue Model">আয়ের মডেল / REVENUE MODEL</div>
   <h2 class="ss-heading ss-reveal" data-bn="একাধিক উৎসে <span>টেকসই আয়।</span>" data-en="Multiple streams. <span>Sustainable revenue.</span>">একাধিক উৎসে <span>টেকসই আয়।</span></h2>
@@ -307,13 +307,13 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </div>
  </div>
 </section>
-<section class="ss-section" id="impact">
+<section class="ss-section" id="impact" data-no-3d="true">
  <div class="wrap ss-impact">
   <div><div class="ss-kicker ss-reveal" data-bn="প্রভাব / OUR IMPACT" data-en="Our Impact">প্রভাব / OUR IMPACT</div><h2 class="ss-heading ss-reveal" data-bn="শিল্পের সক্ষমতা। <span>সবার জন্য।</span>" data-en="Industrial capacity. <span>Within everyone's reach.</span>">শিল্পের সক্ষমতা। <span>সবার জন্য।</span></h2><p class="ss-sub ss-reveal" data-bn="অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।" data-en="Put idle machines to work, lower the entry barrier for new entrepreneurs, and make better use of existing factory capacity to build a more inclusive industrial ecosystem.">অব্যবহৃত মেশিনকে উৎপাদনে যুক্ত করে, নতুন উদ্যোক্তার প্রবেশ-খরচ কমিয়ে এবং কারখানার সক্ষমতা কাজে লাগিয়ে আরও অন্তর্ভুক্তিমূলক শিল্প-ইকোসিস্টেম গড়ে তোলা।</p><div class="ss-impact-points"><div class="ss-impact-point" data-bn="নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ" data-en="Easier access to production for new entrepreneurs">নতুন উদ্যোক্তার জন্য উৎপাদনে প্রবেশ সহজ</div><div class="ss-impact-point" data-bn="কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়" data-en="Additional income from idle factory capacity">কারখানার অব্যবহৃত সক্ষমতা থেকে অতিরিক্ত আয়</div><div class="ss-impact-point" data-bn="স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা" data-en="Support for local manufacturing and small industries">স্থানীয় উৎপাদন ও ক্ষুদ্র শিল্পকে সহায়তা</div><div class="ss-impact-point" data-bn="সম্পদের দক্ষ ব্যবহার ও সহযোগিতা" data-en="Efficient resource use and collaboration">সম্পদের দক্ষ ব্যবহার ও সহযোগিতা</div></div></div>
   <a class="ss-sdg-badge ss-reveal" href="https://sdgs.un.org/goals/goal9" target="_blank" rel="noopener noreferrer" aria-label="United Nations Sustainable Development Goal 9, targets 9.2 and 9.3"><strong>9</strong><span data-bn="জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ৯ — লক্ষ্য ৯.২ ও ৯.৩" data-en="UN Sustainable Development Goal 9 — Targets 9.2 and 9.3">জাতিসংঘের টেকসই উন্নয়ন লক্ষ্য ৯ — লক্ষ্য ৯.২ ও ৯.৩</span></a>
  </div>
 </section>
-<section class="ss-section" id="faq">
+<section class="ss-section" id="faq" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="নিরাপত্তা ও FAQ" data-en="TRUST & FAQ">নিরাপত্তা ও FAQ</div>
   <h2 class="ss-heading ss-reveal" data-bn="আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span>" data-en="Keep your ideas <span>protected.</span>">আপনার আইডিয়া <span>সুরক্ষিত থাকুক।</span></h2>
@@ -324,7 +324,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
   </div>
  </div>
 </section>
-<section class="ss-section" id="owners">
+<section class="ss-section" id="owners" data-no-3d="true">
  <div class="wrap">
   <div class="ss-kicker ss-reveal" data-bn="কারখানার মালিক / FACTORY OWNERS" data-en="Factory Owners">কারখানার মালিক / FACTORY OWNERS</div>
   <h2 class="ss-heading ss-reveal" data-bn="অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span>" data-en="Earn from your <span>idle capacity.</span>">অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span></h2>
@@ -339,7 +339,7 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
  </div>
 </section>
 
-<section class="factory-gallery" id="factory-gallery">
+<section class="factory-gallery" id="factory-gallery" data-no-3d="true">
  <div class="wrap">
   <div class="factory-gallery-head">
    <div>
@@ -359,10 +359,10 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
  </div>
 </section>
 
-<section class="ss-cta-band">
+<section class="ss-cta-band" data-no-3d="true">
  <div class="wrap ss-cta-inner"><div class="ss-reveal"><h2 data-bn="আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।" data-en="Make your next product <br>happen here.">আপনার পরের পণ্যটি <br>এখান থেকেই তৈরি হোক।</h2><p data-bn="কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।" data-en="Share factory capacity. Move your own brand forward.">কারখানার সক্ষমতা ভাগ করে নিন। নিজের ব্র্যান্ডকে এগিয়ে নিন।</p></div><a class="ss-cta-link ss-reveal" href="#owners"><span data-bn="ShilpoShare-এর সঙ্গে যুক্ত হোন" data-en="Get started with ShilpoShare">ShilpoShare-এর সঙ্গে যুক্ত হোন</span><strong>↗</strong></a></div>
 </section>
-<footer class="ss-footer"><div class="wrap ss-footer-inner"><div><div class="ss-footer-brand"><img class="footer-brand-logo" src="assets/shilposhare-logo.svg" alt="">Shilpo<span>Share</span></div><small data-bn="কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।" data-en="Factory capacity, within everyone's reach.<br>© 2026 ShilpoShare. All rights reserved.">কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।</small></div><div class="ss-footer-links"><a href="#problem" data-bn="সমস্যা" data-en="Problem">সমস্যা</a><a href="#solution" data-bn="সমাধান" data-en="Solution">সমাধান</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#faq" data-bn="নিরাপত্তা" data-en="Trust & FAQ">নিরাপত্তা</a><a href="#top" data-bn="উপরে যান ↑" data-en="Back to top ↑">উপরে যান ↑</a></div></div></footer>
+<footer class="ss-footer" data-no-3d="true"><div class="wrap ss-footer-inner"><div><div class="ss-footer-brand"><img class="footer-brand-logo" src="assets/shilposhare-logo.svg" alt="">Shilpo<span>Share</span></div><small data-bn="কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।" data-en="Factory capacity, within everyone's reach.<br>© 2026 ShilpoShare. All rights reserved.">কারখানার সক্ষমতা, সবার জন্য।<br>© ২০২৬ ShilpoShare. সর্বস্বত্ব সংরক্ষিত।</small></div><div class="ss-footer-links"><a href="#problem" data-bn="সমস্যা" data-en="Problem">সমস্যা</a><a href="#solution" data-bn="সমাধান" data-en="Solution">সমাধান</a><a href="#how" data-bn="কীভাবে কাজ করে" data-en="How it works">কীভাবে কাজ করে</a><a href="#faq" data-bn="নিরাপত্তা" data-en="Trust & FAQ">নিরাপত্তা</a><a href="#top" data-bn="উপরে যান ↑" data-en="Back to top ↑">উপরে যান ↑</a></div></div></footer>
 
 </main>
 <script>
@@ -474,7 +474,7 @@ window.ShilpoConfig = {
     { selector: '#owners', machine: 'agv' }
   ],
   autoSplit: false,
-  hideSelectors: ['.ss-cta-band', '.ss-footer', '#searchResults'],
+  hideSelectors: ['#hazard-divider', '#platform-stats', '#machine-ticker', '#factories', '#searchResults', '#problem', '#solution', '#how', '#comparison', '#revenue', '#impact', '#faq', '#owners', '#factory-gallery', '.ss-cta-band', '.ss-footer'],
   desktopMin: 900,
   widthVW: 34,
   top: 104,
