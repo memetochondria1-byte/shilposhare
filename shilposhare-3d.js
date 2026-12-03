@@ -23,7 +23,7 @@
       { selector: '#owner',        machine: 'agv'     }
     ],
     autoSplit: true,      // if selectors are not found, split the whole page equally between machines
-    order: ['robot', 'cnc', 'printer', 'delta', 'laser', 'agv'], // used by autoSplit
+    order: ['factory', 'robot', 'cnc', 'printer', 'delta', 'laser', 'agv'], // used by autoSplit
     hideSelectors: ['[data-no-3d]', 'footer', '#owners'],
     hideMargin: 40,
     desktopMin: 900,
