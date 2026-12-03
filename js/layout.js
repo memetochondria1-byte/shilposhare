@@ -1,4 +1,4 @@
-import {t,language,setLanguage} from "./i18n.js?v=round1-20261203";
+import {t,language,setLanguage} from "./i18n.js?v=core-20261203-3";
 import {el,button} from "./ui.js?v=round1-20261203";
 export async function mountLayout(){
  const oldHeader=document.querySelector("#sharedHeader"),oldFooter=document.querySelector("#sharedFooter");
