@@ -27,8 +27,7 @@ function makeCoin(parent,x,y,z,color=CONFIG.colors.orange){
 }
 function buildPreset(scene,preset,mobile){
  const root=new THREE.Group();scene.add(root);const orange=CONFIG.colors.orange,grey=CONFIG.colors.grey,black=CONFIG.colors.black,paper=CONFIG.colors.paper,dark=CONFIG.colors.darkOrange;
- const ground=new THREE.Mesh(new THREE.CircleGeometry(3.9,48),new THREE.MeshBasicMaterial({color:grey,transparent:true,opacity:.18}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.03;root.add(ground);
- const gears=[],boxes=[],coins=[],interactive=[];
+ const gears=[],boxes=[],coins=[],rotors=[],interactive=[];
  const add=(o)=>{if(o.userData.interactive)interactive.push(o);return o;};
  const addGear=(...args)=>{const g=makeGear(...args);gears.push(g);const core=g.children[0];core.userData.interactive=true;core.userData.action="gear";core.userData.baseColor=args[5]||orange;interactive.push(core);return g;};
  const machine=()=>{
@@ -40,6 +39,36 @@ function buildPreset(scene,preset,mobile){
   for(let i=0;i<4;i++)boxes.push(makeBox(root,[.4,.36,.38],[-1.05+i*.68,-.08,1.68],i%2?dark:orange));
   addGear(root,1.08,.18,-1.1,.52,orange);addGear(root,1.9,.3,-1.12,.32,grey);
   for(let i=0;i<5;i++){const c=makeCoin(root,2.1,-.35+i*.17,-.95,dark);coins.push(c);}
+  for(const x of [-1.28,1.28])for(const z of [-.78,.78])makeBox(root,[.28,.52,.28],[x,-.92,z],dark);
+  makeBox(root,[.12,.9,.08],[-1.43,.45,.98],black);makeBox(root,[.12,.9,.08],[1.43,.45,.98],black);
+  for(let i=0;i<3;i++)makeBox(root,[.16,.12,.12],[-1.38+i*.18,.94,1.01],i===1?orange:grey);
+  makeBox(root,[.16,1.45,.16],[-1.35,1.95,-.72],black);makeBox(root,[.16,1.45,.16],[1.35,1.95,-.72],black);
+  makeBox(root,[3.05,.2,.22],[0,2.67,-.72],dark);makeBox(root,[1.15,.18,.72],[.12,2.48,-.72],grey);
+  const robot=new THREE.Group();robot.position.set(.1,2.36,-.72);root.add(robot);
+  const jointA=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),mat(orange));robot.add(jointA);
+  const armA=makeBox(robot,[.24,.92,.24],[.24,-.4,0],dark);armA.rotation.z=-.42;
+  const jointB=new THREE.Mesh(new THREE.SphereGeometry(.15,14,10),mat(paper));jointB.position.set(.43,-.78,0);robot.add(jointB);
+  const armB=makeBox(robot,[.18,.7,.18],[.56,-1.08,0],black);armB.rotation.z=.3;
+  makeBox(robot,[.58,.12,.16],[.72,-1.44,0],orange);
+  makeBox(robot,[.1,.32,.1],[.5,-1.58,.04],grey);makeBox(robot,[.1,.32,.1],[.92,-1.58,.04],grey);
+  for(let i=0;i<6;i++){
+   const roller=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.78,16),mat(i%2?grey:dark));
+   roller.rotation.x=Math.PI/2;roller.position.set(-1.22+i*.49,-.12,1.62);root.add(roller);rotors.push(roller);
+   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.08,12),mat(orange));
+   cap.rotation.x=Math.PI/2;cap.position.set(-1.22+i*.49,-.12,2.03);root.add(cap);
+  }
+  const motor=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.68,18),mat(dark));motor.rotation.z=Math.PI/2;motor.position.set(-1.48,.12,-1.08);root.add(motor);
+  const motorCap=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.08,18),mat(orange));motorCap.rotation.z=Math.PI/2;motorCap.position.set(-1.86,.12,-1.08);root.add(motorCap);
+  for(let i=0;i<2;i++){
+   const piston=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.8,12),mat(i?grey:paper));
+   piston.position.set(-.98+i*.48,1.8,-.93);piston.rotation.z=.16;root.add(piston);
+   const pistonCap=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,.14,12),mat(orange));pistonCap.position.set(-.98+i*.48,1.42,-.93);pistonCap.rotation.z=.16;root.add(pistonCap);
+  }
+  const pipePath=new THREE.CatmullRomCurve3([new THREE.Vector3(-1.25,1.25,-1.03),new THREE.Vector3(-1.55,1.52,-1.03),new THREE.Vector3(-1.55,2.15,-1.03),new THREE.Vector3(-1.2,2.4,-1.03)]);
+  root.add(new THREE.Mesh(new THREE.TubeGeometry(pipePath,32,.045,8,false),mat(orange)));
+  const gauge=new THREE.Mesh(new THREE.TorusGeometry(.2,.045,8,24),mat(black));gauge.position.set(-1.2,.72,1.08);root.add(gauge);
+  const gaugeFace=new THREE.Mesh(new THREE.CircleGeometry(.16,24),mat(paper));gaugeFace.position.set(-1.2,.72,1.085);root.add(gaugeFace);
+  for(let i=0;i<3;i++){const lamp=new THREE.Mesh(new THREE.SphereGeometry(.065,10,10),mat(i===1?orange:grey));lamp.position.set(.98,.88,1.04-i*.18);root.add(lamp);}
  };
  if(preset==="hero-machine"||preset==="factory-mini"){machine();}
  else if(preset==="problem-split"){
@@ -85,7 +114,7 @@ function buildPreset(scene,preset,mobile){
  }
  if(preset==="hero-machine"||preset==="factory-mini")root.scale.setScalar(mobile?.84:1);
  coins.forEach(coin=>{if(!interactive.includes(coin))interactive.push(coin);});
- return {root,gears,boxes,coins,interactive};
+ return {root,gears,boxes,coins,rotors,interactive};
 }
 export function mountScene(canvas,preset="hero-machine",options={}){
  if(!canvas)throw new Error("mountScene requires a canvas");
@@ -103,7 +132,7 @@ export function mountScene(canvas,preset="hero-machine",options={}){
  const build=()=>draw(preset);build();
  const resize=()=>{const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height),a=w/h;camera.left=-4.7*a/1.3;camera.right=4.7*a/1.3;camera.top=4.7;camera.bottom=-4.7;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
  const setProgress=p=>{progress=Math.max(0,Math.min(1,p));if(current)current.root.scale.setScalar(.88+.12*progress);};
- const update=t=>{clock=t??clock+.016;if(!current||!playing)return;if(current.root.userData.introStart!==undefined){const elapsed=clock-current.root.userData.introStart;current.root.children.forEach(part=>{if(part.userData.introY!==undefined){const p=Math.max(0,Math.min(1,(elapsed-.04*(part.id%5))/.85));part.position.y=part.userData.introY+(1-p)*part.userData.introOffset;}});if(elapsed>1.2)delete current.root.userData.introStart;}current.gears.forEach((g,i)=>{const boost=clock<(g.userData.boostUntil||0)?2.8:1;g.rotation.z=clock*CONFIG.speed.gear*boost*(i%2?-1:1);});current.coins.forEach((c,i)=>{c.rotation.y=clock*CONFIG.speed.coin+i*.15;c.position.y=c.userData.baseY+Math.sin(clock*CONFIG.speed.float+i)*.055;});current.boxes.forEach((b,i)=>{if(b.isMesh){b.position.x=b.userData.baseX+Math.sin(clock*CONFIG.speed.conveyor+i)*.12;}else if(b.userData.station!==undefined)b.children.forEach(c=>{if(c.isMesh)c.material.color.setHex(b.userData.station===Math.floor(progress*4.99)?CONFIG.colors.orange:CONFIG.colors.grey);});});if(current.root.userData.signal)current.root.userData.signal.position.x=Math.sin(clock)*1.2;tilt.x+=(targetTilt.x-tilt.x)*.09;tilt.y+=(targetTilt.y-tilt.y)*.09;current.root.rotation.x=tilt.y;current.root.rotation.y=tilt.x;};
+ const update=t=>{clock=t??clock+.016;if(!current||!playing)return;if(current.root.userData.introStart!==undefined){const elapsed=clock-current.root.userData.introStart;current.root.children.forEach(part=>{if(part.userData.introY!==undefined){const p=Math.max(0,Math.min(1,(elapsed-.04*(part.id%5))/.85));part.position.y=part.userData.introY+(1-p)*part.userData.introOffset;}});if(elapsed>1.2)delete current.root.userData.introStart;}current.gears.forEach((g,i)=>{const boost=clock<(g.userData.boostUntil||0)?2.8:1;g.rotation.z=clock*CONFIG.speed.gear*boost*(i%2?-1:1);});current.coins.forEach((c,i)=>{c.rotation.y=clock*CONFIG.speed.coin+i*.15;c.position.y=c.userData.baseY+Math.sin(clock*CONFIG.speed.float+i)*.055;});current.rotors.forEach((r,i)=>{r.rotation.z=clock*1.7*(i%2?-1:1);});current.boxes.forEach((b,i)=>{if(b.isMesh){b.position.x=b.userData.baseX+Math.sin(clock*CONFIG.speed.conveyor+i)*.12;}else if(b.userData.station!==undefined)b.children.forEach(c=>{if(c.isMesh)c.material.color.setHex(b.userData.station===Math.floor(progress*4.99)?CONFIG.colors.orange:CONFIG.colors.grey);});});if(current.root.userData.signal)current.root.userData.signal.position.x=Math.sin(clock)*1.2;tilt.x+=(targetTilt.x-tilt.x)*.09;tilt.y+=(targetTilt.y-tilt.y)*.09;current.root.rotation.x=tilt.y;current.root.rotation.y=tilt.x;};
  const render=()=>{raf=0;if(disposed||!active||document.hidden)return;update();renderer.render(scene,camera);raf=requestAnimationFrame(render);};
  const start=()=>{if(disposed||active)return;active=true;resize();raf=requestAnimationFrame(render);};
  const pause=()=>{active=false;if(raf)cancelAnimationFrame(raf);raf=0;};
