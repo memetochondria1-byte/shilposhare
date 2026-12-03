@@ -1,10 +1,10 @@
 import "./theme.js";
-import * as api from "./data/api.js";
-import { initI18n, t, setLanguage, language } from "./i18n.js";
-import { route, startRouter, navigate } from "./router.js";
-import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js";
-import { el, toast, factoryImg } from "./ui.js";
-import { mountLayout } from "./layout.js";
+import * as api from "./data/api.js?v=30";
+import { initI18n, t, setLanguage, language } from "./i18n.js?v=30";
+import { route, startRouter, navigate } from "./router.js?v=30";
+import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=30";
+import { el, toast, factoryImg } from "./ui.js?v=30";
+import { mountLayout } from "./layout.js?v=30";
 
 const $ = (selector, root=document) => root.querySelector(selector);
 function n(tag, attrs={}, children=[]) {
