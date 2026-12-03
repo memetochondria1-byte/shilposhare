@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" role="img" aria-labelledby="t d">
+<title id="t">CNC vertical milling machine 3D render</title><desc id="d">A detailed isometric CNC machining centre with metallic enclosure, spindle head, tool table, control console and industrial base.</desc>
+<defs>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#d8dce0"/><stop offset=".5" stop-color="#8f969d"/><stop offset=".72" stop-color="#e8eaec"/><stop offset="1" stop-color="#555d65"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#aeb4b9"/><stop offset=".48" stop-color="#596169"/><stop offset="1" stop-color="#252a30"/></linearGradient>
+ <linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#41484e"/><stop offset="1" stop-color="#111519"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9eb7c2" stop-opacity=".8"/><stop offset=".45" stop-color="#344953" stop-opacity=".95"/><stop offset="1" stop-color="#10191e"/></linearGradient>
+ <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0a17f"/><stop offset=".55" stop-color="#d97757"/><stop offset="1" stop-color="#8f3f2d"/></linearGradient>
+ <radialGradient id="floor"><stop stop-color="#d97757" stop-opacity=".22"/><stop offset="1" stop-color="#d97757" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="19"/></filter>
+ <filter id="metal"><feGaussianBlur stdDeviation="1.2" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".55" specularExponent="24" lighting-color="#fff" result="s"><fePointLight x="-100" y="-180" z="260"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in" result="m"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="m"/></feMerge></filter>
+</defs>
+<ellipse cx="456" cy="608" rx="350" ry="52" fill="#000" opacity=".24" filter="url(#shadow)"/><ellipse cx="460" cy="540" rx="360" ry="170" fill="url(#floor)"/>
+<!-- heavy plinth -->
+<path d="M145 510 530 326 787 451 401 642Z" fill="#171b1f" stroke="#090c0e" stroke-width="5"/>
+<path d="M145 510 401 642 401 673 145 541Z" fill="#343a40" stroke="#090c0e" stroke-width="4"/>
+<path d="M401 642 787 451 787 483 401 673Z" fill="#101418" stroke="#090c0e" stroke-width="4"/>
+<path d="M177 500 530 333 752 441 401 614Z" fill="url(#steel)" stroke="#1a2025" stroke-width="5"/>
+<path d="M177 500 401 614 401 630 177 516Z" fill="#747c83"/><path d="M401 614 752 441 752 458 401 630Z" fill="#40474e"/>
+<!-- cabinet body -->
+<path d="M223 156 540 0 760 108 442 266Z" fill="#1a2025" stroke="#090c0e" stroke-width="5"/>
+<path d="M223 156 442 266 442 501 223 390Z" fill="url(#steel)" stroke="#11171c" stroke-width="5"/>
+<path d="M442 266 760 108 760 342 442 501Z" fill="url(#side)" stroke="#11171c" stroke-width="5"/>
+<path d="M244 154 540 8 737 104 442 250Z" fill="url(#steel)" stroke="#fff" stroke-opacity=".3" stroke-width="3"/>
+<!-- right side access panel -->
+<path d="M675 151 735 121 735 316 675 346Z" fill="#262d33" stroke="#11171c" stroke-width="4"/>
+<path d="M691 170 720 155 720 286 691 301Z" fill="#4c555d"/><path d="M701 181 710 176 710 267 701 272Z" fill="url(#orange)"/>
+<g fill="#cbd0d4"><circle cx="704" cy="319" r="5"/><circle cx="722" cy="310" r="5"/></g>
+<!-- front work chamber -->
+<path d="M270 187 520 64 660 132 410 256Z" fill="#171d22" stroke="#0b1014" stroke-width="5"/>
+<path d="M270 187 410 256 410 451 270 382Z" fill="#252d33" stroke="#11171c" stroke-width="4"/>
+<path d="M410 256 660 132 660 328 410 451Z" fill="#161d22" stroke="#11171c" stroke-width="4"/>
+<path d="M292 190 519 78 638 136 411 249Z" fill="url(#glass)" stroke="#dce4e8" stroke-opacity=".5" stroke-width="4"/>
+<path d="M292 190 411 249 411 426 292 367Z" fill="url(#glass)" stroke="#aab6bd" stroke-width="3"/>
+<path d="M411 249 638 136 638 311 411 426Z" fill="#15252d" stroke="#aab6bd" stroke-width="3"/>
+<path d="M310 201 310 358 M395 244 395 418 M625 143 625 305" stroke="#dce4e8" stroke-opacity=".32" stroke-width="5"/>
+<!-- spindle column and head -->
+<path d="M430 112 518 69 572 95 484 139Z" fill="#e4e7e9" stroke="#1a2025" stroke-width="4"/>
+<path d="M430 112 484 139 484 239 430 212Z" fill="#8b949b" stroke="#1a2025" stroke-width="4"/>
+<path d="M484 139 572 95 572 194 484 239Z" fill="url(#steel)" stroke="#1a2025" stroke-width="4"/>
+<path d="M459 226 509 201 541 217 491 243Z" fill="#3d454b" stroke="#11171c" stroke-width="3"/>
+<path d="M491 243 541 217 541 259 491 284Z" fill="#aeb5ba" stroke="#11171c" stroke-width="3"/>
+<path d="M506 279 526 269 526 321 506 331Z" fill="#59636a" stroke="#11171c" stroke-width="3"/>
+<path d="M511 328 521 323 521 350 511 355Z" fill="url(#orange)"/>
+<!-- tool table, vise and workpiece -->
+<path d="M336 364 495 285 601 336 442 415Z" fill="#778088" stroke="#10161a" stroke-width="4"/>
+<path d="M336 364 442 415 442 437 336 385Z" fill="#3c444a"/><path d="M442 415 601 336 601 358 442 437Z" fill="#252c31"/>
+<path d="M355 363 494 294 582 336 443 405Z" fill="#aeb5ba" stroke="#252c31" stroke-width="3"/>
+<path d="M373 362 480 309 560 348 453 401Z" fill="#5b646b" stroke="#171d22" stroke-width="3"/>
+<path d="M390 349 477 306 512 323 425 366Z" fill="url(#orange)" stroke="#602f23" stroke-width="3"/>
+<path d="M392 367 426 384 426 400 392 383Z M510 309 544 326 544 342 510 325Z" fill="#d6dadd" stroke="#20262b" stroke-width="3"/>
+<!-- coolant lines, bellows, rails -->
+<path d="M571 224q30 18 7 39t-1 42" fill="none" stroke="#171d22" stroke-width="8"/><path d="M571 224q30 18 7 39t-1 42" fill="none" stroke="#87929a" stroke-width="3"/>
+<path d="M301 284 301 345 M318 293 318 353" stroke="#d4d9dc" stroke-width="5"/><path d="M299 286 319 296 319 307 299 297Z" fill="#252c31"/>
+<path d="M292 402 411 462 M307 394 426 454" stroke="#262d33" stroke-width="9"/><path d="M292 402 411 462 M307 394 426 454" stroke="#c2c8cc" stroke-width="2"/>
+<!-- front lower access doors -->
+<path d="M245 399 344 449 344 493 245 443Z" fill="url(#dark)" stroke="#0b1014" stroke-width="4"/>
+<path d="M354 455 432 494 432 537 354 498Z" fill="#333b41" stroke="#0b1014" stroke-width="4"/>
+<path d="M258 414 328 449 M258 426 328 461 M367 469 417 494" stroke="#899198" stroke-width="2" opacity=".7"/>
+<path d="M241 464 343 515 343 530 241 479Z" fill="url(#orange)"/>
+<!-- operator console -->
+<path d="M618 341 740 280 809 314 687 375Z" fill="#1b2228" stroke="#080c0f" stroke-width="5"/>
+<path d="M618 341 687 375 687 501 618 467Z" fill="#4b555d" stroke="#0b1014" stroke-width="4"/>
+<path d="M687 375 809 314 809 440 687 501Z" fill="#252d33" stroke="#0b1014" stroke-width="4"/>
+<path d="M640 337 739 288 785 311 686 360Z" fill="#11181d" stroke="#899198" stroke-width="3"/>
+<path d="M651 335 738 292 771 308 684 351Z" fill="#6b8c9a" stroke="#d9e2e5" stroke-width="2"/>
+<path d="M662 331 729 298" stroke="#e6edf0" stroke-width="3" opacity=".6"/>
+<g fill="#d6dadd" stroke="#20272c" stroke-width="2"><circle cx="646" cy="386" r="7"/><circle cx="668" cy="397" r="7"/><circle cx="646" cy="412" r="7"/><circle cx="668" cy="423" r="7"/></g>
+<circle cx="646" cy="386" r="3" fill="#d97757"/><path d="M700 399 775 362" stroke="#d97757" stroke-width="5" stroke-linecap="round"/>
+<!-- vents, bolts and specular trim -->
+<g stroke="#171d22" stroke-width="3" opacity=".85"><path d="M460 474 460 494 M475 466 475 486 M490 459 490 479 M505 451 505 471 M520 444 520 464"/><path d="M239 175 239 368 M750 120 750 333"/></g>
+<g fill="#e8ecee" stroke="#4d565d" stroke-width="2"><circle cx="251" cy="165" r="4"/><circle cx="426" cy="253" r="4"/><circle cx="645" cy="141" r="4"/><circle cx="744" cy="115" r="4"/><circle cx="246" cy="390" r="4"/><circle cx="435" cy="501" r="4"/></g>
+<path d="M229 159 540 5 751 108" fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4"/>
+<path d="M222 391 442 502 760 343" fill="none" stroke="#d97757" stroke-width="4" opacity=".9"/>
+<!-- subtle floor reflection -->
+<path d="M214 550 405 648 755 476" fill="none" stroke="#d97757" stroke-opacity=".2" stroke-width="9"/>
+</svg>
