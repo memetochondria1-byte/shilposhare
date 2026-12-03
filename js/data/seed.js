@@ -25,9 +25,9 @@ const factoryImages = [
   "assets/factories/quality-table.svg"
 ];
 export const DEMO_USERS = [
-  {id:"user-owner",name:"Demo Factory Owner",email:"owner@demo.com",phone:"01700000001",role:"owner",avatar:"",language:"bn",passwordHash:"ee04a3b562d380ae6ec80b07541f408e6baee63ce60705e8af2d7aca5307a9e3",salt:"7368696c706f73686172652d64656d6f2d6f776e6572"},
-  {id:"user-buyer",name:"Demo Entrepreneur",email:"buyer@demo.com",phone:"01700000002",role:"buyer",avatar:"",language:"bn",passwordHash:"66bcf32495f8293f1392163526001bb1ae9c346ad7d78b7222fad107a1484ffc",salt:"7368696c706f73686172652d64656d6f2d6275796572"},
-  {id:"user-admin",name:"Demo Administrator",email:"admin@demo.com",phone:"01700000003",role:"admin",avatar:"",language:"bn",passwordHash:"697d8807218adff1c4cf238f3664b57d07777b3edbbb86f9aef39976f8892627",salt:"7368696c706f73686172652d64656d6f2d61646d696e"}
+  {id:"user-owner",name:"Demo Factory Owner",email:"owner@demo.com",phone:"01700000001",role:"owner",avatar:"",language:"bn"},
+  {id:"user-buyer",name:"Demo Entrepreneur",email:"buyer@demo.com",phone:"01700000002",role:"buyer",avatar:"",language:"bn"},
+  {id:"user-admin",name:"Demo Administrator",email:"admin@demo.com",phone:"01700000003",role:"admin",avatar:"",language:"bn"}
 ];
 export function makeSeedFactories() {
   return Array.from({length:12},(_,i)=>{
