@@ -540,5 +540,6 @@ async function boot() {
   document.addEventListener("ss:language",paintLanguage);
   window.addEventListener("hashchange",()=>renderNavbar());
   startRouter();
+  document.documentElement.dataset.appReady = "true";
 }
 boot().catch(error=>{console.error(error);const outlet=$("#appView");if(outlet)appError(outlet,error);});
