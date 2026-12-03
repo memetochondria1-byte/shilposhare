@@ -715,3 +715,32 @@ html[data-theme="light"] .ss-compare-wrap::after{
   .ss-compare-wrap{border-radius:0}
   .ss-compare th,.ss-compare td{padding:14px 16px}
 }
+
+
+/* Final validation refinements: FAQ grid span, 44px form controls, and scroll hint scope. */
+@media(min-width:1100px){
+  #faq .ss-machine-accent--inspection{grid-row:1 / span 3}
+}
+@media(max-width:768px){
+  main form input,
+  main form select,
+  main form button,
+  main form textarea,
+  main form a{min-height:44px}
+}
+#demo.hero>.visual::before{
+  width:auto;
+  height:auto;
+  aspect-ratio:auto;
+  border-radius:0;
+}
+#problem .ss-3d-machine img,
+#owners .ss-3d-machine img{
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.22));
+}
+@media(min-width:684px){
+  .ss-compare-wrap::after{display:none}
+}
+@media(max-width:683px){
+  .ss-compare-wrap::after{display:block}
+}

@@ -1,0 +1,51 @@
+name: Landing layout regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "assets/factory-modular.svg"
+      - "tests/layout-check.cjs"
+      - ".github/workflows/layout-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  responsive-layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix /tmp/ss-playwright playwright@1.56.1
+          /tmp/ss-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Prepare baseline checkout
+        run: git worktree add /tmp/shilposhare-before dc51b2d0e731ee28d448998c8a2da7f7f96eee74
+      - name: Test baseline and capture before screenshots
+        env:
+          NODE_PATH: /tmp/ss-playwright/node_modules
+        run: node tests/layout-check.cjs --dir /tmp/shilposhare-before --out artifacts/before --allow-fail
+      - name: Test pull request and capture after screenshots
+        env:
+          NODE_PATH: /tmp/ss-playwright/node_modules
+        run: node tests/layout-check.cjs --dir "$GITHUB_WORKSPACE" --out artifacts/after
+      - name: Upload before and after screenshots and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shilposhare-layout-before-after
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 14
