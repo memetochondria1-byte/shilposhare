@@ -68,7 +68,8 @@ function build(name){
   rounded(head,[.72,.42,.55],[0,0,0],O,.09);
   rounded(head,[.22,.6,.22],[0,-.43,.08],B,.06);
   add(head,geoCylinder(.075,.28,14),L,[0,-.82,.08]);
-  add(head,geoCylinder(.12,.08,14),D,[0,-.99,.08]);
+  add(head,geoCylinder(.12,.08,14),O,[0,-.99,.08]);
+  head.updateMatrix();const headParts=[];for(const child of head.children){child.updateMatrix();const g=child.geometry.clone();g.applyMatrix4(child.matrix);headParts.push(g);}const headGeometry=concatGeometry(headParts);headParts.forEach(g=>g.dispose());head.clear();GEOS.set("hero-toolhead",headGeometry);head.add(new THREE.Mesh(headGeometry,mat(O)));
   motion.push({o:head,t:"arm"});
   /* Front table and three finished orange cartons. */
   rounded(root,[3.2,.2,1.08],[0,-.15,1.55],B,.08);
@@ -77,7 +78,7 @@ function build(name){
   /* One instanced vent bank and a compact bolt row; kept bold for thumbnail legibility. */
   inst(root,roundedGeometry([.075,.72,.055],.025,2),B,Array.from({length:5},(_,i)=>({p:[1.52,.42+i*.0,-.15+i*.22]})));
   inst(root,geoSphere(.055),D,[-1.25,-.85,.85,1.25].map(x=>({p:[x,1.48,1.11]})));
-  add(root,geoSphere(.13),L,[1.47,2.24,.5]);
+  add(root,geoSphere(.13),O,[1.47,2.24,.5]);
   const gear=add(root,gearGeo(.39,10),O,[1.48,.25,1.16]);motion.push({o:gear,t:"gear"});
  }else if(name==="problem-split"){
   rounded(root,[1.55,.22,1.05],[-1.65,-.62,0],P);rounded(root,[.85,.08,.58],[-1.65,-.42,0],O);
