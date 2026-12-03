@@ -466,66 +466,24 @@ html[data-theme="light"] .theme-toggle .theme-icon{background:#171716;color:#F4F
 <script>
 window.ShilpoConfig = {
   sections: [
-    { selector: '#demo', machine: 'robot' },
-    { selector: '#factory-gallery', machine: 'cnc' },
-    { selector: '#how', machine: 'printer' },
+    { selector: '#demo', machine: 'factory' },
+    { selector: '#problem', machine: 'robot' },
     { selector: '#solution', machine: 'delta' },
-    { selector: '#entrepreneurs', machine: 'laser' },
-    { selector: '#owners', machine: 'agv' }
+    { selector: '#how', machine: 'printer' },
+    { selector: '#faq', machine: 'laser' }
   ],
   autoSplit: false,
-  hideSelectors: ['#hazard-divider', '#platform-stats', '#machine-ticker', '#factories', '#searchResults', '#problem', '#solution', '#how', '#comparison', '#revenue', '#impact', '#faq', '#owners', '#factory-gallery', '.ss-cta-band', '.ss-footer'],
+  hideSelectors: ['[data-no-3d]', 'footer', '#owners'],
+  hideMargin: 40,
   desktopMin: 900,
-  widthVW: 34,
+  widthVW: 38,
   top: 104,
   zIndex: 5,
+  zoom: 1.15,
+  maxPixelRatio: 2,
   showLabel: true
 };
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="/shilposhare-3d.js"></script>
-<style>
-  #shilpo3d.ss-overlap-hidden { opacity: 0 !important; visibility: hidden !important; }
-</style>
-<script>
-(() => {
-  const stage = document.getElementById('shilpo3d');
-  if (!stage) return;
-  const targets = [
-    'h1','h2','h3','p','a','button','input','select','textarea','form',
-    'article','table','details','summary','img','svg','.visual',
-    '.ss-kicker','.ss-sub','.ss-problem-pair','.ss-problem-grid',
-    '.ss-steps','.ss-timeline','.ss-compare-wrap','.ss-revenue-grid',
-    '.ss-impact-points','.ss-faq','.waitlist-form','.factory-gallery-grid',
-    '.ss-sdg-badge','.factory-gallery-head'
-  ].join(',');
-  let queued = false;
-  function checkOverlap() {
-    queued = false;
-    const left = window.innerWidth * (1 - 0.34) + 12;
-    const top = 104;
-    const bottom = window.innerHeight - 18;
-    let overlap = false;
-    document.querySelectorAll(targets).forEach(el => {
-      if (overlap || el.closest('#shilpo3d')) return;
-      const style = getComputedStyle(el);
-      if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) < 0.08) return;
-      const r = el.getBoundingClientRect();
-      if (r.width < 40 || r.height < 16) return;
-      if (r.right > left && r.left < window.innerWidth && r.bottom > top && r.top < bottom) overlap = true;
-    });
-    stage.classList.toggle('ss-overlap-hidden', overlap);
-  }
-  function schedule() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(checkOverlap);
-  }
-  window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', schedule, { passive: true });
-  document.addEventListener('ss:language', event => { if (window.ShilpoMachines) window.ShilpoMachines.setLang(event.detail); schedule(); });
-  window.addEventListener('load', schedule, { once: true });
-  schedule();
-})();
-</script>
 </body></html>
