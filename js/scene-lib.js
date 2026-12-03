@@ -46,7 +46,7 @@ function getShadowTexture(){
  if(shadowTexture)return shadowTexture;const canvas=document.createElement("canvas");canvas.width=canvas.height=128;const ctx=canvas.getContext("2d"),g=ctx.createRadialGradient(64,64,3,64,64,62);g.addColorStop(0,"rgba(0,0,0,.42)");g.addColorStop(.38,"rgba(0,0,0,.22)");g.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=g;ctx.fillRect(0,0,128,128);shadowTexture=new THREE.CanvasTexture(canvas);shadowTexture.colorSpace=THREE.SRGBColorSpace;return shadowTexture;
 }
 function addShadow(root){if(!shadowMaterial){shadowMaterial=new THREE.MeshBasicMaterial({map:getShadowTexture(),transparent:true,opacity:.35,depthWrite:false,toneMapped:false});MATS.set("soft-shadow",shadowMaterial);}let g=GEOS.get("shadow-plane");if(!g){g=new THREE.PlaneGeometry(1,1);GEOS.set("shadow-plane",g);}const m=new THREE.Mesh(g,shadowMaterial);m.rotation.x=-Math.PI/2;m.position.set(0,-1.28,-.08);m.scale.set(5.1,2.9,1);m.renderOrder=-1;m.userData.noMerge=true;root.add(m);}
-function build(name){
+function build(name,mobile=false){
  const root=new THREE.Group(),O=C.orange,D=C.darkOrange,G=C.grey,B=C.black,P=C.paper,L=C.lightOrange,motion=[];
  if(name==="hero-machine"){
   /* Iconic CNC / garment-production cell: broad shell, framed work bay and readable operator controls. */
@@ -76,8 +76,8 @@ function build(name){
   const cartons=inst(root,roundedGeometry([.62,.52,.56],.075,3),O,[-1,0,1].map((x,i)=>({p:[x,.2,1.72],r:[0,(i-1)*.035,0]})));
   [-1,0,1].forEach(x=>rounded(root,[.62,.08,.56],[x,.5,1.72],D,.045));
   /* One instanced vent bank and a compact bolt row; kept bold for thumbnail legibility. */
-  inst(root,roundedGeometry([.075,.72,.055],.025,2),B,Array.from({length:5},(_,i)=>({p:[1.52,.42+i*.0,-.15+i*.22]})));
-  inst(root,geoSphere(.055),D,[-1.25,-.85,.85,1.25].map(x=>({p:[x,1.48,1.11]})));
+  inst(root,roundedGeometry([.075,.72,.055],.025,2),B,Array.from({length:mobile?3:5},(_,i)=>({p:[1.52,.42,-.15+i*.28]})));
+  inst(root,geoSphere(.055),D,(mobile?[-1.1,1.1]:[-1.25,-.85,.85,1.25]).map(x=>({p:[x,1.48,1.11]})));
   add(root,geoSphere(.13),O,[1.47,2.24,.5]);
   const gear=add(root,gearGeo(.39,10),O,[1.48,.25,1.16]);motion.push({o:gear,t:"gear"});
  }else if(name==="problem-split"){
@@ -133,7 +133,7 @@ export function mountScene(canvas,initial="hero-machine",options={}){
   if(moving)request();
  }
  function degrade(){if(tier===0&&ratio>1){tier=1;ratio=Math.max(1,ratio-.2);renderer.setPixelRatio(ratio);resize();}else if(tier===1){tier=2;samples=[];}else if(tier>=2&&options.onSlow)options.onSlow();}
- function buildOne(name){if(groups.has(name))return groups.get(name);const g=build(name);scene.add(g);groups.set(name,g);return g;}
+ function buildOne(name){if(groups.has(name))return groups.get(name);const g=build(name,mobile);scene.add(g);groups.set(name,g);return g;}
  function setPreset(name){if(!PRESETS.includes(name)||name===currentName)return;if(!groups.has(name)){pendingName=name;return;}const next=groups.get(name),old=current;current=next;currentName=name;pendingName=name;motionUntil=performance.now()+(reduced?0:720);next.visible=true;next.scale.setScalar(.92);if(old&&old!==next&&!reduced)transition={from:old,to:next,start:performance.now()};else{if(old&&old!==next)old.visible=false;next.scale.setScalar(1);}request();window.dispatchEvent(new CustomEvent("ss3d:preset",{detail:{name}}));}
  function preload(){let i=0;const step=deadline=>{if(disposed)return;let count=0;while(i<names.length&&(deadline?.timeRemaining?.()>5||count===0)){const n=names[i++],g=buildOne(n);if(n===initial){current=g;currentName=n;g.visible=true;motionUntil=performance.now()+(reduced?0:850);}count++;}if(i<names.length){if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),60);}else{if(pendingName!==currentName)setPreset(pendingName);resize();renderer.render(scene,camera);request();window.dispatchEvent(new CustomEvent("ss3d:ready"));}};if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),80);}
  function themeChange(){const light=document.documentElement.dataset.theme==="light";renderer.toneMappingExposure=light?1.02:1.16;if(outlineMaterial){outlineMaterial.color.setHex(light?0x393633:0x0E0E0E);outlineMaterial.opacity=light?.58:.72;}hemi.intensity=light?1.2:1.55;rim.intensity=light?.82:1.05;for(const [key,m] of MATS){const base=Number(String(key).split(":")[0]);if(Number.isFinite(base)&&m.color)m.color.setHex(light&&base===C.black?0x393633:base);if(m.isMeshStandardMaterial)m.envMapIntensity=light?.58:.82;}request();}
