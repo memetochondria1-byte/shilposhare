@@ -45,3 +45,5 @@ input:focus,select:focus,textarea:focus{border-color:var(--orange);outline:3px s
 .grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 @media(max-width:700px){.container{width:min(100% - 32px,var(--max))}.grid-12{grid-template-columns:1fr;gap:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+.ai-assets-note{display:block;margin-top:6px;color:#aaa49d;font-size:10px;line-height:1.6}
