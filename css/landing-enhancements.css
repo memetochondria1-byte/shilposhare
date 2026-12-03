@@ -931,3 +931,61 @@ html[data-theme="light"] #ss3d-stage::after{
 }
 
 
+
+
+/* Dedicated tablet hero: preserve a readable copy column and a separate machine column. */
+@media(min-width:768px) and (max-width:1099px){
+  main>.hero.wrap{
+    width:calc(100% - 48px);
+    max-width:var(--ss-container-width,1240px);
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+    column-gap:clamp(20px,3vw,32px);
+    align-items:center;
+    min-height:calc(100svh - 82px);
+    padding:clamp(42px,6vh,64px) 0;
+  }
+  #demo.hero>.copy{
+    grid-column:1;
+    grid-row:1;
+    min-width:0;
+    max-width:none;
+  }
+  #demo.hero .visual{
+    grid-column:2;
+    grid-row:1;
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:420px;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0 auto;
+    transform:none!important;
+  }
+  #ss3d-stage{
+    right:clamp(12px,2vw,24px);
+    top:22vh;
+    width:clamp(280px,39vw,430px);
+    height:54vh;
+    max-height:520px;
+    transform:none;
+  }
+  body.ss3d-ready #demo.hero .visual{display:none!important}
+  body.ss3d-fallback #demo.hero .visual{
+    display:grid!important;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:420px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0 auto;
+    transform:none!important;
+  }
+}
