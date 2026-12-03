@@ -5,7 +5,7 @@
  *
  * HOW TO CUSTOMIZE: set window.ShilpoConfig before this script, e.g.
  * window.ShilpoConfig = { sections:[{selector:'#hero',machine:'robot'}], widthVW:44 }
- * Machine keys: robot, delta, printer, laser, cnc, agv
+ * Machine keys: factory, robot, delta, printer, laser, cnc, agv
  */
 (function () {
   if (!window.THREE) { console.error('ShilpoShare 3D: load three.js first'); return; }
@@ -24,23 +24,27 @@
     ],
     autoSplit: true,      // if selectors are not found, split the whole page equally between machines
     order: ['robot', 'cnc', 'printer', 'delta', 'laser', 'agv'], // used by autoSplit
-    hideSelectors: [],    // sections where the canvas should fade out, e.g. ['#footer']
-    desktopMin: 900,      // below this width (px) the 3D layer is hidden
-    widthVW: 46,          // canvas width in vw (right side)
-    top: 90,              // px kept free at top (so header buttons stay clickable)
+    hideSelectors: ['[data-no-3d]', 'footer', '#owners'],
+    hideMargin: 40,
+    desktopMin: 900,
+    widthVW: 38,
+    top: 104,
     zIndex: 5,
     lang: ((document.documentElement.lang || 'bn').slice(0, 2) === 'en') ? 'en' : 'bn',
-    showLabel: true
+    showLabel: true,
+    zoom: 1.15,
+    maxPixelRatio: 2
   };
   if (window.ShilpoConfig) Object.keys(window.ShilpoConfig).forEach(function (k) { CONFIG[k] = window.ShilpoConfig[k]; });
 
   var INFO = {
-    robot:   { en: '6-axis robot arm',           bn: '৬-অ্যাক্সিস রোবটিক আর্ম', pr: '৳৫০০ / ঘণ্টা' },
-    delta:   { en: 'Delta pick-and-place robot', bn: 'ডেল্টা প্যাকিং রোবট',      pr: '৳৪২০ / ঘণ্টা' },
-    printer: { en: 'Enclosed 3D printer',        bn: 'থ্রিডি প্রিন্টার',        pr: '৳৩০০ / ঘণ্টা' },
-    laser:   { en: 'Gantry laser cutter',        bn: 'লেজার কাটার',            pr: '৳৩৫০ / ঘণ্টা' },
-    cnc:     { en: '5-axis CNC mill',            bn: '৫-অ্যাক্সিস সিএনসি',      pr: '৳৮০০ / ঘণ্টা' },
-    agv:     { en: 'Autonomous delivery bot',    bn: 'অটোনোমাস ডেলিভারি বট',   pr: '৳২৫০ / ঘণ্টা' }
+    factory: { en: 'Smart factory', bn: 'আধুনিক স্মার্ট কারখানা', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    robot:   { en: '6-axis robot arm', bn: '৬-অ্যাক্সিস রোবোটিক আর্ম', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    delta:   { en: 'Delta pick-and-place robot', bn: 'ডেল্টা প্যাকিং রোবট', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    printer: { en: 'Enclosed 3D printer', bn: 'থ্রিডি প্রিন্টার', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    laser:   { en: 'Gantry laser cutter', bn: 'লেজার কাটার', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    cnc:     { en: '5-axis CNC mill', bn: '৫-অ্যাক্সিস সিএনসি', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
+    agv:     { en: 'Autonomous delivery bot', bn: 'অটোনোমাস ডেলিভারি বট', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' }
   };
 
   /* ---------- DOM ---------- */
@@ -54,7 +58,10 @@
   if (CONFIG.showLabel) wrap.appendChild(label);
 
   var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.maxPixelRatio));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.toneMapping = T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   renderer.domElement.style.cssText = 'display:block;width:100%;height:100%;';
@@ -62,9 +69,9 @@
 
   var scene = new T.Scene();
   var cam = new T.PerspectiveCamera(34, 1, 0.1, 100);
-  var hemi = new T.HemisphereLight(0xffffff, 0xd9c9b8, 0.9); scene.add(hemi);
+  var hemi = new T.HemisphereLight(0xffffff, 0xd9c9b8, 0.7); scene.add(hemi);
   var dl = new T.DirectionalLight(0xffffff, 0.85); dl.position.set(4, 8, 5); dl.castShadow = true;
-  dl.shadow.mapSize.set(1024, 1024);
+  dl.shadow.mapSize.set(2048, 2048);
   var sc = dl.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; sc.near = 1; sc.far = 24;
   scene.add(dl);
   var rim = new T.DirectionalLight(0xffd9c9, 0.4); rim.position.set(-5, 3, -4); scene.add(rim);
@@ -91,7 +98,7 @@
     m.position.copy(a).addScaledVector(d, .5); m.scale.set(1, l, 1); m.quaternion.setFromUnitVectors(UP, d.normalize());
   }
 
-  /* ---------- the 6 machines ---------- */
+  /* ---------- the machines ---------- */
   function robot() {
     var g = new T.Group();
     cy(1, 1.1, .25, mat.char, g, 0, .125, 0, 48);
@@ -191,7 +198,48 @@
     return { g: g, up: function (t) {
       var a = t * .7; bot.position.set(Math.cos(a) * 1.7, 0, -Math.sin(a) * 1.7); bot.rotation.y = a + Math.PI / 2; spn.rotation.y = t * 8; } };
   }
-  var BUILD = { robot: robot, delta: delta, printer: printer, laser: laser, cnc: cnc, agv: agv };
+
+  function factory() {
+    var g = new T.Group(), f = new T.Group(); f.scale.setScalar(0.85); g.add(f);
+    var slabM = M(0xE3DAD0, .9, 0);
+    var winDark = M(0x2E3A44, .2, .6, { emissive: 0x1b2a35, emissiveIntensity: .2 });
+    var winWarm = M(0xFFE2D4, .3, 0, { emissive: 0xFFB08F, emissiveIntensity: .6 });
+    var solar = M(0x2B3A55, .3, .6);
+    bx(5.8, .18, 4, slabM, f, 0, .09, 0);
+    bx(3.6, 1.5, 2.2, mat.cream, f, -.5, .93, -.3);
+    var tooth = new T.Shape(); tooth.moveTo(0, 0); tooth.lineTo(1.2, 0); tooth.lineTo(0, .65); tooth.lineTo(0, 0);
+    for (var i = 0; i < 3; i++) {
+      var tg = new T.ExtrudeGeometry(tooth, { depth: 2.2, bevelEnabled: false }); tg.translate(0, 0, -1.1);
+      put(new T.Mesh(tg, mat.terra), f, -2.3 + i * 1.2, 1.68, -.3);
+      bx(.05, .5, 2, winWarm, f, -2.3 + i * 1.2 - .03, 1.98, -.3);
+    }
+    [-1.9, -1.2, -.5].forEach(function (x) { bx(.55, .65, .05, winDark, f, x, .95, .83); });
+    bx(1.1, 1.1, .06, mat.terraL, f, .7, .73, .83);
+    bx(1.5, .2, .05, mat.terra, f, -1.2, 1.45, .83); bx(1.4, .06, .06, mat.glow, f, -1.2, 1.45, .86);
+    bx(1.2, 2.6, 1.6, mat.terra, f, 2.2, 1.48, -.6);
+    for (var k = 0; k < 4; k++) bx(1.24, .14, 1.3, mat.cream, f, 2.2, .8 + k * .55, -.6);
+    var p1 = bx(.5, .04, .8, solar, f, 2.0, 2.9, -.6); p1.rotation.x = -.4;
+    var p2 = bx(.5, .04, .8, solar, f, 2.5, 2.9, -.6); p2.rotation.x = -.4;
+    [-1.9, -1.4].forEach(function (x) { cy(.16, .2, 1.5, mat.char, f, x, 2.3, -1, 24); cy(.205, .205, .18, mat.terra, f, x, 2.85, -1, 24); });
+    var puffs = [];
+    for (var n = 0; n < 8; n++) {
+      var pm = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .5, depthWrite: false });
+      var pu = new T.Mesh(new T.SphereGeometry(.5, 16, 12), pm); f.add(pu); puffs.push(pu);
+    }
+    bx(5.2, .14, .5, mat.char, f, 0, .25, 1.5); bx(5.2, .04, .06, mat.terraD, f, 0, .34, 1.27); bx(5.2, .04, .06, mat.terraD, f, 0, .34, 1.73);
+    var boxes = [0, 1, 2, 3, 4].map(function () { var b = new T.Group(); bx(.34, .3, .34, mat.cream, b, 0, 0, 0); bx(.36, .07, .36, mat.terra, b, 0, .05, 0); f.add(b); return b; });
+    [[-2.6, 1.7], [-2.6, -1.5], [2.6, 1.6]].forEach(function (q) { cy(0, .25, .6, mat.terraL, f, q[0], .48, q[1], 16); });
+    return { g: g, up: function (t) {
+      puffs.forEach(function (m, k) {
+        var p = ((t * .18 + k / 8) % 1);
+        m.position.set(-1.65 + (k % 2 ? -.25 : .25) + p * .6, 3.1 + p * 1.6, -1 + p * .3);
+        m.scale.setScalar(.2 + p * .55); m.material.opacity = .55 * (1 - p);
+      });
+      boxes.forEach(function (b, k) { b.position.set(((t * .35 + k * 1.04) % 5.2) - 2.6, .5, 1.5); });
+    } };
+  }
+
+  var BUILD = { factory: factory, robot: robot, delta: delta, printer: printer, laser: laser, cnc: cnc, agv: agv };
 
   /* ---------- section mapping ---------- */
   var items = [];
@@ -199,7 +247,14 @@
     var el = document.querySelector(s.selector);
     if (el && BUILD[s.machine]) items.push({ el: el, machine: s.machine });
   });
-  var hideEls = CONFIG.hideSelectors.map(function (s) { return document.querySelector(s); }).filter(Boolean);
+  var hideEls = [];
+  function refreshHide() {
+    hideEls = [];
+    CONFIG.hideSelectors.forEach(function (sel) {
+      try { document.querySelectorAll(sel).forEach(function (el) { if (hideEls.indexOf(el) < 0 && !wrap.contains(el)) hideEls.push(el); }); } catch (e) {}
+    });
+  }
+  refreshHide(); window.addEventListener('load', refreshHide); setInterval(refreshHide, 3000);
   var useAuto = items.length === 0 && CONFIG.autoSplit;
 
   function wantedMachine() {
@@ -217,8 +272,9 @@
     return best;
   }
   function shouldHide() {
-    var mid = innerHeight * 0.5;
-    return hideEls.some(function (el) { var r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    var w = wrap.getBoundingClientRect();
+    var top = w.top + w.height * 0.12 - CONFIG.hideMargin, bottom = w.bottom - w.height * 0.12 + CONFIG.hideMargin;
+    return hideEls.some(function (el) { var r = el.getBoundingClientRect(); return r.top < bottom && r.bottom > top; });
   }
 
   /* ---------- state ---------- */
@@ -249,8 +305,8 @@
   function resize() {
     var w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    var s = Math.max(1, 1.2 / cam.aspect);
-    cam.position.set(6 * s, 4.4 * s, 7 * s); cam.lookAt(0, 1.5, 0);
+    var s = Math.max(0.75, 0.98 / cam.aspect) / CONFIG.zoom;
+    cam.position.set(6 * s, 4.2 * s, 7 * s); cam.lookAt(0, 1.45, 0);
   }
 
   var enabled = true;
