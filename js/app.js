@@ -126,37 +126,35 @@ function stat(label,value){return n("div",{class:"stat-card"},[n("strong",{text:
 
 async function factoriesPage(root) {
   const factories=await allApproved();
-  root.append(pageHead("DISCOVER",tr("কারখানা ও মেশিন খুঁজুন","Find factories & machines"),tr("নাম, এলাকা, মেশিনের ধরন, মূল্য ও availability দিয়ে sample listing filter করুন।","Filter sample listings by name, location, machine type, price and availability.")));
-  const search=input("q","search",{placeholder:tr("কারখানার নাম লিখুন","Search factory name")});
-  const area=select("area",[["all",tr("সব এলাকা","All locations")],["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],"all");
-  const category=select("category",[["all",tr("সব মেশিন","All machine types")],["sewing","Sewing"],["printing","Printing"],["packaging","Packaging"],["CNC","CNC"],["embroidery","Embroidery"],["laser","Laser"]],"all");
+  const params=new URLSearchParams(location.hash.split("?")[1]||"");
+  root.append(pageHead("DISCOVER",tr("কারখানা ও মেশিন খুঁজুন","Find factories & machines"),tr("এলাকা, মেশিনের ধরন ও ভাড়ার সময় দিয়ে নমুনা তালিকা filter করুন।","Filter sample listings by location, machine type and rental duration.")));
+  const search=input("q","search",{placeholder:tr("কারখানার নাম লিখুন","Search factory name"),value:params.get("q")||""});
+  const area=select("area",[["all",tr("সব এলাকা","All locations")],["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],params.get("area")||"all");
+  const category=select("category",[["all",tr("সব মেশিন","All machine types")],["sewing", "Sewing"],["printing","Printing"],["packaging","Packaging"],["CNC","CNC"],["embroidery","Embroidery"],["laser","Laser"],["Leather","Leather"]],params.get("machine")||"all");
+  const duration=select("duration",[["2","2 "+tr("ঘণ্টা","hours")],["4","4 "+tr("ঘণ্টা","hours")],["8","8 "+tr("ঘণ্টা","hours")],["24","1 "+tr("দিন","day")]],params.get("duration")==="day"?"24":params.get("duration")||"4");
   const priceUnit=select("priceUnit",[["hourly",tr("ঘণ্টাপ্রতি","Hourly")],["daily",tr("দৈনিক","Daily")]],"hourly");
   const maxPrice=select("maxPrice",[["all",tr("যেকোনো মূল্য","Any price")],["300","৳300"],["500","৳500"],["700","৳700"],["1000","৳1,000"],["2000","৳2,000"],["3000","৳3,000"],["5000","৳5,000"]],"all");
-  const availability=select("availability",[["available",tr("শুধু available","Available only")],["all",tr("সব listing","All listings")]],"available");
   const form=n("form",{class:"filter-panel"},[
-    field(tr("কারখানার নাম","Factory name"),search),
-    field(tr("এলাকা","Location"),area),
-    field(tr("মেশিনের ধরন","Machine category"),category),
-    field(tr("মূল্যের ধরন","Price unit"),priceUnit),
-    field(tr("সর্বোচ্চ মূল্য","Maximum price"),maxPrice),
-    field(tr("Availability","Availability"),availability),
+    field(tr("কারখানার নাম","Factory name"),search),field(tr("এলাকা","Location"),area),
+    field(tr("মেশিনের ধরন","Machine category"),category),field(tr("ভাড়ার সময়","Rental duration"),duration),
+    field(tr("মূল্যের ধরন","Price unit"),priceUnit),field(tr("সর্বোচ্চ মূল্য","Maximum price"),maxPrice),
     n("div",{class:"filter-actions"},[
-      n("button",{type:"submit",class:"btn btn-primary",text:tr("ফিল্টার করুন","Apply filters")}),
+      n("button",{type:"submit",class:"btn btn-primary",text:tr("মেশিন খুঁজুন ↗","Search machines ↗")}),
       n("button",{type:"reset",class:"btn btn-outline",text:tr("সব মুছুন","Clear all")})
     ])
   ]);
-  const result=n("div",{class:"factory-card-grid"});
-  const count=n("p",{class:"result-count"});
+  const result=n("div",{class:"factory-card-grid"}),count=n("p",{class:"result-count"});
   const draw=()=>{
-    const q=search.value.trim().toLowerCase();
+    const q=search.value.trim().toLowerCase(),neededHours=Number(duration.value);
     const rows=factories.filter(factory=>{
       const machines=factory.machines||[];
       const nameMatch=!q||factory.name.toLowerCase().includes(q);
       const areaMatch=area.value==="all"||factory.area===area.value;
       const machineMatch=machines.some(m=>
         (category.value==="all"||m.type.toLowerCase().includes(category.value.toLowerCase())) &&
+        (Number(m.minHours||1)<=neededHours) &&
         (maxPrice.value==="all"||Number(priceUnit.value==="daily"?(m.dailyRate||m.hourlyRate*7):m.hourlyRate)<=Number(maxPrice.value)) &&
-        (availability.value==="all"||m.active!==false)
+        m.active!==false
       );
       return nameMatch&&areaMatch&&machineMatch;
     });
@@ -166,7 +164,7 @@ async function factoriesPage(root) {
   };
   form.addEventListener("submit",event=>{event.preventDefault();draw();});
   form.addEventListener("reset",()=>setTimeout(draw,0));
-  [area,category,priceUnit,maxPrice,availability].forEach(control=>control.addEventListener("change",draw));
+  [area,category,duration,priceUnit,maxPrice].forEach(control=>control.addEventListener("change",draw));
   search.addEventListener("input",draw);
   root.append(form,count,result);draw();
 }
@@ -199,6 +197,7 @@ async function machineDetail(root,params) {
   }
   root.append(pageHead("MACHINE DETAIL",machine.name||machine.type,factory.name+" · "+(factory.area||"Bangladesh")));
   root.append(factoryImg(machine.image||factory.coverPhoto,machine.name||machine.type,{eager:true,type:machine.type}));
+  if((factory.photos||[]).length>1)root.append(n("div",{class:"machine-photo-gallery"},factory.photos.slice(1).map((photo,index)=>factoryImg(photo,factory.name+" · "+tr("অতিরিক্ত ছবি ","Additional photo ")+(index+1),{type:machine.type}))));
   root.append(n("section",{class:"content-card machine-detail-panel"},[
     n("div",{class:"detail-meta"},[statusLabel("approved"),n("span",{text:factory.address||factory.area}),n("span",{text:machine.model||machine.type})]),
     n("h2",{text:tr("মেশিনের specification","Machine specifications")}),
@@ -217,20 +216,18 @@ async function machineDetail(root,params) {
 
 function localDateValue(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");return `${y}-${m}-${d}`;}
 async function bookingPage(root,params) {
-  const user=await api.auth.getSession();
-  if(!user||user.role!=="buyer"){toast(tr("বুকিং করতে Buyer demo role বেছে নিন।","Select the buyer demo role before booking."),"error");navigate("/login");return;}
   const factory=await api.factories.get(params.factoryId);
   const machine=(factory?.machines||[]).find(item=>item.id===params.machineId);
-  if(!factory||factory.status!=="approved"||!machine||machine.active===false){
-    root.append(emptyState(tr("মেশিন বুকিংয়ের জন্য উপলভ্য নয়","Machine is not available for booking"),tr("Approved factory-এর available machine বেছে নিন।","Choose an available machine from an approved factory."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;
+  if(!factory||!machine||machine.active===false){
+    root.append(emptyState(tr("মেশিন বুকিংয়ের জন্য উপলভ্য নয়","Machine is not available for booking"),tr("নমুনা তালিকা থেকে একটি available machine বেছে নিন।","Choose an available machine from the sample catalogue."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;
   }
   const today=localDateValue();
   const startDate=input("date","date",{required:"",min:today,value:today});
-  const productDetails=n("textarea",{name:"productDetails",rows:"3",required:"",placeholder:tr("যে পণ্য তৈরি করবেন, পরিমাণ ও বিশেষ চাহিদা লিখুন","Describe the product, quantity, and production requirements")});
   const startTime=select("time",[["09:00","09:00"],["10:00","10:00"],["13:00","13:00"],["14:00","14:00"],["16:00","16:00"]],"09:00");
   const unit=select("unit",[["hourly",tr("ঘণ্টাভিত্তিক","Hourly")],["daily",tr("দিনভিত্তিক","Daily")]],"hourly");
   const duration=select("duration",[["2","2"],["4","4"],["6","6"],["8","8"]],"4");
   const durationLabel=n("span",{text:tr("ঘণ্টা","hours")});
+  const productDetails=n("textarea",{name:"productDetails",rows:"3",required:"",maxlength:"500",placeholder:tr("পণ্য, পরিমাণ ও project note লিখুন","Add your product, quantity and project note")});
   const total=n("strong",{class:"estimate-total",text:money(machine.hourlyRate*4)});
   const breakdown=n("div",{class:"price-breakdown"},[
     n("div",{},[n("span",{text:tr("মেশিন ভাড়া","Machine rental")}),n("strong",{text:money(machine.hourlyRate)+" × 4h"})]),
@@ -262,84 +259,76 @@ async function bookingPage(root,params) {
     field(tr("শুরুর সময়","Start time"),startTime),
     field(tr("ভাড়ার ধরন","Rental unit"),unit),
     field(tr("সময়কাল","Duration"),n("div",{class:"duration-control"},[duration,durationLabel])),
-    field(tr("পণ্যের বিবরণ ও পরিমাণ","Product details & quantity"),productDetails,tr("ডেমো তথ্য শুধু browser memory-তে থাকবে।","Demo details stay in browser memory only.")),
+    field(tr("পণ্যের বিবরণ ও project note","Product details & project note"),productDetails),
     n("aside",{class:"price-card"},[
       n("span",{class:"eyebrow",text:"PRICE ESTIMATE · DEMO"}),
       breakdown,
-      n("small",{text:tr("দৈনিক ও ঘণ্টাভিত্তিক rate আলাদা; operator fee একবার যোগ হয়।","Hourly and daily rates are distinct; operator fee is added once per booking.")})
+      n("small",{text:tr("সব মূল্য synthetic sample; কোনো real payment হবে না।","All rates are synthetic samples; no real payment is taken.")})
     ]),
-    n("button",{type:"submit",class:"btn btn-primary",text:tr("ডেমো বুকিং রিভিউ করুন ↗","Review demo booking ↗")})
+    n("button",{type:"submit",class:"btn btn-primary",text:tr("বুকিং রিভিউ করুন ↗","Review booking ↗")}),
+    link(tr("← মেশিনের বিবরণে ফিরুন","← Back to machine details"),"/machine/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"text-link")
   ]);
-  form.addEventListener("submit",async event=>{
+  form.addEventListener("submit",event=>{
     event.preventDefault();
     if(!form.reportValidity())return;
     if(startDate.value<today){toast(tr("অতীতের তারিখ বেছে নেওয়া যাবে না।","Rental date cannot be in the past."),"error");return;}
-    const startAt=startDate.value+"T"+startTime.value+":00",estimate=updateEstimate();
+    const estimate=updateEstimate(),startAt=startDate.value+"T"+startTime.value+":00";
     const end=new Date(startAt);end.setHours(end.getHours()+estimate.hours);
-    const localEnd=localDateValue(end)+"T"+String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
     pendingBookingDraft={
-      factoryId:factory.id,machineId:machine.id,ownerId:factory.ownerId,buyerId:user.id,
-      buyerName:user.name||"Demo Entrepreneur",buyerEmail:user.email||"buyer@demo.com",buyerPhone:user.phone||"",
-      factoryName:factory.name,machineName:machine.name||machine.type,productDetails:productDetails.value.trim(),startAt,endAt:localEnd,
+      factoryId:factory.id,machineId:machine.id,factoryName:factory.name,machineName:machine.name||machine.type,
+      productDetails:productDetails.value.trim(),startAt,endAt:localDateValue(end)+"T"+String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0"),
       durationHours:estimate.hours,durationCount:estimate.amount,durationUnit:unit.value,
-      hourlyRate:Number(machine.hourlyRate),dailyRate:Number(machine.dailyRate||machine.hourlyRate*7),
-      appliedRate:estimate.rate,rateUnit:unit.value,operatorFee:estimate.operator,
-      estimatedTotal:estimate.total,demo:true
+      appliedRate:estimate.rate,rateUnit:unit.value,operatorFee:estimate.operator,estimatedTotal:estimate.total,
+      demo:true
     };
     navigate("/review-booking");
   });
-  root.append(pageHead("BOOK A MACHINE",tr("ভাড়ার তথ্য দিন","Rental details"),factory.name+" · "+(machine.name||machine.type)),demoNote(),form);
+  root.append(pageHead("BOOK A MACHINE",tr("ভাড়ার তথ্য দিন","Rental details"),factory.name+" · "+(machine.name||machine.type)),demoNote(tr("Prototype preview, no real data is saved.","Prototype preview, no real data is saved.")),form);
   updateEstimate();
 }
 let pendingBookingDraft=null;
+let completedBooking=null;
 async function reviewBookingPage(root) {
   const draft=pendingBookingDraft;
   if(!draft){root.append(emptyState(tr("Review তথ্য নেই","No booking review found"),tr("আগে একটি machine ও rental slot বেছে নিন।","Choose a machine and rental slot first."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;}
   root.append(n("section",{class:"confirmation-panel"},[
     n("span",{class:"eyebrow",text:"FINAL REVIEW · DEMO ONLY"}),
     n("h1",{text:tr("বুকিং তথ্য যাচাই করুন","Review your booking")}),
-    n("p",{text:tr("Submit করলে শুধু এই browser-এর memory-তে একটি sample booking তৈরি হবে।","Submitting creates a sample booking in this browser's memory only.")}),
+    n("p",{text:tr("এটি শুধু সাময়িক screen state; কোনো তথ্য server বা persistent storage-এ পাঠানো হয় না।","This is temporary screen state only; nothing is sent to a server or persistent storage.")}),
     n("div",{class:"booking-summary-grid"},[
-      summary(tr("কারখানা","Factory"),draft.factoryName),
-      summary(tr("মেশিন","Machine"),draft.machineName),
-      summary(tr("পণ্যের বিবরণ","Product details"),draft.productDetails||tr("দেওয়া হয়নি","Not provided")),
-      summary(tr("শুরু","Starts"),draft.startAt),
-      summary(tr("শেষ","Ends"),draft.endAt),
-      summary(tr("সময়কাল","Duration"),draft.durationCount+" "+(draft.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
+      summary(tr("কারখানা","Factory"),draft.factoryName),summary(tr("মেশিন","Machine"),draft.machineName),
+      summary(tr("পণ্যের বিবরণ","Product details"),draft.productDetails),summary(tr("শুরু","Starts"),draft.startAt),
+      summary(tr("শেষ","Ends"),draft.endAt),summary(tr("সময়কাল","Duration"),draft.durationCount+" "+(draft.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
       summary(tr("প্রযোজ্য rate","Applied rate"),money(draft.appliedRate)+" / "+(draft.rateUnit==="daily"?tr("দিন","day"):tr("ঘণ্টা","hour"))),
-      summary(tr("অপারেটর ফি (একবার)","Operator fee (one-time)"),money(draft.operatorFee)),
-      summary(tr("আনুমানিক মোট","Estimated total"),money(draft.estimatedTotal))
+      summary(tr("অপারেটর ফি","Operator fee"),money(draft.operatorFee)),summary(tr("আনুমানিক মোট","Estimated total"),money(draft.estimatedTotal))
     ]),
-    btn(tr("ডেমো বুকিং সাবমিট করুন","Submit demo booking"),async()=>{
-      try { const booking=await api.bookings.create(draft);pendingBookingDraft=null;navigate("/confirmation/"+encodeURIComponent(booking.id)); }
-      catch(error){toast(error.message,"error");}
+    btn(tr("ডেমো বুকিং নিশ্চিত করুন","Confirm demo booking"),()=>{
+      completedBooking={...pendingBookingDraft,reference:"SS-PREVIEW-01",status:"Preview only"};
+      pendingBookingDraft=null;navigate("/confirmation/demo");
     },"btn btn-primary"),
-    link(tr("তথ্য পরিবর্তন করুন","Edit rental details"),"/book/"+encodeURIComponent(draft.factoryId)+"/"+encodeURIComponent(draft.machineId),"text-link")
+    link(tr("তথ্য পরিবর্তন করুন","Edit details"),"/book/"+encodeURIComponent(draft.factoryId)+"/"+encodeURIComponent(draft.machineId),"text-link"),
+    link(tr("← Search-এ ফিরুন","← Back to search"),"/factories","text-link")
   ]));
 }
-async function confirmationPage(root,params) {
-  const booking=await api.bookings.get(params.id);
-  if(!booking){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}
+async function confirmationPage(root) {
+  const booking=completedBooking;
+  if(!booking){root.append(emptyState(tr("এই confirmation শুধু বর্তমান demo flow-তে দেখা যায়","This confirmation is available only in the current demo flow"),tr("Demo refresh করলে temporary state reset হয়।","Refreshing the demo resets temporary state."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;}
   root.append(n("section",{class:"confirmation-panel"},[
-    n("span",{class:"confirmation-icon",text:"✓"}),
-    n("span",{class:"eyebrow",text:"DEMO BOOKING CONFIRMED"}),
-    n("h1",{text:tr("ডেমো বুকিং তৈরি হয়েছে","Demo booking created")}),
-    n("p",{text:tr("এটি শুধু frontend simulation। কোনো factory owner-কে request পাঠানো হয়নি।","This is a frontend simulation. No request was sent to a factory owner.")}),
-    n("div",{class:"booking-reference"},[n("small",{text:"DEMO REFERENCE"}),n("strong",{text:booking.reference})]),
+    n("span",{class:"confirmation-icon",text:"✓"}),n("span",{class:"eyebrow",text:"PROTOTYPE PREVIEW"}),
+    n("h1",{text:tr("ডেমো বুকিং নিশ্চিত হয়েছে","Demo booking confirmed")}),
+    n("p",{text:tr("এটি frontend-only preview। কোনো request পাঠানো, payment নেওয়া বা data save করা হয়নি।","Frontend-only preview. No request was sent, no payment was taken and no data was saved.")}),
+    n("div",{class:"booking-reference"},[n("small",{text:"PREVIEW REFERENCE"}),n("strong",{text:booking.reference})]),
     n("div",{class:"booking-summary-grid"},[
-      summary(tr("কারখানা","Factory"),booking.factoryName),
-      summary(tr("মেশিন","Machine"),booking.machineName),
-      summary(tr("পণ্যের বিবরণ","Product details"),booking.productDetails||tr("দেওয়া হয়নি","Not provided")),
-      summary(tr("সময়কাল","Duration"),(booking.durationCount||booking.durationHours)+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
-      summary(tr("শুরু","Starts"),new Date(booking.startAt).toLocaleString()),
-      summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
-      summary(tr("স্ট্যাটাস","Status"),"Pending · Demo")
+      summary(tr("কারখানা","Factory"),booking.factoryName),summary(tr("মেশিন","Machine"),booking.machineName),
+      summary(tr("পণ্যের বিবরণ","Product details"),booking.productDetails),summary(tr("সময়কাল","Duration"),booking.durationCount+" "+(booking.durationUnit==="daily"?tr("দিন","days"):tr("ঘণ্টা","hours"))),
+      summary(tr("শুরু","Starts"),new Date(booking.startAt).toLocaleString()),summary(tr("আনুমানিক মূল্য","Estimated price"),money(booking.estimatedTotal)),
+      summary(tr("স্ট্যাটাস","Status"),tr("শুধু Preview","Preview only"))
     ]),
-    link(tr("ড্যাশবোর্ডে ফিরুন","Return to dashboard"),"/dashboard","btn btn-primary"),
-    link(tr("বুকিং তালিকা দেখুন","View bookings"),"/bookings","text-link")
+    link(tr("আবার মেশিন খুঁজুন","Find another machine"),"/factories","btn btn-primary"),
+    link(tr("কারখানা মালিক হিসেবে listing দিন","List a machine as an owner"),"/owner-listing","text-link")
   ]));
 }
-function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
+function summary(label,value)function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
 
 async function ownerDashboard(root,user) {
   const [factoryRows,allBookings]=await Promise.all([api.factories.list({ownerId:user.id}),api.bookings.listAll()]);
@@ -430,6 +419,44 @@ async function editMachinePage(root,params,user) {
   const form=n("form",{class:"owner-form"},[field(tr("মেশিনের নাম","Machine name"),name),field(tr("ক্যাটাগরি","Category"),type),field(tr("Specifications","Specifications"),specs),n("div",{class:"form-grid-two"},[field(tr("Hourly rate (৳)","Hourly rate (BDT)"),hourly),field(tr("Daily rate (৳)","Daily rate (BDT)"),daily)]),field(tr("Operator fee (৳)","Operator fee (BDT)"),operator),field(tr("Availability","Availability"),availability),demoNote(),n("button",{type:"submit",class:"btn btn-primary",text:tr("মেশিন আপডেট করুন","Update machine")})]);
   form.addEventListener("submit",async event=>{event.preventDefault();if(!form.reportValidity())return;await api.machines.update(machine.id,{name:name.value.trim(),type:type.value,typeBn:type.options[type.selectedIndex].text,specs:specs.value.trim(),hourlyRate:Number(hourly.value),dailyRate:Number(daily.value),operatorFee:Number(operator.value),active:availability.value==="yes"});toast(tr("মেশিন demo তথ্য আপডেট হয়েছে।","Demo machine updated."),"success");navigate("/factory/"+factory.id);});
   root.append(pageHead("OWNER · EDIT MACHINE",tr("মেশিন সম্পাদনা","Edit machine"),factory.name),form);
+}
+function ownerListingPage(root) {
+  const factoryName=input("factoryName","text",{required:"",maxlength:"80",placeholder:"Mirpur Creative Works"});
+  const area=select("area",[["Mirpur","Mirpur"],["Gazipur","Gazipur"],["Narayanganj","Narayanganj"]],"Mirpur");
+  const machineName=input("machineName","text",{required:"",placeholder:"Industrial Sewing Machine"});
+  const category=select("category",[["Industrial Sewing Machine","Sewing"],["Digital Printing Machine","Printing"],["Packaging Machine","Packaging"],["CNC Cutting Machine","CNC"],["Embroidery Machine","Embroidery"],["Laser Engraver","Laser"]],"Industrial Sewing Machine");
+  const specs=n("textarea",{name:"specs",required:"",maxlength:"400",placeholder:tr("মেশিনের ক্ষমতা, মডেল ও condition","Machine capacity, model and condition")});
+  const hourly=input("hourly","number",{required:"",min:"1",value:"250"});
+  const daily=input("daily","number",{required:"",min:"1",value:"1500"});
+  const form=n("form",{class:"owner-form"},[
+    n("h2",{text:tr("কারখানার তথ্য","Factory details")}),
+    field(tr("কারখানার নাম","Factory name"),factoryName),field(tr("এলাকা","Location"),area),
+    n("hr"),n("h2",{text:tr("মেশিনের তথ্য","Machine details")}),
+    field(tr("মেশিনের নাম","Machine name"),machineName),field(tr("ক্যাটাগরি","Category"),category),
+    field(tr("Specifications","Specifications"),specs),
+    n("div",{class:"form-grid-two"},[field(tr("ঘণ্টাপ্রতি মূল্য (৳)","Hourly rate (BDT)"),hourly),field(tr("দৈনিক মূল্য (৳)","Daily rate (BDT)"),daily)]),
+    demoNote(tr("Prototype preview, no real data is saved. ফর্মের তথ্য কোথাও পাঠানো বা সংরক্ষণ করা হয় না।","Prototype preview, no real data is saved. Form values are not sent or stored.")),
+    n("button",{type:"submit",class:"btn btn-primary",text:tr("কারখানা যুক্ত করুন ↗","List your machine ↗")})
+  ]);
+  form.addEventListener("submit",event=>{
+    event.preventDefault();if(!form.reportValidity())return;
+    const success=n("section",{class:"confirmation-panel owner-success"},[
+      n("span",{class:"confirmation-icon",text:"✓"}),
+      n("span",{class:"eyebrow",text:"OWNER LISTING · PREVIEW ONLY"}),
+      n("h1",{text:tr("Listing preview তৈরি হয়েছে","Listing preview created")}),
+      n("p",{text:tr("ধন্যবাদ। এটি শুধু একটি visual success state—আপনার তথ্য কোথাও পাঠানো বা সংরক্ষণ করা হয়নি।","Thanks. This is a visual success state only—your details were not sent or saved anywhere.")}),
+      summary(tr("কারখানা","Factory"),factoryName.value.trim()),
+      summary(tr("এলাকা","Location"),area.value),
+      summary(tr("মেশিন","Machine"),machineName.value.trim()),
+      summary(tr("ক্যাটাগরি","Category"),category.value),
+      summary(tr("ঘণ্টাপ্রতি মূল্য","Hourly rate"),money(hourly.value)),
+      summary(tr("দৈনিক মূল্য","Daily rate"),money(daily.value)),
+      link(tr("আবার listing দিন","Create another preview"),"/owner-listing","btn btn-primary"),
+      link(tr("মেশিন খুঁজুন","Find machines"),"/factories","text-link")
+    ]);
+    form.replaceWith(success);
+  });
+  root.append(pageHead("FACTORY OWNER · STATIC PREVIEW",tr("কারখানা ও মেশিন তালিকাভুক্ত করুন","List your factory and machine"),tr("একটি ছোট owner-side form পূরণ করে preview দেখুন।","Complete a short owner-side form and preview the result.")),demoNote(tr("Prototype preview, no real data is saved.","Prototype preview, no real data is saved.")),form);
 }
 async function postFactoryPage(root,user) {
   const factoryName=input("factoryName","text",{required:"",maxlength:"80",placeholder:"Mirpur Creative Works"});
@@ -622,11 +649,12 @@ safeRoute("/",home);
 safeRoute("/login",root=>renderLogin(root));
 safeRoute("/signup",root=>renderSignup(root));
 safeRoute("/factories",factoriesPage);
+safeRoute("/owner-listing",ownerListingPage);
 safeRoute("/factory/:id",factoryDetail);
 safeRoute("/machine/:factoryId/:machineId",machineDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
 safeRoute("/review-booking",reviewBookingPage);
-safeRoute("/confirmation/:id",async(root,params)=>{const user=await requireUser();if(user){const booking=await api.bookings.get(params.id);if(!booking||booking.buyerId!==user.id){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}await confirmationPage(root,params);}});
+safeRoute("/confirmation/:id",confirmationPage);
 safeRoute("/edit-factory/:id",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editFactoryPage(root,params,user);}});
 safeRoute("/edit-machine/:factoryId/:machineId",async(root,params)=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await editMachinePage(root,params,user);}});
 safeRoute("/post-factory",async root=>{const user=await requireUser();if(user){if(user.role!=="owner"){toast(tr("Owner demo role বেছে নিন।","Select the owner demo role first."),"error");navigate("/login");return;}await postFactoryPage(root,user);}});
