@@ -57,7 +57,7 @@
   <path d="M85 250 220 316 220 331 85 264Z" fill="#BDB6AE" class="edge"/>
   <path d="M220 316 400 229 400 244 220 331Z" fill="#8F8881" class="edge"/>
   <path d="M105 249 265 173 378 227 218 303Z" fill="#F4F1EC" class="fine"/>
-  <text x="0" y="0" transform="matrix(.91,-.42,0,1,137,250)" class="ui" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".45" text-anchor="start">LANGUAGE BRIDGE</text>
+  <text x="0" y="0" transform="matrix(.91,-.42,0,1,137,258)" class="ui" font-family="Arial,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".25" text-anchor="start" textLength="100" lengthAdjust="spacingAndGlyphs">LANGUAGE BRIDGE</text>
   <path d="M130 249 205 214" stroke="#D97757" stroke-width="5" stroke-linecap="round"/>
   <path d="M130 266 185 240 M205 229 248 209" stroke="#AAA49D" stroke-width="4" stroke-linecap="round"/>
   <rect x="270" y="210" width="38" height="22" rx="5" fill="#D97757" transform="rotate(25 270 210)"/>
@@ -72,7 +72,7 @@
   <path d="M844 195 1017 112 1115 159 942 242Z" fill="url(#screen)" class="edge"/>
   <path d="M844 195 942 242 942 255 844 208Z" fill="#BDB6AE" class="edge"/>
   <path d="M942 242 1115 159 1115 172 942 255Z" fill="#8F8881" class="edge"/>
-  <text x="0" y="0" transform="matrix(.91,-.42,0,1,870,200)" class="ui" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing=".45" text-anchor="start">LIVE PRODUCTION</text>
+  <text x="0" y="0" transform="matrix(.91,-.42,0,1,870,198)" class="ui" font-family="Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing=".3" text-anchor="start" textLength="95" lengthAdjust="spacingAndGlyphs">LIVE PRODUCTION</text>
   <path d="M884 207 920 190 955 207 919 224Z" fill="#D97757"/>
   <path d="M967 205 1032 174" stroke="#AAA49D" stroke-width="4" stroke-linecap="round"/>
   <path d="M967 219 1080 165" stroke="#AAA49D" stroke-width="4" stroke-linecap="round"/>
@@ -209,7 +209,7 @@
   <path d="M108 530 253 460 380 522 235 592Z" fill="url(#screen)" class="fine"/>
   <path d="M126 527 253 466 360 518 234 580Z" fill="#252321" class="fine"/>
   <path d="M145 523 253 472 339 514 233 566Z" fill="#F4F1EC" class="hair"/>
-  <text x="0" y="0" transform="matrix(.91,-.42,0,1,155,540)" class="ui" font-family="Arial,sans-serif" font-size="8" font-weight="600" letter-spacing=".4" text-anchor="start">FACTORY CONTROL</text>
+  <text x="0" y="0" transform="matrix(.91,-.42,0,1,187,537)" class="ui" font-family="Arial,sans-serif" font-size="7.3" font-weight="700" letter-spacing=".2" text-anchor="start" textLength="72" lengthAdjust="spacingAndGlyphs">FACTORY CONTROL</text>
   <path d="M160 523 210 499 M160 535 194 519" stroke="#AAA49D" stroke-width="3" stroke-linecap="round"/>
   <path d="M230 527 263 511 296 527 263 544Z" fill="#D97757"/>
   <path d="M307 511 333 499" stroke="#D97757" stroke-width="4" stroke-linecap="round"/>
