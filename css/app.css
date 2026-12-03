@@ -337,3 +337,10 @@ html[data-theme="light"] .demo-disclaimer{color:#625a54;background:rgba(217,119,
  .owner-machine-row .owner-card-actions{justify-content:flex-start}
  .factory-card-rates{align-items:flex-start;flex-direction:column}
 }
+
+html[data-theme="light"] .owner-machine-row{background:#f5f1ec;border-color:#d6cec6}
+html[data-theme="light"] .owner-machine-row strong{color:#171716}
+html[data-theme="light"] .owner-machine-row small{color:#625a54}
+html[data-theme="light"] .owner-machine-list{border-top-color:#d6cec6}
+html[data-theme="light"] .factory-card-rates{border-color:#e5ddd5}
+html[data-theme="light"] .duration-control span{color:#625a54}
