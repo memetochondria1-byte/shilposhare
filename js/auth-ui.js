@@ -28,30 +28,8 @@ export function renderLogin(root) {
   }
   root.append(form);
 }
-export function renderSignup(root) {
-  const form=el("form",{class:"auth-form"},[
-    el("span",{class:"eyebrow",text:"DEMO PROFILE"}),
-    el("h1",{text:language()==="bn"?"ডেমো প্রোফাইল তৈরি করুন":"Create a demo profile"}),
-    el("p",{class:"demo-disclaimer",text:language()==="bn"?"কোনো পাসওয়ার্ড বা সার্ভার অ্যাকাউন্ট তৈরি হবে না।":"Creates only a temporary in-memory demo persona. No password or server account."})
-  ]);
-  const name=el("input",{name:"name",required:"",maxlength:"60",placeholder:language()==="bn"?"আপনার নাম":"Your name"});
-  const email=el("input",{name:"email",type:"email",required:"",placeholder:"you@example.test"});
-  const role=el("select",{name:"role"},[
-    el("option",{value:"buyer",text:t("buyer")}),
-    el("option",{value:"owner",text:t("owner")})
-  ]);
-  for(const [label,input] of [[t("name"),name],[t("email"),email],[t("role"),role]]) form.append(el("label",{class:"field"},[el("span",{text:label}),input]));
-  const submit=button(language()==="bn"?"ডেমো প্রোফাইল চালু করুন":"Start demo profile","primary");
-  submit.type="submit";form.append(submit);
-  form.addEventListener("submit",async event=>{
-    event.preventDefault();
-    if(!form.reportValidity())return;
-    await api.auth.signUp({name:name.value,email:email.value,role:role.value});
-    toast(language()==="bn"?"অস্থায়ী ডেমো প্রোফাইল চালু হয়েছে।":"Temporary demo profile started.","success");
-    navigate("/dashboard");
-  });
-  root.append(form);
-}
+export function renderSignup(root) { renderLogin(root); }
+
 export async function renderNavbar() {
   const host=document.querySelector("#accountNav");
   if(!host)return;
