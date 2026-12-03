@@ -80,7 +80,7 @@ function factoryCard(factory) {
     ])
   ]);
 }
-function machineCard(factory,machine) {
+function machineCard(factory,machine,ownerView=false) {
   return n("article",{class:"machine-card"},[
     factoryImg(machine.image||"assets/factories/industrial-sewing.svg",machine.type,{type:machine.type}),
     n("div",{class:"machine-card-copy"},[
@@ -91,9 +91,11 @@ function machineCard(factory,machine) {
         n("strong",{text:money(machine.hourlyRate)+" / "+tr("ঘণ্টা","hour")}),
         n("span",{text:money(machine.dailyRate||machine.hourlyRate*7)+" / "+tr("দিন","day")})
       ]),
-      factory.status==="approved"
-        ? link(tr("মেশিন ভাড়া নিন ↗","Rent this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
-        : n("span",{class:"demo-disclaimer",text:tr("যাচাই সম্পন্ন হলে বুকিং চালু হবে","Booking opens after demo verification")})
+      ownerView
+        ? link(tr("মেশিন সম্পাদনা","Edit machine"),"/edit-machine/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-outline")
+        : factory.status==="approved"&&machine.active!==false
+          ? link(tr("মেশিন ভাড়া নিন ↗","Rent this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
+          : n("span",{class:"demo-disclaimer",text:tr("এই মেশিনটি এখন বুকিংয়ের জন্য উপলভ্য নয়","This machine is not currently available for booking")})
     ])
   ]);
 }
@@ -180,8 +182,8 @@ async function factoryDetail(root,params) {
   root.append(factoryImg(factory.coverPhoto||factory.photos?.[0]||"assets/factories/sewing-line.svg",factory.name,{eager:true}));
   root.append(pageHead("AVAILABLE MACHINES",tr("মেশিন বেছে নিন","Choose a machine"),tr("প্রতিটি মেশিনের specification ও estimated rate দেখে booking শুরু করুন।","Review machine specifications and estimated rates before booking.")));
   const visibleMachines=user?.role==="owner"&&factory.ownerId===user.id?(factory.machines||[]):(factory.machines||[]).filter(m=>m.active!==false);
-  if(visibleMachines.length)root.append(n("div",{class:"machine-card-grid"},visibleMachines.map(m=>machineCard(factory,m))));
-  else root.append(emptyState(tr("মেশিন যোগ করা হয়নি","No machines listed"),tr("এই demo factory-তে এখনো মেশিন নেই।","No machines have been added to this demo factory.")));
+  if(visibleMachines.length)root.append(n("div",{class:"machine-card-grid"},visibleMachines.map(m=>machineCard(factory,m,user?.role==="owner"&&factory.ownerId===user.id))));
+  else root.append(emptyState(tr("কোনো available machine নেই","No available machines"),tr("এই factory-তে এখন booking-এর জন্য কোনো machine available নেই।","This factory has no machines currently available for booking.")));
   if(user?.role==="owner"&&factory.ownerId===user.id)root.append(n("div",{class:"section-actions"},[
     link(tr("কারখানা সম্পাদনা","Edit factory"),"/edit-factory/"+factory.id,"btn btn-outline"),
     link(tr("মেশিন যোগ করুন","+ Add machine"),"/post-machine/"+factory.id,"btn btn-primary")
