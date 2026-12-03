@@ -1,11 +1,78 @@
 import * as api from "./data/api.js";
-import {t} from "./i18n.js";
-import {el,toast,button} from "./ui.js";
-import {navigate} from "./router.js";
-const phonePattern=/^01[3-9][0-9]{8}$/;
-async function hashPassword(password){const salt=crypto.getRandomValues(new Uint8Array(16));const data=new TextEncoder().encode([...salt].map(x=>x.toString(16).padStart(2,"0")).join("")+password);const digest=await crypto.subtle.digest("SHA-256",data);return {hash:[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join(""),salt:[...salt].map(x=>x.toString(16).padStart(2,"0")).join("")};}
-function makeForm(title,fields,submitText,onSubmit,extra){const form=el("form",{class:"auth-form"});form.append(el("h1",{text:title}));fields.forEach(f=>form.append(f));const submit=el("button",{class:"btn btn-primary",type:"submit"},submitText);form.append(submit);if(extra)form.append(extra);form.addEventListener("submit",async e=>{e.preventDefault();try{submit.disabled=true;await onSubmit(new FormData(form));}catch(err){toast(err.message||t("error"),"error");}finally{submit.disabled=false;}});return form;}
-export function renderLogin(root){const email=el("input",{type:"email",name:"email",required:"",autocomplete:"email"}),pass=el("input",{type:"password",name:"password",required:"",minlength:"6",autocomplete:"current-password"});const emailField=el("label",{class:"field"},[el("span",{text:t("email")}),email]),passField=el("label",{class:"field"},[el("span",{text:t("password")}),pass]);const demo=el("div",{class:"demo-login"});demo.append(el("p",{text:t("demo") }));for(const [role,mail] of [["owner","owner@demo.com"],["buyer","buyer@demo.com"],["admin","admin@demo.com"]]){const b=button(`${t(role)} · ${mail}`,"outline");b.addEventListener("click",async()=>{email.value=mail;pass.value="demo1234";b.disabled=true;try{await api.auth.signIn(mail,"demo1234");toast(language()==="bn"?"ডেমো অ্যাকাউন্টে লগইন হয়েছে।":"Signed in with the demo account.","success");navigate("/dashboard");}catch(err){toast(err.message,"error");}finally{b.disabled=false;}});demo.append(b);}const form=makeForm(t("login"),[emailField,passField],t("signIn"),async data=>{await api.auth.signIn(data.get("email"),data.get("password"));toast(language()==="bn"?"সফলভাবে লগইন হয়েছে।":"You are now signed in.","success");navigate("/dashboard");},demo);const forgot=button(t("forgot"),"link");forgot.addEventListener("click",async()=>{if(!email.value){toast(language()==="bn"?"আগে ইমেইল লিখুন।":"Enter your email address first.","error");return;}await api.auth.resetPassword(email.value);toast(language()==="bn"?"ডেমো পাসওয়ার্ড রিসেট অনুরোধ গ্রহণ করা হয়েছে।":"Your demo password reset request has been received.","success");});form.append(forgot);root.append(form);}
-export function renderSignup(root){const name=el("input",{name:"name",required:"",autocomplete:"name"}),email=el("input",{name:"email",type:"email",required:"",autocomplete:"email"}),phone=el("input",{name:"phone",type:"tel",required:"",pattern:"01[3-9][0-9]{8}",placeholder:"01XXXXXXXXX",autocomplete:"tel"}),password=el("input",{name:"password",type:"password",required:"",minlength:"8",autocomplete:"new-password"});const role=el("select",{name:"role",required:""},[el("option",{value:"buyer",text:language()==="bn"?"আমি উদ্যোক্তা":"I am an entrepreneur"}),el("option",{value:"owner",text:language()==="bn"?"আমি কারখানার মালিক":"I am a factory owner"})]);const fields=[[t("name"),name],[t("email"),email],[t("phone"),phone],[t("password"),password],[t("role"),role]].map(([label,input])=>el("label",{class:"field"},[el("span",{text:label}),input]));const form=makeForm(t("signup"),fields,t("createAccount"),async data=>{if(!phonePattern.test(data.get("phone")))throw Error(language()==="bn"?"সঠিক বাংলাদেশি ফোন নম্বর দিন (01XXXXXXXXX)।":"Enter a valid Bangladesh phone number (01XXXXXXXXX).");const p=await hashPassword(data.get("password"));await api.auth.signUp({name:data.get("name"),email:data.get("email"),phone:data.get("phone"),role:data.get("role"),passwordHash:p.hash,salt:p.salt});toast(language()==="bn"?"অ্যাকাউন্ট তৈরি হয়েছে।":"Your account has been created.","success");navigate("/dashboard");});root.append(form);}
-export async function renderNavbar(){const host=document.querySelector("#accountNav");host.replaceChildren();const user=await api.auth.getSession();if(user){const label=el("span",{class:"nav-user",text:user.name});const menu=el("div",{class:"account-menu"});const toggle=button(label.textContent+" ▾","outline");toggle.setAttribute("aria-expanded","false");const links=[["dashboard",t("dashboard"),"#/dashboard"],["bookings",t("bookings"),"#/bookings"],["profile",t("profile"),"#/profile"]];links.forEach(([id,text,href])=>{const a=el("a",{href,text});menu.append(a);});const out=button(t("logout"),"link");out.addEventListener("click",async()=>{await api.auth.signOut();await renderNavbar();navigate("/");});menu.append(out);toggle.addEventListener("click",()=>{menu.hidden=!menu.hidden;toggle.setAttribute("aria-expanded",String(!menu.hidden));});host.append(toggle,menu);}else{host.append(el("a",{href:"#/login",class:"nav-login",text:t("login")}),el("a",{href:"#/signup",class:"btn btn-small",text:t("signup")}));}}
-export async function requireUser(){const user=await api.auth.getSession();if(!user){navigate("/login");return null;}return user;}
+import { t, language } from "./i18n.js";
+import { el, toast, button } from "./ui.js";
+import { navigate } from "./router.js";
+
+const DEMO_ROLES = [
+  ["owner","owner@demo.com","Factory owner"],
+  ["buyer","buyer@demo.com","Entrepreneur"],
+  ["admin","admin@demo.com","Admin reviewer"]
+];
+export function renderLogin(root) {
+  const form = el("section",{class:"auth-form demo-role-picker"},[
+    el("span",{class:"eyebrow",text:"DEMO MODE · NO PASSWORD"}),
+    el("h1",{text:language()==="bn"?"একটি ডেমো ভূমিকা বেছে নিন":"Choose a demo role"}),
+    el("p",{class:"demo-disclaimer",text:language()==="bn"?"এটি শুধু UI প্রদর্শনের জন্য। কোনো বাস্তব অ্যাকাউন্ট বা পরিচয় যাচাই নেই।":"This is a simulated role switch for the frontend prototype. No real account or identity verification."})
+  ]);
+  for (const [role,email,label] of DEMO_ROLES) {
+    const title = role==="owner" ? t("owner") : role==="buyer" ? t("buyer") : t("admin");
+    const item = button(title+" · "+(language()==="bn"?(role==="owner"?"মালিক ড্যাশবোর্ড":role==="buyer"?"ক্রেতা ড্যাশবোর্ড":"যাচাই প্যানেল"):label),"outline");
+    item.classList.add("demo-role-button");
+    item.addEventListener("click",async()=>{
+      item.disabled=true;
+      try { await api.auth.signIn(email); toast(language()==="bn"?"ডেমো ভূমিকা চালু হয়েছে।":"Demo role selected.","success"); navigate(role==="admin"?"/admin":"/dashboard"); }
+      catch(error) { toast(error.message,"error"); }
+      finally { item.disabled=false; }
+    });
+    form.append(item);
+  }
+  root.append(form);
+}
+export function renderSignup(root) {
+  const form=el("form",{class:"auth-form"},[
+    el("span",{class:"eyebrow",text:"DEMO PROFILE"}),
+    el("h1",{text:language()==="bn"?"ডেমো প্রোফাইল তৈরি করুন":"Create a demo profile"}),
+    el("p",{class:"demo-disclaimer",text:language()==="bn"?"কোনো পাসওয়ার্ড বা সার্ভার অ্যাকাউন্ট তৈরি হবে না।":"Creates only a temporary in-memory demo persona. No password or server account."})
+  ]);
+  const name=el("input",{name:"name",required:"",maxlength:"60",placeholder:language()==="bn"?"আপনার নাম":"Your name"});
+  const email=el("input",{name:"email",type:"email",required:"",placeholder:"you@example.test"});
+  const role=el("select",{name:"role"},[
+    el("option",{value:"buyer",text:t("buyer")}),
+    el("option",{value:"owner",text:t("owner")})
+  ]);
+  for(const [label,input] of [[t("name"),name],[t("email"),email],[t("role"),role]]) form.append(el("label",{class:"field"},[el("span",{text:label}),input]));
+  const submit=button(language()==="bn"?"ডেমো প্রোফাইল চালু করুন":"Start demo profile","primary");
+  submit.type="submit";form.append(submit);
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    await api.auth.signUp({name:name.value,email:email.value,role:role.value});
+    toast(language()==="bn"?"অস্থায়ী ডেমো প্রোফাইল চালু হয়েছে।":"Temporary demo profile started.","success");
+    navigate("/dashboard");
+  });
+  root.append(form);
+}
+export async function renderNavbar() {
+  const host=document.querySelector("#accountNav");
+  if(!host)return;
+  host.replaceChildren();
+  const user=await api.auth.getSession();
+  if(user) {
+    const toggle=button((user.name||user.role)+" ▾","outline");
+    toggle.setAttribute("aria-expanded","false");
+    const menu=el("div",{class:"account-menu"});menu.hidden=true;
+    for(const [label,href] of [[t("dashboard"),"#/dashboard"],[t("bookings"),"#/bookings"],[language()==="bn"?"প্রোফাইল":"Profile","#/profile"]])menu.append(el("a",{href,text:label}));
+    const logout=button(language()==="bn"?"ডেমো ভূমিকা ছাড়ুন":"Exit demo role","link");
+    logout.addEventListener("click",async()=>{await api.auth.signOut();await renderNavbar();navigate("/");});
+    menu.append(logout);
+    toggle.addEventListener("click",()=>{menu.hidden=!menu.hidden;toggle.setAttribute("aria-expanded",String(!menu.hidden));});
+    host.append(toggle,menu);
+  } else {
+    host.append(el("a",{href:"#/login",class:"nav-login",text:language()==="bn"?"ডেমো ভূমিকা":"Demo role"}),el("a",{href:"#/signup",class:"btn btn-small",text:language()==="bn"?"প্রোফাইল":"Profile"}));
+  }
+}
+export async function requireUser() {
+  const user=await api.auth.getSession();
+  if(!user){navigate("/login");return null;}
+  return user;
+}
