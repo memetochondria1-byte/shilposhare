@@ -41,7 +41,7 @@ const demoNote = (message=tr("সব তথ্য synthetic demo data। কো�
 const field = (label,control,hint="") => n("label",{class:"demo-field"},[
   n("span",{class:"field-label",text:label}),control,hint?n("small",{class:"field-hint",text:hint}):null
 ]);
-const select = (name,items,value) => n("select",{name,value},items.map(item=>n("option",{value:item[0],text:item[1]})));
+const select = (name,items,value) => { const control=n("select",{name},items.map(item=>n("option",{value:item[0],text:item[1]}))); control.value=value; return control; };
 const input = (name,type="text",attrs={}) => n("input",{name,type,...attrs});
 const statusLabel = status => {
   const labels={requested:tr("অপেক্ষমাণ","Pending"),accepted:tr("গৃহীত","Accepted"),rejected:tr("প্রত্যাখ্যাত","Rejected"),completed:tr("সম্পন্ন","Completed"),cancelled:tr("বাতিল","Cancelled"),approved:tr("যাচাইকৃত","Verified"),pending:tr("যাচাই বাকি","Review pending")};
@@ -84,7 +84,9 @@ function machineCard(factory,machine) {
         n("strong",{text:money(machine.hourlyRate)+" / "+tr("ঘণ্টা","hour")}),
         n("span",{text:money(machine.dailyRate||machine.hourlyRate*7)+" / "+tr("দিন","day")})
       ]),
-      link(tr("মেশিন ভাড়া নিন ↗","Rent this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
+      factory.status==="approved"
+        ? link(tr("মেশিন ভাড়া নিন ↗","Rent this machine ↗"),"/book/"+encodeURIComponent(factory.id)+"/"+encodeURIComponent(machine.id),"btn btn-primary")
+        : n("span",{class:"demo-disclaimer",text:tr("যাচাই সম্পন্ন হলে বুকিং চালু হবে","Booking opens after demo verification")})
     ])
   ]);
 }
@@ -140,10 +142,12 @@ async function factoriesPage(root) {
       const machines=factory.machines||[];
       const nameMatch=!q||factory.name.toLowerCase().includes(q);
       const areaMatch=area.value==="all"||factory.area===area.value;
-      const catMatch=category.value==="all"||machines.some(m=>m.type.toLowerCase().includes(category.value.toLowerCase()));
-      const priceMatch=maxPrice.value==="all"||machines.some(m=>Number(m.hourlyRate)<=Number(maxPrice.value));
-      const availableMatch=availability.value==="all"||machines.some(m=>m.active!==false);
-      return nameMatch&&areaMatch&&catMatch&&priceMatch&&availableMatch;
+      const machineMatch=machines.some(m=>
+        (category.value==="all"||m.type.toLowerCase().includes(category.value.toLowerCase())) &&
+        (maxPrice.value==="all"||Number(m.hourlyRate)<=Number(maxPrice.value)) &&
+        (availability.value==="all"||m.active!==false)
+      );
+      return nameMatch&&areaMatch&&machineMatch;
     });
     result.replaceChildren(...rows.map(factoryCard));
     count.textContent=tr("পাওয়া গেছে ","Found ")+rows.length+tr("টি কারখানা"," factories");
@@ -224,6 +228,31 @@ async function bookingPage(root,params) {
   updateEstimate();
 }
 
+let pendingBookingDraft=null;
+async function reviewBookingPage(root) {
+  const draft=pendingBookingDraft;
+  if(!draft){root.append(emptyState(tr("Review তথ্য নেই","No booking review found"),tr("আগে একটি machine ও rental slot বেছে নিন।","Choose a machine and rental slot first."),link(tr("কারখানা খুঁজুন","Browse factories"),"/factories")));return;}
+  root.append(n("section",{class:"confirmation-panel"},[
+    n("span",{class:"eyebrow",text:"FINAL REVIEW · DEMO ONLY"}),
+    n("h1",{text:tr("বুকিং তথ্য যাচাই করুন","Review your booking")}),
+    n("p",{text:tr("Submit করলে শুধু এই browser-এর memory-তে একটি sample booking তৈরি হবে।","Submitting creates a sample booking in this browser's memory only.")}),
+    n("div",{class:"booking-summary-grid"},[
+      summary(tr("কারখানা","Factory"),draft.factoryName),
+      summary(tr("মেশিন","Machine"),draft.machineName),
+      summary(tr("শুরু","Starts"),draft.startAt),
+      summary(tr("শেষ","Ends"),draft.endAt),
+      summary(tr("সময়কাল","Duration"),draft.durationHours+" hours"),
+      summary(tr("ঘণ্টাপ্রতি মূল্য","Hourly rate"),money(draft.hourlyRate)),
+      summary(tr("অপারেটর ফি","Operator fee"),money(draft.operatorFee)),
+      summary(tr("আনুমানিক মোট","Estimated total"),money(draft.estimatedTotal))
+    ]),
+    btn(tr("ডেমো বুকিং সাবমিট করুন","Submit demo booking"),async()=>{
+      try { const booking=await api.bookings.create(draft);pendingBookingDraft=null;navigate("/confirmation/"+encodeURIComponent(booking.id)); }
+      catch(error){toast(error.message,"error");}
+    },"btn btn-primary"),
+    link(tr("তথ্য পরিবর্তন করুন","Edit rental details"),"/factories","text-link")
+  ]));
+}
 async function confirmationPage(root,params) {
   const booking=await api.bookings.get(params.id);
   if(!booking){root.append(emptyState(tr("বুকিং পাওয়া যায়নি","Booking not found"),""));return;}
@@ -248,7 +277,8 @@ async function confirmationPage(root,params) {
 function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
 
 async function ownerDashboard(root,user) {
-  const [factories,allBookings]=await Promise.all([api.factories.list({ownerId:user.id}),api.bookings.listAll()]);
+  const [factoryRows,allBookings]=await Promise.all([api.factories.list({ownerId:user.id}),api.bookings.listAll()]);
+  const factories=await Promise.all(factoryRows.map(row=>api.factories.get(row.id)));
   const mine=allBookings.filter(item=>item.ownerId===user.id);
   root.append(pageHead("OWNER WORKSPACE",tr("কারখানা মালিক ড্যাশবোর্ড","Factory owner dashboard"),tr("আপনার listing, machine এবং incoming demo requests পরিচালনা করুন।","Manage your listings, machines and incoming demo requests.")),demoNote());
   root.append(n("div",{class:"dashboard-grid"},[
@@ -421,6 +451,7 @@ safeRoute("/signup",root=>renderSignup(root));
 safeRoute("/factories",factoriesPage);
 safeRoute("/factory/:id",factoryDetail);
 safeRoute("/book/:factoryId/:machineId",bookingPage);
+safeRoute("/review-booking",reviewBookingPage);
 safeRoute("/confirmation/:id",confirmationPage);
 safeRoute("/post-factory",async root=>{const user=await requireUser();if(user)await postFactoryPage(root,user);});
 safeRoute("/dashboard",async root=>{const user=await requireUser();if(user)await dashboard(root,user);});
