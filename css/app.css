@@ -360,3 +360,26 @@ html[data-theme="light"] .planned-pill{color:#9c4d35;border-color:rgba(156,77,53
 .confirmation-panel{border-radius:10px;box-shadow:0 20px 48px rgba(0,0,0,.2),8px 8px 0 var(--orange)}.confirmation-panel .btn{border-radius:5px}.booking-summary-grid{gap:10px}.summary-item{border-radius:5px}.price-card{border-radius:8px;background:linear-gradient(145deg,#292522,#1e1b19)}.machine-photo-gallery .factory-image{border-radius:7px}.demo-disclaimer{border-radius:0 6px 6px 0}
 html[data-theme="light"] .filter-panel,html[data-theme="light"] .booking-form,html[data-theme="light"] .owner-form{background:linear-gradient(145deg,#fff,#f4f0eb);box-shadow:0 16px 36px rgba(14,14,14,.08)}html[data-theme="light"] .price-card{background:linear-gradient(145deg,#f6eee8,#eee7df)}html[data-theme="light"] .price-card small{color:#625a54}
 @media(max-width:700px){.app-view>.page-heading{margin-bottom:22px}.filter-panel,.booking-form,.owner-form{border-radius:8px}.filter-actions{display:grid;grid-template-columns:1fr 1fr}.filter-actions .btn{width:100%}}
+
+
+/* Machinery listings are ordinary document-flow grids, never carousels. */
+.machine-card-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  overflow:visible;
+  scroll-snap-type:none;
+  transform:none;
+  animation:none;
+}
+.machine-card-grid>.machine-card{
+  position:relative;
+  transform:none;
+  animation:none;
+  scroll-snap-align:none;
+}
+.machine-card-grid>.machine-card:hover{
+  transform:none;
+}
+@media(max-width:700px){
+  .machine-card-grid{grid-template-columns:minmax(0,1fr)}
+}
