@@ -50,7 +50,7 @@ function build(name){
  const root=new THREE.Group(),O=C.orange,D=C.darkOrange,G=C.grey,B=C.black,P=C.paper,L=C.lightOrange,motion=[];
  if(name==="hero-machine"){
   /* Iconic CNC / garment-production cell: broad shell, framed work bay and readable operator controls. */
-  inst(root,roundedGeometry([.48,.25,.7],.08,3),B,[-1,1].flatMap(x=>[-.72,.72].map(z=>({p:[x,-.94,z]}))));
+  for(const x of [-1,1])for(const z of [-.72,.72])rounded(root,[.48,.25,.7],[x,-.94,z],B,.08);
   rounded(root,[4.05,.55,2.65],[0,-.72,0],B,.12);
   rounded(root,[3.42,2.15,2.12],[0,.58,-.08],G,.12);
   rounded(root,[2.58,1.42,.16],[0,.48,1.01],B,.1);
@@ -58,11 +58,11 @@ function build(name){
   /* Operator screen and readable orange production graph. */
   rounded(root,[.88,.62,.09],[-.58,.75,1.22],P,.07);
   rounded(root,[.66,.075,.035],[-.58,.91,1.28],O,.025);
-  inst(root,roundedGeometry([.09,.2,.035],.02,2),O,[-.82,-.62,-.42].map((x,i)=>({p:[x,.57+(i%2)*.04,1.29],s:[1,1+i*.45,1]})));
+  [-.82,-.62,-.42].forEach((x,i)=>rounded(root,[.09,.2+i*.08,.035],[x,.57+(i%2)*.04,1.29],O,.02));
   inst(root,geoCylinder(.105,.09,16),D,[{p:[.36,.91,1.27],r:[Math.PI/2,0,0]},{p:[.65,.91,1.27],r:[Math.PI/2,0,0]},{p:[.94,.91,1.27],r:[Math.PI/2,0,0]}]);
-  const emergency=add(root,geoCylinder(.19,.13,20),O,[1.15,.28,1.25],[Math.PI/2,0,0]);emergency.material=mat(O,"screen");
+  const emergency=add(root,geoCylinder(.19,.13,20),O,[1.15,.28,1.25],[Math.PI/2,0,0]);emergency.material=mat(O);
   /* Gantry and tool carriage. */
-  inst(root,roundedGeometry([.2,2.15,.24],.055,3),B,[{p:[-1.38,1.72,-.76]},{p:[1.38,1.72,-.76]}]);
+  for(const x of [-1.38,1.38])rounded(root,[.2,2.15,.24],[x,1.72,-.76],B,.055);
   rounded(root,[3.02,.24,.32],[0,2.76,-.76],D,.09);
   const head=new THREE.Group();head.position.set(.05,2.28,-.58);root.add(head);
   rounded(head,[.72,.42,.55],[0,0,0],O,.09);
@@ -73,7 +73,7 @@ function build(name){
   /* Front table and three finished orange cartons. */
   rounded(root,[3.2,.2,1.08],[0,-.15,1.55],B,.08);
   const cartons=inst(root,roundedGeometry([.62,.52,.56],.075,3),O,[-1,0,1].map((x,i)=>({p:[x,.2,1.72],r:[0,(i-1)*.035,0]})));
-  inst(root,roundedGeometry([.62,.08,.56],.045,3),D,[-1,0,1].map(x=>({p:[x,.5,1.72]})));
+  [-1,0,1].forEach(x=>rounded(root,[.62,.08,.56],[x,.5,1.72],D,.045));
   /* One instanced vent bank and a compact bolt row; kept bold for thumbnail legibility. */
   inst(root,roundedGeometry([.075,.72,.055],.025,2),B,Array.from({length:5},(_,i)=>({p:[1.52,.42+i*.0,-.15+i*.22]})));
   inst(root,geoSphere(.055),D,[-1.25,-.85,.85,1.25].map(x=>({p:[x,1.48,1.11]})));
