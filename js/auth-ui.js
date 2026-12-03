@@ -1,7 +1,7 @@
-import * as api from "./data/api.js";
-import { t, language } from "./i18n.js";
-import { el, toast, button } from "./ui.js";
-import { navigate } from "./router.js";
+import * as api from "./data/api.js?v=30";
+import { t, language } from "./i18n.js?v=30";
+import { el, toast, button } from "./ui.js?v=30";
+import { navigate } from "./router.js?v=30";
 
 const DEMO_ROLES = [
   ["owner","owner@demo.com","Factory owner"],
