@@ -217,7 +217,7 @@ html[lang="bn"] .ss-solution h4{
   #demo.hero>.copy>.english{grid-column:1;grid-row:3}
   #demo.hero>.copy>.actions{grid-column:1;grid-row:4}
   #demo.hero>.copy>.trust{grid-column:1;grid-row:5}
-  #demo.hero>.copy>.visual{
+  #demo.hero>.visual{
     grid-column:1;
     grid-row:6;
     display:grid!important;
@@ -513,7 +513,7 @@ main>#platform-stats{
 }
 .ss-3d-machine::before,
 .ss-gallery-machine::before,
-#demo.hero>.copy>.visual::before{
+#demo.hero>.visual::before{
   content:"";
   position:absolute;
   inset:5% 8% 10%;
@@ -523,7 +523,7 @@ main>#platform-stats{
 }
 .ss-3d-machine::after,
 .ss-gallery-machine::after,
-#demo.hero>.copy>.visual .ss-modular-factory::after{
+#demo.hero>.visual .ss-modular-factory::after{
   content:"";
   position:absolute;
   left:17%;
@@ -565,7 +565,7 @@ main>#platform-stats{
   filter:none;
 }
 .ss-gallery-machine img{max-width:520px}
-#demo.hero>.copy>.visual{
+#demo.hero>.visual{
   position:relative;
   width:min(100%,520px);
   height:auto;
@@ -576,7 +576,7 @@ main>#platform-stats{
   isolation:isolate;
   overflow:visible;
 }
-#demo.hero>.copy>.visual .ss-modular-factory{
+#demo.hero>.visual .ss-modular-factory{
   position:relative;
   z-index:1;
   display:grid;
@@ -585,7 +585,7 @@ main>#platform-stats{
   height:100%;
   min-height:0;
 }
-#demo.hero>.copy>.visual .ss-modular-factory img{
+#demo.hero>.visual .ss-modular-factory img{
   display:block;
   width:100%;
   height:100%;
@@ -607,7 +607,7 @@ main>#platform-stats{
   }
   .ss-gallery-machine img{max-width:420px}
   .factory-gallery-head{display:block}
-  #demo.hero>.copy>.visual{
+  #demo.hero>.visual{
     width:min(100%,420px);
     max-width:420px;
     height:auto;
@@ -615,7 +615,7 @@ main>#platform-stats{
     aspect-ratio:9/7;
     margin-inline:auto;
   }
-  #demo.hero>.copy>.visual .ss-modular-factory img{max-width:420px}
+  #demo.hero>.visual .ss-modular-factory img{max-width:420px}
 }
 @media(max-width:767px){
   #problem .ss-3d-machine,#owners .ss-3d-machine{
@@ -633,7 +633,7 @@ main>#platform-stats{
     margin:24px auto 0;
   }
   .ss-gallery-machine img{max-width:340px}
-  #demo.hero>.copy>.visual{
+  #demo.hero>.visual{
     width:min(100%,340px);
     max-width:340px;
     height:auto;
@@ -650,11 +650,11 @@ main>#platform-stats{
     aspect-ratio:1/1;
     margin:20px auto;
   }
-  #demo.hero>.copy>.visual .ss-modular-factory img{max-width:340px}
+  #demo.hero>.visual .ss-modular-factory img{max-width:340px}
 }
 @media(prefers-reduced-motion:no-preference){
   .ss-3d-machine img,.ss-gallery-machine img,
-  #demo.hero>.copy>.visual .ss-modular-factory img{
+  #demo.hero>.visual .ss-modular-factory img{
     animation:ss-figure-float 7s ease-in-out infinite;
   }
 }
@@ -664,19 +664,19 @@ main>#platform-stats{
 }
 @media(prefers-reduced-motion:reduce){
   .ss-3d-machine img,.ss-gallery-machine img,
-  #demo.hero>.copy>.visual .ss-modular-factory img{
+  #demo.hero>.visual .ss-modular-factory img{
     animation:none!important;
     transform:none!important;
   }
 }
 html[data-theme="light"] .ss-3d-machine::before,
 html[data-theme="light"] .ss-gallery-machine::before,
-html[data-theme="light"] #demo.hero>.copy>.visual::before{
+html[data-theme="light"] #demo.hero>.visual::before{
   background:radial-gradient(ellipse at 50% 52%,rgba(217,119,87,.13),rgba(217,119,87,.035) 48%,transparent 74%);
 }
 html[data-theme="light"] .ss-3d-machine::after,
 html[data-theme="light"] .ss-gallery-machine::after,
-html[data-theme="light"] #demo.hero>.copy>.visual .ss-modular-factory::after{
+html[data-theme="light"] #demo.hero>.visual .ss-modular-factory::after{
   background:radial-gradient(ellipse,rgba(0,0,0,.13),rgba(0,0,0,.045) 42%,transparent 76%);
 }
 
@@ -744,7 +744,7 @@ html[data-theme="light"] .ss-compare-wrap::after{
   main form textarea,
   main form a{min-height:44px}
 }
-#demo.hero>.copy>.visual::before{
+#demo.hero>.visual::before{
   width:auto;
   height:auto;
   aspect-ratio:auto;
@@ -821,7 +821,7 @@ html[data-theme="light"] #ss3d-stage::after{
 
 /* Preserve the desktop hero's original right-side placement while keeping the figure slot ratio. */
 @media(min-width:1100px){
-  #demo.hero>.copy>.visual{
+  #demo.hero>.visual{
     position:absolute;
     left:calc(100% + clamp(12px,1.5vw,28px));
     right:auto;
@@ -836,7 +836,7 @@ html[data-theme="light"] #ss3d-stage::after{
   }
 }
 @media(min-width:1100px){
-  body.ss3d-fallback #demo.hero>.copy>.visual{
+  body.ss3d-fallback #demo.hero>.visual{
     position:fixed!important;
     left:auto!important;
     right:clamp(18px,3.2vw,64px);
@@ -927,5 +927,164 @@ html[data-theme="light"] #ss3d-stage::after{
     margin:0;
     align-self:center;
     justify-self:center;
+  }
+}
+
+
+/* Responsive hero layout correction — the visual is a sibling of .copy in index.html. */
+@media(min-width:1100px){
+  main>.hero.wrap{
+    width:min(var(--ss-container-width,1240px),calc(100% - 64px));
+    max-width:var(--ss-container-width,1240px);
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:clamp(32px,4vw,64px);
+    align-items:center;
+  }
+  #demo.hero>.copy{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    max-width:680px;
+    min-width:0;
+  }
+  #demo.hero>.visual{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    max-width:520px;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0;
+    position:relative;
+    inset:auto;
+    transform:none;
+  }
+  body.ss3d-ready #demo.hero>.visual{display:none!important}
+  #ss3d-stage{
+    right:clamp(24px,3vw,56px);
+    top:50%;
+    width:clamp(360px,40vw,590px);
+    height:min(76vh,720px);
+    max-height:720px;
+    transform:translateY(-50%);
+  }
+  body.ss3d-fallback #demo.hero>.visual{
+    display:grid!important;
+    justify-self:center;
+    align-self:center;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:520px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0;
+    transform:none!important;
+    z-index:1;
+  }
+}
+@media(min-width:1450px){
+  #ss3d-stage{
+    right:clamp(36px,4vw,72px);
+    width:clamp(440px,34vw,610px);
+    height:min(78vh,760px);
+    max-height:760px;
+  }
+}
+@media(min-width:768px) and (max-width:1099px){
+  main>.hero.wrap{
+    width:calc(100% - 48px);
+    max-width:none;
+    margin-inline:auto;
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
+    column-gap:clamp(18px,2.5vw,30px);
+    align-items:center;
+    min-height:calc(100svh - 70px);
+    padding:clamp(40px,6vh,58px) 0;
+  }
+  #demo.hero>.copy{
+    grid-column:1;
+    grid-row:1;
+    width:100%;
+    max-width:none;
+    min-width:0;
+  }
+  #demo.hero>.visual{
+    grid-column:2;
+    grid-row:1;
+    width:100%;
+    max-width:420px;
+    min-width:0;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0;
+    position:relative;
+    inset:auto;
+    transform:none;
+  }
+  body.ss3d-ready #demo.hero>.visual{display:none!important}
+  #ss3d-stage{
+    right:clamp(14px,2vw,24px);
+    top:22vh;
+    width:clamp(280px,39vw,430px);
+    height:54vh;
+    max-height:520px;
+    transform:none;
+  }
+  body.ss3d-fallback #demo.hero>.visual{
+    display:grid!important;
+    justify-self:center;
+    align-self:center;
+    position:relative!important;
+    inset:auto!important;
+    width:100%;
+    max-width:420px;
+    height:auto;
+    min-height:0;
+    aspect-ratio:9/7;
+    margin:0;
+    transform:none!important;
+    z-index:1;
+  }
+}
+@media(max-width:767px){
+  body.ss3d-ready #demo.hero>.visual{display:none!important}
+  #demo.hero #ss3d-stage{
+    position:relative!important;
+    left:auto!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:auto!important;
+    grid-column:1;
+    grid-row:6;
+    width:min(100%,380px);
+    height:clamp(0px,92vw,380px);
+    max-height:380px;
+    min-height:0;
+    aspect-ratio:1/1;
+    margin:20px auto;
+    transform:none!important;
+  }
+  body.ss3d-fallback #demo.hero>.visual{
+    display:grid!important;
+    grid-column:1;
+    grid-row:6;
+    position:relative!important;
+    inset:auto!important;
+    width:min(100%,340px);
+    max-width:340px;
+    height:auto;
+    min-height:min(92vw,340px);
+    max-height:none;
+    aspect-ratio:1/1;
+    margin:20px auto;
+    transform:none!important;
   }
 }
