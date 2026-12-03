@@ -81,25 +81,92 @@ function build(name,mobile=false){
   add(root,geoSphere(.13),O,[1.47,2.24,.5]);
   const gear=add(root,gearGeo(.39,10),O,[1.48,.25,1.16]);motion.push({o:gear,t:"gear"});
  }else if(name==="problem-split"){
-  rounded(root,[1.55,.22,1.05],[-1.65,-.62,0],P);rounded(root,[.85,.08,.58],[-1.65,-.42,0],O);
-  rounded(root,[1.8,.8,1.2],[1.65,-.2,0],G);rounded(root,[1.95,.16,1.3],[1.65,.3,0],B);rounded(root,[.65,.12,.55],[1.65,.46,0],D);
-  tube(root,[[-.55,-.1,0],[-.2,.25,0],[.2,.25,0],[.55,-.1,0]],.035,O);
+  /* Industrial lockstitch sewing machine on a compact worktable. */
+  rounded(root,[3.2,.22,1.75],[0,-.78,0],B,.08);
+  for(const x of [-1.25,1.25])rounded(root,[.12,.82,.12],[x,-.25,-.48],D,.035);
+  rounded(root,[2.85,.12,.2],[0,.2,-.48],B,.04);
+  rounded(root,[1.72,.86,.72],[-.05,.45,-.02],G,.12);
+  rounded(root,[1.22,.62,.76],[.35,.45,.18],P,.09);
+  rounded(root,[.9,.28,.82],[.48,.75,.2],O,.07);
+  rounded(root,[.18,.72,.18],[.82,.08,.27],B,.04);
+  add(root,geoCylinder(.055,.62,14),D,[.82,-.32,.27]);
+  add(root,geoCylinder(.2,.34,18),O,[-.78,1.02,-.12]);
+  add(root,geoCylinder(.09,.48,16),P,[-.78,1.32,-.12]);
+  tube(root,[[-.78,1.52,-.12],[-.45,1.2,-.1],[.28,1.16,.12],[.82,.92,.25]],.025,O);
+  rounded(root,[.82,.08,.72],[.15,-.57,.2],D,.04);
  }else if(name==="connected-cable"){
-  rounded(root,[1.65,1.25,1.2],[-1.55,-.1,0],G);rounded(root,[1.65,1.25,1.2],[1.55,-.1,0],B);rounded(root,[.9,.16,.72],[-1.55,.62,0],O);rounded(root,[.9,.16,.72],[1.55,.62,0],D);
-  tube(root,[[-.72,.3,0],[-.38,1.05,0],[.38,1.05,0],[.72,.3,0]],.075,O);add(root,geoSphere(.16),P,[0,1.05,0]);
+  /* Wide-format industrial digital printer with feed rollers and control panel. */
+  rounded(root,[3.55,.52,2.05],[0,-.72,0],B,.1);
+  rounded(root,[3.12,1.62,1.82],[0,.35,-.12],G,.14);
+  rounded(root,[2.5,.72,.12],[0,.28,.84],B,.08);
+  rounded(root,[2.28,.48,.08],[0,.27,.93],D,.05);
+  rounded(root,[.72,.52,.08],[-.92,.62,.98],P,.05);
+  rounded(root,[.48,.055,.04],[-.92,.78,1.04],O,.02);
+  for(let i=0;i<4;i++)rounded(root,[.09,.16,.04],[-1.12+i*.14,.52,1.04],O,.02);
+  for(const x of [-1.12,-.38,.38,1.12])add(root,geoCylinder(.13,.16,18),D,[x,-.37,.92],[Math.PI/2,0,0]);
+  rounded(root,[2.2,.045,1.18],[0,-.28,1.48],P,.025);
+  rounded(root,[.42,.18,.3],[1.42,.25,.48],O,.045);
+  inst(root,roundedGeometry([.07,.72,.055],.02,2),B,Array.from({length:5},(_,i)=>({p:[-1.25+i*.2,.25,-1.05]})));
  }else if(name==="conveyor-stations"){
-  rounded(root,[7,.2,1.05],[0,-.68,0],B);for(let i=0;i<5;i++){const x=(i-2)*1.38;rounded(root,[.78,.82,.78],[x,-.08,0],i===0?O:G);rounded(root,[.62,.14,.62],[x,.4,0],i===4?D:B);}
-  const carton=rounded(root,[.48,.46,.48],[-2.6,-.03,.72],O);motion.push({o:carton,t:"carton"});
- }else if(name==="coin-towers"){coinStack(root,-1.45,10,G);coinStack(root,1.45,3,O);rounded(root,[1.35,.1,.9],[-1.45,-.58,0],B);rounded(root,[1.35,.1,.9],[1.45,-.58,0],B);
+  /* Industrial carton conveyor with inspection arch and packing station. */
+  rounded(root,[6.8,.28,1.35],[0,-.86,0],B,.08);
+  for(let i=0;i<13;i++)add(root,geoCylinder(.13,1.18,16),G,[-3+i*.5,-.62,0],[0,0,Math.PI/2]);
+  for(const x of [-2.7,2.7])for(const z of [-.48,.48])rounded(root,[.16,.78,.16],[x,-.28,z],D,.035);
+  rounded(root,[.2,1.5,1.25],[.1,.08,-.12],O,.06);
+  rounded(root,[.12,.28,.12],[.1,-.68,-.12],B,.025);
+  rounded(root,[.88,.12,.75],[-1.75,-.12,.12],O,.04);
+  rounded(root,[.88,.12,.75],[.2,-.12,.12],P,.04);
+  rounded(root,[.88,.12,.75],[1.85,-.12,.12],D,.04);
+  for(const x of [-1.75,.2,1.85])rounded(root,[.12,.48,.12],[x,.18,.12],B,.025);
+ }else if(name==="coin-towers"){
+  /* Hydraulic press: heavy bed, twin columns and a central ram. */
+  rounded(root,[3.7,.48,2.45],[0,-.82,0],B,.1);
+  rounded(root,[3.25,.18,2.12],[0,-.48,0],D,.06);
+  for(const x of [-1.28,1.28])rounded(root,[.22,2.55,.24],[x,.82,-.55],G,.06);
+  rounded(root,[3.12,.42,.42],[0,2.05,-.55],B,.08);
+  rounded(root,[1.72,.72,1.12],[0,1.35,-.18],O,.08);
+  rounded(root,[1.28,.3,.86],[0,.78,.08],D,.06);
+  rounded(root,[2.55,.12,1.42],[0,-.12,.18],G,.05);
+  add(root,geoCylinder(.2,.7,20),B,[0,.28,.08]);
+  rounded(root,[.55,.16,.55],[0,-.3,.08],O,.04);
+  for(const x of [-1.45,1.45])add(root,geoCylinder(.1,.12,16),O,[x,-.2,.9],[Math.PI/2,0,0]);
  }else if(name==="revenue-streams"){
-  [-2,0,2].forEach((x,i)=>{rounded(root,[1.1,.7,.92],[x,-.28,0],i===1?O:G);rounded(root,[.9,.12,.72],[x,.15,0],D);});
-  tube(root,[[-2,.25,0],[-1.2,.7,0],[-.4,.25,0]],.055,O);tube(root,[[0,.25,0],[.8,.7,0],[1.6,.25,0]],.055,O);
+  /* Three rentable production assets: embroidery, digital print and packaging. */
+  const xs=[-2.15,0,2.15];
+  xs.forEach((x,i)=>{
+   rounded(root,[1.62,.3,1.38],[x,-.82,0],B,.07);
+   rounded(root,[1.35,1.35,1.12],[x,.05,-.12],i===1?G:P,.1);
+   rounded(root,[1.05,.58,.1],[x,.12,.48],B,.05);
+   rounded(root,[.7,.12,.08],[x,.32,.55],O,.025);
+   rounded(root,[.18,.55,.18],[x+.36,-.42,.42],D,.035);
+   if(i===0){add(root,geoCylinder(.17,.35,18),O,[x-.35,.92,-.1]);add(root,geoCylinder(.08,.4,14),P,[x-.35,1.25,-.1]);}
+   if(i===1){rounded(root,[.65,.18,.52],[x,.82,-.12],O,.04);add(root,geoCylinder(.12,.22,18),D,[x-.42,-.22,.65],[Math.PI/2,0,0]);}
+   if(i===2){rounded(root,[.92,.3,.68],[x,.88,-.1],O,.05);rounded(root,[.78,.08,.54],[x,1.08,-.1],D,.025);}
+  });
  }else if(name==="sdg-gears"){
-  const a=add(root,gearGeo(.9),O,[-1.05,0,0]),b=add(root,gearGeo(.58),G,[.55,-.38,.1]);motion.push({o:a,t:"gear"},{o:b,t:"gear",rev:true});rounded(root,[1.15,1.15,.7],[2,-.1,0],D);
+  /* Injection-moulding machine with hopper, clamping unit and control screen. */
+  rounded(root,[4.2,.52,2.5],[0,-.82,0],B,.1);
+  rounded(root,[2.05,1.82,1.72],[-.92,.42,-.12],G,.1);
+  rounded(root,[1.25,1.52,1.62],[1.12,.28,-.12],D,.09);
+  rounded(root,[.28,1.62,.32],[.12,.4,-.12],O,.05);
+  rounded(root,[1.3,.2,1.4],[.42,-.42,.05],G,.05);
+  add(root,new THREE.CylinderGeometry(.22,.52,.72,6),O,[-.65,1.72,-.12]);
+  rounded(root,[.82,.62,.1],[-1.15,.78,.82],P,.05);
+  rounded(root,[.58,.07,.04],[-1.15,.96,.9],O,.02);
+  add(root,geoCylinder(.16,.5,18),B,[1.42,.72,.62],[Math.PI/2,0,0]);
+  tube(root,[[-.65,1.4,-.12],[-.3,1.4,-.12],[.08,1.05,-.12]],.07,D);
  }else if(name==="lock-shield"){
-  const sh=new THREE.Shape();sh.moveTo(0,1.5);sh.lineTo(1.18,1);sh.lineTo(1.05,-.3);sh.lineTo(0,-1.1);sh.lineTo(-1.05,-.3);sh.lineTo(-1.18,1);sh.closePath();
-  const sg=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelSegments:3,bevelSize:.04,bevelThickness:.04});GEOS.set("shield",sg);add(root,sg,G,[0,.05,-.2]);
-  const arc=add(root,new THREE.TorusGeometry(.48,.12,8,24,Math.PI),O,[0,.48,.2]);arc.rotation.z=Math.PI;rounded(root,[1.35,.92,.24],[0,-.28,.22],B);rounded(root,[.16,.38,.12],[0,-.28,.38],O);
+  /* Quality-control optical inspection station with scan arch and monitor. */
+  rounded(root,[3.7,.3,1.55],[0,-.82,0],B,.08);
+  for(let i=0;i<9;i++)add(root,geoCylinder(.1,1.34,14),G,[-1.55+i*.39,-.62,0],[0,0,Math.PI/2]);
+  for(const x of [-.82,.82])rounded(root,[.18,1.75,.2],[x,.12,-.18],D,.04);
+  rounded(root,[1.95,.18,.24],[0,1.02,-.18],O,.05);
+  rounded(root,[.55,.44,.08],[0,.72,.02],B,.04);
+  rounded(root,[.42,.28,.04],[0,.73,.08],P,.03);
+  rounded(root,[.68,.82,.55],[1.42,.42,-.22],G,.07);
+  rounded(root,[.5,.32,.08],[1.42,.55,.1],B,.04);
+  rounded(root,[.38,.18,.04],[1.42,.56,.16],O,.025);
+  rounded(root,[.58,.52,.55],[0,-.12,.08],O,.05);
  }else if(name==="factory-mini"){
   rounded(root,[2.65,.22,1.8],[0,-.72,0],B,.08);
   for(const x of [-.92,.92])rounded(root,[.16,1.55,.18],[x,.08,-.48],B,.045);
@@ -119,8 +186,17 @@ function build(name,mobile=false){
   rounded(root,[1.9,.14,1.62],[0,.72,-.72],O,.065).rotation.x=-.48;
   rounded(root,[1.55,.055,1.22],[0,-.48,0],D,.035);
  }else if(name==="final-product"){
-  rounded(root,[1.85,1.42,1.5],[0,-.05,0],O);rounded(root,[1.9,.16,1.56],[0,.74,0],D);rounded(root,[.12,1.45,1.58],[0,-.05,.02],P);
-  const sp=add(root,new THREE.OctahedronGeometry(.24),L,[1.55,1.15,.25]);motion.push({o:sp,t:"sparkle"});
+  /* Finished, labelled product cartons arranged on a shipping pallet. */
+  rounded(root,[3.25,.22,2.35],[0,-.98,0],B,.07);
+  for(let row=0;row<2;row++)for(let col=0;col<3;col++){
+   const x=(col-1)*.98,z=(row-.5)*.88,y=-.32+(row===1?.82:0);
+   rounded(root,[.88,.72,.78],[x,y,z],col===1?O:G,.07);
+   rounded(root,[.9,.09,.8],[x,y+.36,z],D,.035);
+   rounded(root,[.08,.42,.025],[x,y,z+.402],P,.012);
+   rounded(root,[.36,.22,.035],[x,y+.02,z+.42],B,.02);
+  }
+  for(let i=0;i<4;i++)rounded(root,[.1,.14,2.1],[-1.38+i*.92,-.82,0],D,.02);
+ 
  }
  addShadow(root);mergeStatic(root,motion);root.userData.motion=motion;root.visible=false;return root;
 }
@@ -154,18 +230,18 @@ export function mountScene(canvas,initial="hero-machine",options={}){
  function degrade(){if(tier===0&&ratio>1){tier=1;ratio=Math.max(1,ratio-.2);renderer.setPixelRatio(ratio);resize();}else if(tier===1){tier=2;samples=[];}else if(tier>=2&&options.onSlow)options.onSlow();}
  function buildOne(name){if(groups.has(name))return groups.get(name);const g=build(name,mobile);scene.add(g);groups.set(name,g);return g;}
  const warnedUnknown=new Set();
- function setPreset(name){if(!ALL_PRESETS.includes(name)){if(!warnedUnknown.has(name)){warnedUnknown.add(name);console.warn("[ShilpoShare 3D] Unknown preset \""+name+"\"; using hero-machine.");}name="hero-machine";}if(name===currentName)return;if(!groups.has(name)){pendingName=name;return;}const next=groups.get(name),old=current;current=next;currentName=name;pendingName=name;motionUntil=performance.now()+(reduced?0:720);next.visible=true;next.scale.setScalar(.92);if(old&&old!==next&&!reduced)transition={from:old,to:next,start:performance.now()};else{if(old&&old!==next)old.visible=false;next.scale.setScalar(1);}resize();request();window.dispatchEvent(new CustomEvent("ss3d:preset",{detail:{name}}));}
- function preload(){if(APP_PRESETS.includes(initial)){const first=buildOne(initial);current=first;currentName=initial;first.visible=true;motionUntil=performance.now()+(reduced?0:850);}let i=0;const step=deadline=>{if(disposed)return;let count=0;while(i<names.length&&(deadline?.timeRemaining?.()>5||count===0)){const n=names[i++],g=buildOne(n);if(n===initial){current=g;currentName=n;g.visible=true;motionUntil=performance.now()+(reduced?0:850);}count++;}if(i<names.length){if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),60);}else{if(pendingName!==currentName)setPreset(pendingName);resize();renderer.render(scene,camera);request();window.dispatchEvent(new CustomEvent("ss3d:ready"));}};if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),80);}
+ function setPreset(name){if(!ALL_PRESETS.includes(name)){if(!warnedUnknown.has(name)){warnedUnknown.add(name);console.warn("[ShilpoShare 3D] Unknown preset \""+name+"\"; using hero-machine.");}name="hero-machine";}if(name===currentName)return;if(!groups.has(name)){pendingName=name;return;}const next=groups.get(name),old=current;current=next;currentName=name;pendingName=name;motionUntil=0;next.visible=true;next.scale.setScalar(1);if(old&&old!==next)old.visible=false;transition=null;resize();request();window.dispatchEvent(new CustomEvent("ss3d:preset",{detail:{name}}));}
+ function preload(){if(APP_PRESETS.includes(initial)){const first=buildOne(initial);current=first;currentName=initial;first.visible=true;motionUntil=0;}let i=0;const step=deadline=>{if(disposed)return;let count=0;while(i<names.length&&(deadline?.timeRemaining?.()>5||count===0)){const n=names[i++],g=buildOne(n);if(n===initial){current=g;currentName=n;g.visible=true;motionUntil=performance.now()+(reduced?0:850);}count++;}if(i<names.length){if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),60);}else{if(pendingName!==currentName)setPreset(pendingName);resize();renderer.render(scene,camera);request();window.dispatchEvent(new CustomEvent("ss3d:ready"));}};if(window.requestIdleCallback)requestIdleCallback(step,{timeout:1000});else setTimeout(()=>step(null),80);}
  function themeChange(){const light=document.documentElement.dataset.theme==="light";renderer.toneMappingExposure=light?1.02:1.16;if(outlineMaterial){outlineMaterial.color.setHex(light?0x393633:0x0E0E0E);outlineMaterial.opacity=light?.58:.72;}hemi.intensity=light?1.2:1.55;rim.intensity=light?.82:1.05;for(const [key,m] of MATS){const base=Number(String(key).split(":")[0]);if(Number.isFinite(base)&&m.color)m.color.setHex(light&&base===C.black?0x393633:base);if(m.isMeshStandardMaterial)m.envMapIntensity=light?.58:.82;}request();}
  const themeObs=new MutationObserver(themeChange);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});themeChange();
  const resizeObs=new ResizeObserver(resize);resizeObs.observe(canvas);
  function visibility(){paused=document.hidden||!document.hasFocus();if(!paused){last=0;renderer.render(scene,camera);request();}}
  document.addEventListener("visibilitychange",visibility);window.addEventListener("blur",visibility);window.addEventListener("focus",visibility);
  let pointerFrame=0;function pointerMove(e){if(mobile)return;target.x=Math.max(-.12,Math.min(.12,(e.clientX/innerWidth-.5)*.18));target.y=Math.max(-.08,Math.min(.08,(e.clientY/innerHeight-.5)*.12));if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;request();});}
- if(!mobile){canvas.addEventListener("pointermove",pointerMove,{passive:true});canvas.addEventListener("pointerleave",()=>{target.x=0;target.y=0;request();});}
+ /* Static showcase: no pointer-driven model movement. */
  function lost(e){e.preventDefault();paused=true;canvas.dataset.webglLost="true";}function restored(){paused=document.hidden||!document.hasFocus();delete canvas.dataset.webglLost;if(!paused){resize();request();}}
  canvas.addEventListener("webglcontextlost",lost);canvas.addEventListener("webglcontextrestored",restored);
- function dispose(){if(disposed)return;disposed=true;window.removeEventListener("pagehide",dispose);if(raf)cancelAnimationFrame(raf);if(pointerFrame)cancelAnimationFrame(pointerFrame);resizeObs.disconnect();themeObs.disconnect();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("blur",visibility);window.removeEventListener("focus",visibility);canvas.removeEventListener("pointermove",pointerMove);canvas.removeEventListener("webglcontextlost",lost);canvas.removeEventListener("webglcontextrestored",restored);scene.clear();for(const g of GEOS.values())g.dispose();for(const m of MATS.values())m.dispose();environment.dispose();shadowTexture?.dispose();GEOS.clear();MATS.clear();renderer.dispose();renderer.forceContextLoss();delete window.__ss3dDebug;}
+ function dispose(){if(disposed)return;disposed=true;window.removeEventListener("pagehide",dispose);if(raf)cancelAnimationFrame(raf);if(pointerFrame)cancelAnimationFrame(pointerFrame);resizeObs.disconnect();themeObs.disconnect();document.removeEventListener("visibilitychange",visibility);window.removeEventListener("blur",visibility);window.removeEventListener("focus",visibility);canvas.removeEventListener("webglcontextlost",lost);canvas.removeEventListener("webglcontextrestored",restored);scene.clear();for(const g of GEOS.values())g.dispose();for(const m of MATS.values())m.dispose();environment.dispose();shadowTexture?.dispose();GEOS.clear();MATS.clear();renderer.dispose();renderer.forceContextLoss();delete window.__ss3dDebug;}
  window.addEventListener("pagehide",dispose,{once:true});window.__ss3dDebug={renderer,getMetrics:()=>({preset:currentName,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,pixelRatio:ratio,qualityTier:tier}),measurePresets:()=>{const out={};for(const [name,g] of groups){for(const q of groups.values())q.visible=false;g.visible=true;renderer.render(scene,camera);const refs=new Set();g.traverse(o=>{if(o.geometry)refs.add(o.geometry);});out[name]={calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:refs.size,gpuGeometriesTotal:renderer.info.memory.geometries};}if(current)current.visible=true;renderer.render(scene,camera);return out;},setPreset};
- preload();return{setPreset,play(){paused=false;motionUntil=performance.now()+4500;request();},dispose,get currentPreset(){return currentName;},getMetrics:()=>window.__ss3dDebug?.getMetrics()};
+ preload();return{setPreset,play(){paused=false;motionUntil=0;request();},dispose,get currentPreset(){return currentName;},getMetrics:()=>window.__ss3dDebug?.getMetrics()};
 }
