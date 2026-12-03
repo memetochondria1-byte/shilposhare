@@ -295,42 +295,33 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 }
 </style>
 
-<style id="industrial-machinery-accents">
-/* Large industrial photo accents live only in the unused right-side intro space.
-   They are decorative, non-interactive, and removed when the viewport is too narrow. */
-.ss-section .wrap,.ss-solution .wrap{position:relative}
-.ss-machine-visual{display:none}
-@media(min-width:1200px){
-  .ss-machine-visual{
-    display:flex;position:absolute;z-index:0;right:0;top:4px;
-    width:clamp(290px,27vw,370px);height:290px;margin:0;
-    align-items:center;justify-content:center;pointer-events:none;
-    background:radial-gradient(ellipse,rgba(217,119,87,.13),rgba(217,119,87,0) 70%);
-    -webkit-mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.82) 68%,transparent 88%);
-    mask-image:radial-gradient(ellipse at center,#000 48%,rgba(0,0,0,.82) 68%,transparent 88%);
-  }
-  .ss-machine-visual img{
-    display:block;width:100%;height:100%;max-width:100%;max-height:100%;
-    object-fit:contain;object-position:center;
-    filter:drop-shadow(0 22px 24px rgba(0,0,0,.24)) saturate(.86);
-  }
-  #problem .ss-machine-visual{top:0;height:300px}
-  #solution .ss-machine-visual{top:-4px;height:270px;width:clamp(280px,25vw,350px)}
-  #solution .ss-machine-visual img{mix-blend-mode:multiply;filter:drop-shadow(0 16px 18px rgba(14,14,14,.16)) saturate(.82)}
-  #owners .ss-machine-visual{top:0;height:320px;width:clamp(300px,27vw,370px)}
-  /* Keep all existing copy and controls above the decorative image layer. */
-  #problem .wrap>*:not(.ss-machine-visual),
-  #solution .wrap>*:not(.ss-machine-visual),
-  #owners .wrap>*:not(.ss-machine-visual){position:relative;z-index:1}
-}
-@media(max-width:1199px){
-  .ss-machine-visual{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .ss-machine-visual img{filter:none!important}
-}
-</style>
 
+
+<style id="ss-3d-machinery-accents">
+/* Transparent, custom 3D-style machinery renders; only occupy the wide unused
+   right margin beside the introductory copy in these two sections. */
+#problem .wrap,#owners .wrap{position:relative}
+.ss-3d-machine{display:none}
+@media(min-width:1100px){
+  .ss-3d-machine{
+    display:flex;position:absolute;right:0;top:0;
+    width:clamp(230px,23vw,320px);height:clamp(205px,24vw,300px);
+    margin:0;align-items:center;justify-content:center;
+    pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at 52% 58%,rgba(217,119,87,.13),rgba(217,119,87,0) 72%);
+  }
+  .ss-3d-machine img{
+    display:block;width:100%;height:100%;object-fit:contain;
+    object-position:center;filter:drop-shadow(0 22px 24px rgba(0,0,0,.32));
+  }
+  #problem .ss-3d-machine{top:0}
+  #owners .ss-3d-machine{top:205px;width:clamp(230px,23vw,310px);height:270px}
+  #problem .wrap>*:not(.ss-3d-machine),
+  #owners .wrap>*:not(.ss-3d-machine){position:relative;z-index:1}
+}
+@media(max-width:1099px){.ss-3d-machine{display:none!important}}
+@media(prefers-reduced-motion:reduce){.ss-3d-machine img{filter:none}}
+</style>
 </head>
 <body>
 
@@ -367,7 +358,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 
 <section class="ss-section" id="problem">
  <div class="wrap">
-  <figure class="ss-machine-visual ss-machine-visual--laser" aria-hidden="true"><img src="https://ifdalivestorage.blob.core.windows.net/user-uploads/1009203/mid-size/631203/ec0e63b7-7995-4712-9945-456322eef2f2/fibermak-06.jpg" alt="" width="640" height="480" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></figure>
+  <figure class="ss-3d-machine ss-3d-machine--cnc" aria-hidden="true"><img src="assets/machinery/cnc-milling-render.svg" alt="" width="900" height="700" loading="lazy" decoding="async"></figure>
   <div class="ss-kicker ss-reveal" data-bn="সমস্যা / THE PROBLEM" data-en="The Problem">সমস্যা / THE PROBLEM</div>
   <h2 class="ss-heading ss-reveal" data-bn="সম্ভাবনা আছে। <span>সংযোগ নেই।</span>" data-en="The opportunity is there. <span>The connection is missing.</span>">সম্ভাবনা আছে। <span>সংযোগ নেই।</span></h2>
   <p class="ss-sub ss-reveal" data-bn="একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।" data-en="New entrepreneurs need machinery and production access. Meanwhile, factory owners have idle capacity—with no simple way to connect the two.">একদিকে নতুন উদ্যোক্তার দরকার মেশিন ও উৎপাদন সুবিধা। অন্যদিকে কারখানার অনেক মেশিন অব্যবহৃত পড়ে থাকে—দুই পক্ষের মধ্যে কার্যকর সংযোগ নেই।</p>
@@ -400,7 +391,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 
 <section class="ss-solution" id="solution">
  <div class="wrap">
-  <figure class="ss-machine-visual ss-machine-visual--cnc" aria-hidden="true"><img src="https://www.dmcgengineering.com/cnc2a.png" alt="" width="640" height="480" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></figure>
+  
   <div class="ss-kicker ss-reveal" data-bn="আমাদের সমাধান / OUR SOLUTION" data-en="Our Solution">আমাদের সমাধান / OUR SOLUTION</div>
   <h2 class="ss-heading ss-reveal" data-bn="একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span>" data-en="One platform. <span>Three simple steps.</span>">একটি প্ল্যাটফর্ম। <span>তিনটি সহজ ধাপ।</span></h2>
   <p class="ss-sub ss-reveal" data-bn="ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।" data-en="ShilpoShare turns idle factory capacity into accessible production opportunities for entrepreneurs.">ShilpoShare কারখানার অব্যবহৃত সক্ষমতাকে উদ্যোক্তার উৎপাদনের সুযোগে পরিণত করে।</p>
@@ -506,7 +497,7 @@ html[data-theme="light"] .hero-eyebrow{color:#9c4d35;background:rgba(217,119,87,
 </section>
 <section class="ss-section" id="owners" data-no-3d="true">
  <div class="wrap">
-  <figure class="ss-machine-visual ss-machine-visual--press" aria-hidden="true"><img src="https://ilrorwxhlpkmlm5m.ldycdn.com/cloud/lmBpiKmnloSRilkkolkpkq/hydraulic-press-Distributor.jpg" alt="" width="640" height="480" loading="lazy" decoding="async" onerror="this.closest('figure').hidden=true"></figure>
+  <figure class="ss-3d-machine ss-3d-machine--press" aria-hidden="true"><img src="assets/machinery/hydraulic-press-render.svg" alt="" width="900" height="700" loading="lazy" decoding="async"></figure>
   <div class="ss-kicker ss-reveal" data-bn="কারখানার মালিক / FACTORY OWNERS" data-en="Factory Owners">কারখানার মালিক / FACTORY OWNERS</div>
   <h2 class="ss-heading ss-reveal" data-bn="অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span>" data-en="Earn from your <span>idle capacity.</span>">অব্যবহৃত সক্ষমতা থেকে <span>আয় করুন।</span></h2>
   <p class="ss-sub ss-reveal" data-bn="আপনার মেশিন ও কর্মক্ষেত্রের খালি সময় ShilpoShare-এ তালিকাভুক্ত করার আগ্রহ জানান।" data-en="Tell us you're interested in listing your available machines and workspace on ShilpoShare.">আপনার মেশিন ও কর্মক্ষেত্রের খালি সময় ShilpoShare-এ তালিকাভুক্ত করার আগ্রহ জানান।</p>
