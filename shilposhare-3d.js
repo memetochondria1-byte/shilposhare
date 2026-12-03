@@ -35,12 +35,12 @@
   if (window.ShilpoConfig) Object.keys(window.ShilpoConfig).forEach(function (k) { CONFIG[k] = window.ShilpoConfig[k]; });
 
   var INFO = {
-    robot:   { en: '6-axis robot arm',           bn: '৬-অ্যাক্সিস রোবটিক আর্ম', pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
-    delta:   { en: 'Delta pick-and-place robot', bn: 'ডেল্টা প্যাকিং রোবট',      pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
-    printer: { en: 'Enclosed 3D printer',        bn: 'থ্রিডি প্রিন্টার',        pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
-    laser:   { en: 'Gantry laser cutter',        bn: 'লেজার কাটার',            pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
-    cnc:     { en: '5-axis CNC mill',            bn: '৫-অ্যাক্সিস সিএনসি',      pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' },
-    agv:     { en: 'Autonomous delivery bot',    bn: 'অটোনোমাস ডেলিভারি বট',   pr: 'ভাড়া আলোচনা সাপেক্ষ / Rate varies' }
+    robot:   { en: '6-axis robot arm',           bn: '৬-অ্যাক্সিস রোবটিক আর্ম', pr: '৳৫০০ / ঘণ্টা' },
+    delta:   { en: 'Delta pick-and-place robot', bn: 'ডেল্টা প্যাকিং রোবট',      pr: '৳৪২০ / ঘণ্টা' },
+    printer: { en: 'Enclosed 3D printer',        bn: 'থ্রিডি প্রিন্টার',        pr: '৳৩০০ / ঘণ্টা' },
+    laser:   { en: 'Gantry laser cutter',        bn: 'লেজার কাটার',            pr: '৳৩৫০ / ঘণ্টা' },
+    cnc:     { en: '5-axis CNC mill',            bn: '৫-অ্যাক্সিস সিএনসি',      pr: '৳৮০০ / ঘণ্টা' },
+    agv:     { en: 'Autonomous delivery bot',    bn: 'অটোনোমাস ডেলিভারি বট',   pr: '৳২৫০ / ঘণ্টা' }
   };
 
   /* ---------- DOM ---------- */
