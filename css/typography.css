@@ -1,20 +1,17 @@
-/* ShilpoShare — shared typography.
-   Let component-level mono/display font choices remain intact. */
-@font-face{
-  font-family:"Li Ador Noirrit";
-  src:url("../fonts/li-ador-noirrit-av2-basic.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 500;
-  font-display:swap;
-}
-
-/* The supplied Li Ador Noirrit subset is Latin-only; Bengali falls back per glyph. */
+/* ShilpoShare — deterministic Latin + Bengali typography.
+   Google Fonts serves separate @font-face files with unicode-range subsets:
+   Inter for Latin; Noto Sans Bengali for Bengali. Both include real 400–900 weights
+   and font-display: swap. System fonts remain the final offline fallback. */
 :root{
-  --ss-font-body:"Li Ador Noirrit","Ador","Noto Sans Bengali",system-ui,sans-serif;
+  --ss-font-latin:"Inter",system-ui,sans-serif;
+  --ss-font-bengali:"Noto Sans Bengali",system-ui,sans-serif;
+  --ss-font-body:var(--ss-font-latin),var(--ss-font-bengali),system-ui,sans-serif;
 }
 html,body{
   font-family:var(--ss-font-body);
+  font-synthesis:none;
 }
 button,input,select,textarea{
   font-family:inherit;
+  font-synthesis:none;
 }
