@@ -678,7 +678,7 @@ async function boot() {
   const paintLanguage=()=>{
     if(!languageButton)return;
     const isBn=bn();
-    languageButton.innerHTML=isBn?'<span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">BN</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';
+    languageButton.innerHTML=isBn?'<span class="lang-choice is-active">বাংলা</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">বাংলা</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';
     languageButton.setAttribute("aria-label",isBn?"Switch to English":"Switch to Bengali");
   };
   paintLanguage();
