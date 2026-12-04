@@ -1,4 +1,4 @@
-import {t,language,setLanguage} from "./i18n.js?v=30";
+import {t,language} from "./i18n.js?v=30";
 import {el,button} from "./ui.js?v=30";
 export async function mountLayout(){
  const oldHeader=document.querySelector("#sharedHeader"),oldFooter=document.querySelector("#sharedFooter");
@@ -9,12 +9,10 @@ export async function mountLayout(){
  const links=[["/",language()==="bn"?"হোম":"Home","Home"],["/factories",t("factories"),"Factories"],["/owner-listing",language()==="bn"?"কারখানা তালিকাভুক্ত করুন":"List your factory","List your factory"]];
  links.forEach(([href,bn,en])=>nav.append(el("a",{"data-route":"",href:"#"+href,"data-bn":bn,"data-en":en,text:language()==="bn"?bn:en})));
  const right=el("div",{class:"nav-right"});
- const lang=button("","ghost",{id:"languageToggle",class:"lang-toggle","aria-label":"Switch language"});
- const theme=button("☀ Light","ghost",{"data-theme-toggle":"",class:"theme-toggle","aria-label":"Switch to light mode"});
  const cta=el("a",{class:"nav-cta",href:"#/factories","data-bn":"বুকিং শুরু করুন ↗","data-en":"Start booking ↗",text:language()==="bn"?"বুকিং শুরু করুন ↗":"Start booking ↗"});
  const account=el("div",{id:"accountNav",class:"account-nav"});
  const menu=button("☰","ghost",{class:"menu",id:"appMenuBtn","aria-expanded":"false","aria-controls":"navLinks","aria-label":"Open menu"});
- const paintLanguage=()=>{const bn=language()==="bn";lang.innerHTML=bn?'<span class="lang-choice is-active">BN</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">BN</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';lang.setAttribute("aria-label",bn?"Switch to English":"Switch to Bengali");};paintLanguage();right.append(lang,theme,cta,account,menu);inner.append(brand,nav,right);header.append(inner);
+ right.append(cta,account,menu);inner.append(brand,nav,right);header.append(inner);
  const footer=el("footer",{class:"ss-footer"});
  const fInner=el("div",{class:"wrap ss-footer-inner"});
  const brandBlock=el("div",{},[el("div",{class:"ss-footer-brand"},[el("img",{class:"footer-brand-logo",src:"assets/shilposhare-logo.svg",alt:""}),el("span",{text:"ShilpoShare"})]),el("small",{text:language()==="bn"?"কারখানার সক্ষমতা, সবার জন্য।":"Access the factory capacity you need."}),el("small",{class:"ai-assets-note",text:language()==="bn"?"চিত্রগুলোর উৎস নিশ্চিতকরণ বাকি · README দেখুন।":"Illustration origins pending confirmation · see README."}),el("small",{class:"prototype-note",text:language()==="bn"?"Prototype preview · কোনো real data save হয় না।":"Prototype preview · no real data is saved."})]);
@@ -27,6 +25,6 @@ export async function mountLayout(){
  const menuBtn=header.querySelector("#appMenuBtn");
  menuBtn.addEventListener("click",()=>{const open=nav.classList.toggle("is-open");menuBtn.setAttribute("aria-expanded",String(open));});
  nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove("is-open");menuBtn.setAttribute("aria-expanded","false");}});
- document.addEventListener("ss:language",()=>{nav.querySelectorAll("[data-bn][data-en]").forEach(a=>a.textContent=a.dataset[language()]);cta.textContent=cta.dataset[language()];paintLanguage();demo.querySelector(".demo-badge").textContent=language()==="bn"?"ডেমো মোড":"DEMO MODE";brandBlock.querySelector(".ai-assets-note").textContent=language()==="bn"?"চিত্রগুলোর উৎস নিশ্চিতকরণ বাকি · README দেখুন।":"Illustration origins pending confirmation · see README.";brandBlock.querySelector(".prototype-note").textContent=language()==="bn"?"Prototype preview · কোনো real data save হয় না।":"Prototype preview · no real data is saved.";demo.querySelector("#resetDemo").textContent=language()==="bn"?"ডেমো ডেটা রিসেট":"Reset demo data";});
+ document.addEventListener("ss:language",()=>{nav.querySelectorAll("[data-bn][data-en]").forEach(a=>a.textContent=a.dataset[language()]);cta.textContent=cta.dataset[language()];demo.querySelector(".demo-badge").textContent=language()==="bn"?"ডেমো মোড":"DEMO MODE";brandBlock.querySelector(".ai-assets-note").textContent=language()==="bn"?"চিত্রগুলোর উৎস নিশ্চিতকরণ বাকি · README দেখুন।":"Illustration origins pending confirmation · see README.";brandBlock.querySelector(".prototype-note").textContent=language()==="bn"?"Prototype preview · কোনো real data save হয় না।":"Prototype preview · no real data is saved.";demo.querySelector("#resetDemo").textContent=language()==="bn"?"ডেমো ডেটা রিসেট":"Reset demo data";});
  return {header,footer};
 }
