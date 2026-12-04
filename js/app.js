@@ -1,6 +1,6 @@
 import "./theme.js";
 import * as api from "./data/api.js?v=30";
-import { initI18n, t, setLanguage, language } from "./i18n.js?v=30";
+import { initI18n, t, language } from "./i18n.js?v=30";
 import { route, startRouter, navigate } from "./router.js?v=30";
 import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=30";
 import { el, toast, factoryImg } from "./ui.js?v=30";
@@ -674,20 +674,10 @@ async function boot() {
   await initI18n();
   await mountLayout();
   await renderNavbar();
-  const languageButton=$("#languageToggle");
-  const paintLanguage=()=>{
-    if(!languageButton)return;
-    const isBn=bn();
-    languageButton.innerHTML=isBn?'<span class="lang-choice is-active">বাংলা</span><span class="lang-divider">/</span><span class="lang-choice">EN</span>':'<span class="lang-choice">বাংলা</span><span class="lang-divider">/</span><span class="lang-choice is-active">EN</span>';
-    languageButton.setAttribute("aria-label",isBn?"Switch to English":"Switch to Bengali");
-  };
-  paintLanguage();
-  languageButton?.addEventListener("click",async()=>{await setLanguage(bn()?"en":"bn");paintLanguage();window.dispatchEvent(new Event("hashchange"));await renderNavbar();});
   $("#resetDemo")?.addEventListener("click",async()=>{
     if(!confirm(tr("ডেমো ডেটা reset হবে। চালিয়ে যাবেন?","Demo data will reset. Continue?")))return;
     await api.resetDemoData();await renderNavbar();toast(tr("Demo data reset হয়েছে।","Demo data reset."),"success");navigate("/");
   });
-  document.addEventListener("ss:language",paintLanguage);
   window.addEventListener("hashchange",()=>renderNavbar());
   await startRouter();
   document.documentElement.dataset.appReady = "true";
