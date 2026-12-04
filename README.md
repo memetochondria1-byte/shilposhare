@@ -72,7 +72,8 @@ The roadmap and SDG cards show proposed pilot targets, not achieved impact. Vali
 - Inline and standalone SVG illustrations/icons
 - Three.js r160, locally vendored for the landing-page and demo 3D visuals
 - GSAP 3.12.5 and ScrollTrigger 3.12.5 are present in `vendor/`, but are not loaded by the current page scripts
-- Local Ador Bold font file: `fonts/ador-bold.ttf`
+- Typography: restored local `Ador Bold` (`fonts/ador-bold.ttf`) for headings and selected bold display text; Inter for Latin body copy and Noto Sans Bengali for Bengali body copy, with `font-display: swap`, `font-synthesis: none` and system fallbacks.
+- Font license note: Ador Bold source and redistribution permission documented noy, font provider er sathe confirm korte hobe.
 - Browser-native DOM, URL/hash routing, URLSearchParams, IntersectionObserver, requestAnimationFrame and native form validation
 - Browser `localStorage` is used only for the light/dark theme preference; booking and listing form values are not persisted
 - No frontend framework, package manager or build step
@@ -84,7 +85,6 @@ The roadmap and SDG cards show proposed pilot targets, not achieved impact. Vali
 | Three.js r160 | `vendor/three.module.min.js` | MIT; repository includes `vendor/THREE-LICENSE.txt` |
 | GSAP 3.12.5 | `vendor/gsap.min.js` | GreenSock Standard License; vendored but not loaded by current page scripts. Review the applicable terms at https://gsap.com/standard-license |
 | ScrollTrigger 3.12.5 | `vendor/ScrollTrigger.min.js` | GreenSock Standard License; vendored but not loaded by current page scripts. Review the applicable terms at https://gsap.com/standard-license |
-| Ador Bold | `fonts/ador-bold.ttf` | Source and redistribution permission are not documented in this repository. Confirm with the font provider before redistribution. |
 | Icons and illustrations | Inline SVG and `assets/` | No third-party icon package identified. Individual asset creators/origins are not documented yet. |
 | External CDN / API | None identified in current page scripts | No active external API integration is part of this mockup. |
 

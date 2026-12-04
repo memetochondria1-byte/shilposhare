@@ -166,25 +166,72 @@ async function scrollLazy(page) {
       const height = width <= 767 ? 844 : 900;
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       const errors = [];
+      const fontResponses = [];
+      const legacyFontRequests = [];
+      const adorBoldResponses = [];
+      page.on("request", request => {
+        if (request.url().includes("li-ador-noirrit-av2-basic.woff2")) legacyFontRequests.push(request.url());
+      });
+      page.on("response", response => {
+        if (/fonts.*(googleapis|gstatic).*com/.test(response.url())) {
+          fontResponses.push({ url: response.url(), status: response.status() });
+        }
+        if (response.url().includes("ador-bold.ttf")) adorBoldResponses.push({ url: response.url(), status: response.status() });
+      });
+      page.on("requestfailed", request => {
+        if (/fonts.*(googleapis|gstatic).*com/.test(request.url())) errors.push("font request failed: " + request.url());
+      });
       page.on("console", msg => { if (msg.type() === "error") errors.push("console: " + msg.text()); });
       page.on("pageerror", error => errors.push("pageerror: " + error.message));
       await page.addInitScript(t => localStorage.setItem("shilposhare-theme", t), theme);
       await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
       await waitFor3D(page);
       await page.evaluate(() => document.fonts.ready);
-      await scrollLazy(page);
-      if ([1440,390].includes(width)) {
-        const file = path.join(outDir, `${width}-${theme}-bn.png`);
-        await page.screenshot({ path:file, fullPage:true, animations:"disabled" });
-        report(`screenshot ${path.basename(file)}`, fs.existsSync(file), file);
+      await page.evaluate(() => document.fonts.load('700 16px "Ador"', "ShilpoShare Escrow Gazipur"));
+      report("width=" + width + " theme=" + theme + " Ador Bold font request 200", adorBoldResponses.some(item => item.status === 200), JSON.stringify(adorBoldResponses));
+      if (width === 1920 && theme === "dark") {
+        const fontState = await page.evaluate(() => ({
+          family: getComputedStyle(document.body).fontFamily,
+          interBold: document.fonts.check('700 16px "Inter"', "Escrow protected Verified factory Gazipur Narayanganj EN"),
+          bengaliBold: document.fonts.check('700 16px "Noto Sans Bengali"', "বাংলা শিল্প"),
+          loadedFaces: [...document.fonts].filter(face => face.status === "loaded").map(face => face.family)
+        }));
+        report("bold Latin font ready", fontState.interBold, fontState.family + "; loaded=" + fontState.loadedFaces.join(", "));
+        report("bold Bengali font ready", fontState.bengaliBold, "loaded=" + fontState.loadedFaces.join(", "));
+        report("Google Fonts CSS response 200", fontResponses.some(item => item.url.includes("fonts.googleapis.com") && item.status === 200), JSON.stringify(fontResponses.filter(item => item.url.includes("fonts.googleapis.com"))));
+        report("Google Fonts binary response 200", fontResponses.some(item => item.url.includes("fonts.gstatic.com") && item.status === 200), JSON.stringify(fontResponses.filter(item => item.url.includes("fonts.gstatic.com"))));
       }
+      await scrollLazy(page);
       for (const language of ["bn","en"]) {
         const actual = await page.locator("html").getAttribute("lang");
         if (actual !== language) await page.locator("#langToggle").click();
         await page.waitForFunction(lang => document.documentElement.lang === lang, language);
         await page.waitForTimeout(80);
         await inspect(page, width, theme, language);
+        if ([1440,390].includes(width)) {
+          const file = path.join(outDir, `${width}-${theme}-${language}.png`);
+          await page.screenshot({ path:file, fullPage:true, animations:"disabled" });
+          report(`screenshot ${path.basename(file)}`, fs.existsSync(file), file);
+        }
+        const typographyState = await page.evaluate(async () => {
+          const logo = [...document.querySelectorAll('.brand-name')].find(el => el.textContent.includes('ShilpoShare'));
+          const hero = document.querySelector('h1');
+          const sectionHeading = document.querySelector('main section h2') || document.querySelector('h2');
+          const paragraph = [...document.querySelectorAll('p')].find(el => el.textContent.trim());
+          if (!logo || !hero || !sectionHeading || !paragraph) return { found:false };
+          const sample = 'ShilpoShare Escrow Gazipur';
+          await document.fonts.load('700 16px "Ador"', sample);
+          const family = el => getComputedStyle(el).fontFamily;
+          const hasAdor = el => family(el).split(',').map(value => value.trim().replace(/[\"']/g, '')).includes('Ador');
+          const bodyFamily = family(paragraph);
+          return { found:true, logoFamily:family(logo), heroFamily:family(hero), h2Family:family(sectionHeading), bodyFamily,
+            logoAdor:hasAdor(logo), heroAdor:hasAdor(hero), h2Ador:hasAdor(sectionHeading),
+            loaded:document.fonts.check('700 16px "Ador"', sample), bodyReadable:bodyFamily.includes('Inter') && bodyFamily.includes('Noto Sans Bengali') };
+        });
+        report('width=' + width + ' theme=' + theme + ' lang=' + language + ' logo-hero-h2-Ador-loaded', typographyState.found && typographyState.logoAdor && typographyState.heroAdor && typographyState.h2Ador && typographyState.loaded, JSON.stringify(typographyState));
+        report('width=' + width + ' theme=' + theme + ' lang=' + language + ' body-uses-Inter-Noto', typographyState.found && typographyState.bodyReadable, JSON.stringify(typographyState));
       }
+      report(`width=${width} theme=${theme} no-legacy-font-requests`, legacyFontRequests.length === 0, legacyFontRequests.join(", ") || "no legacy font requests");
       report(`width=${width} theme=${theme} console-errors`, errors.length === 0, errors.slice(0,8).join("; ") || "none");
       await page.close();
     }

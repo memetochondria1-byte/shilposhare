@@ -1,20 +1,37 @@
-/* ShilpoShare — shared typography.
-   Let component-level mono/display font choices remain intact. */
-@font-face{
-  font-family:"Li Ador Noirrit";
-  src:url("../fonts/li-ador-noirrit-av2-basic.woff2") format("woff2");
-  font-style:normal;
-  font-weight:100 500;
-  font-display:swap;
-}
-
-/* The supplied Li Ador Noirrit subset is Latin-only; Bengali falls back per glyph. */
+/* Do not add legacy ANSI/Bijoy-style fonts; their Latin codepoints map to Bengali glyphs.
+   ShilpoShare — deterministic Latin + Bengali typography.
+   Google Fonts serves separate @font-face files with unicode-range subsets:
+   Inter for Latin; Noto Sans Bengali for Bengali. Both include real 400–900 weights
+   and font-display: swap. System fonts remain the final offline fallback. */
 :root{
-  --ss-font-body:"Li Ador Noirrit","Ador","Noto Sans Bengali",system-ui,sans-serif;
+  --ss-font-latin:"Inter";
+  --ss-font-bengali:"Noto Sans Bengali";
+  --ss-font-body:var(--font-sans);
 }
 html,body{
   font-family:var(--ss-font-body);
+  font-synthesis:none;
 }
 button,input,select,textarea{
   font-family:inherit;
+  font-synthesis:none;
 }
+
+
+/* Display typography: Ador Bold is isolated from regular body copy. */
+h1,h2,h3,h4,h5,h6,.brand-name,.brand-mark,.nav-cta,.btn,.btn-primary,button,[role="button"],
+strong,b,.eyebrow,.label,.badge,.ss-kicker,.price,.price-value,.price-amount,.metric-value,.number-highlight,
+.stat,.stat strong,.stat-card,.stat-card strong {
+  font-family:"Ador","Noto Sans Bengali","Inter",system-ui,sans-serif;
+  font-weight:700;
+  font-synthesis:none;
+}
+
+/* Readable regular typography for navigation, body copy, data and controls. */
+body,p,li,.nav-links a,.nav-link,table,thead,tbody,tr,th,td,input,select,textarea,
+small,.small,.muted,.ss-sub,.english {
+  font-family:"Inter","Noto Sans Bengali",system-ui,sans-serif;
+  font-weight:400;
+  font-synthesis:none;
+}
+th,td{font-weight:500}
