@@ -32,7 +32,7 @@ jobs:
           npm install --prefix /tmp/ss-playwright playwright@1.56.1
           /tmp/ss-playwright/node_modules/.bin/playwright install --with-deps chromium
       - name: Prepare baseline checkout
-        run: git worktree add /tmp/shilposhare-before dc51b2d0e731ee28d448998c8a2da7f7f96eee74
+        run: git worktree add /tmp/shilposhare-before b7391d751ffe05536924e01e9007c0318c332961
       - name: Test baseline and capture before screenshots
         env:
           NODE_PATH: /tmp/ss-playwright/node_modules
