@@ -5,6 +5,7 @@
  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--border:2px solid var(--grey-line);--border-light:1px solid rgba(244,241,236,.16);--shadow-hard:4px 4px 0 var(--black);
  --z-base:1;--z-sticky:10;--z-nav:30;--z-overlay:50;--z-toast:100;--ease:cubic-bezier(.2,.7,.2,1);--transition:150ms var(--ease);
 }
+@font-face{font-family:"Ador";src:url("../fonts/ador-bold.ttf") format("truetype");font-style:normal;font-weight:600 900;font-display:swap}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font-sans);font-synthesis:none;text-rendering:optimizeLegibility}

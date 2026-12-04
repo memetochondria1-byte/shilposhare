@@ -72,7 +72,8 @@ The roadmap and SDG cards show proposed pilot targets, not achieved impact. Vali
 - Inline and standalone SVG illustrations/icons
 - Three.js r160, locally vendored for the landing-page and demo 3D visuals
 - GSAP 3.12.5 and ScrollTrigger 3.12.5 are present in `vendor/`, but are not loaded by the current page scripts
-- Google Fonts typography: Inter for Latin and Noto Sans Bengali for Bengali, weights 400–900, with `font-display: swap` and a `system-ui, sans-serif` fallback
+- Typography: restored local `Ador Bold` (`fonts/ador-bold.ttf`) for headings and selected bold display text; Inter for Latin body copy and Noto Sans Bengali for Bengali body copy, with `font-display: swap`, `font-synthesis: none` and system fallbacks.
+- Font license note: Ador Bold source and redistribution permission documented noy, font provider er sathe confirm korte hobe.
 - Browser-native DOM, URL/hash routing, URLSearchParams, IntersectionObserver, requestAnimationFrame and native form validation
 - Browser `localStorage` is used only for the light/dark theme preference; booking and listing form values are not persisted
 - No frontend framework, package manager or build step

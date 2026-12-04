@@ -168,13 +168,15 @@ async function scrollLazy(page) {
       const errors = [];
       const fontResponses = [];
       const legacyFontRequests = [];
+      const adorBoldResponses = [];
       page.on("request", request => {
-        if (/li-ador-noirrit|ador-bold/i.test(request.url())) legacyFontRequests.push(request.url());
+        if (request.url().includes("li-ador-noirrit-av2-basic.woff2")) legacyFontRequests.push(request.url());
       });
       page.on("response", response => {
         if (/fonts.*(googleapis|gstatic).*com/.test(response.url())) {
           fontResponses.push({ url: response.url(), status: response.status() });
         }
+        if (response.url().includes("ador-bold.ttf")) adorBoldResponses.push({ url: response.url(), status: response.status() });
       });
       page.on("requestfailed", request => {
         if (/fonts.*(googleapis|gstatic).*com/.test(request.url())) errors.push("font request failed: " + request.url());
@@ -185,6 +187,8 @@ async function scrollLazy(page) {
       await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
       await waitFor3D(page);
       await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => document.fonts.load('700 16px "Ador"', "ShilpoShare Escrow Gazipur"));
+      report("width=" + width + " theme=" + theme + " Ador Bold font request 200", adorBoldResponses.some(item => item.status === 200), JSON.stringify(adorBoldResponses));
       if (width === 1920 && theme === "dark") {
         const fontState = await page.evaluate(() => ({
           family: getComputedStyle(document.body).fontFamily,
@@ -209,17 +213,23 @@ async function scrollLazy(page) {
         await page.waitForFunction(lang => document.documentElement.lang === lang, language);
         await page.waitForTimeout(80);
         await inspect(page, width, theme, language);
-        const logoFont = await page.evaluate(async () => {
-          const logo = [...document.querySelectorAll(".brand-name")].find(el => el.textContent.includes("ShilpoShare"));
-          if (!logo) return { found:false, family:"", checked:false, loaded:false };
-          const text = logo.textContent.trim();
-          await document.fonts.load('800 16px "Inter"', text);
-          const family = getComputedStyle(logo).fontFamily;
-          const loaded = [...document.fonts].some(face => face.family.replace(/["']/g, "") === "Inter" && face.status === "loaded");
-          return { found:true, family, checked:document.fonts.check('800 16px "Inter"', text), loaded };
+        const typographyState = await page.evaluate(async () => {
+          const logo = [...document.querySelectorAll('.brand-name')].find(el => el.textContent.includes('ShilpoShare'));
+          const hero = document.querySelector('h1');
+          const sectionHeading = document.querySelector('main section h2') || document.querySelector('h2');
+          const paragraph = [...document.querySelectorAll('p')].find(el => el.textContent.trim());
+          if (!logo || !hero || !sectionHeading || !paragraph) return { found:false };
+          const sample = 'ShilpoShare Escrow Gazipur';
+          await document.fonts.load('700 16px "Ador"', sample);
+          const family = el => getComputedStyle(el).fontFamily;
+          const hasAdor = el => family(el).split(',').map(value => value.trim().replace(/[\"']/g, '')).includes('Ador');
+          const bodyFamily = family(paragraph);
+          return { found:true, logoFamily:family(logo), heroFamily:family(hero), h2Family:family(sectionHeading), bodyFamily,
+            logoAdor:hasAdor(logo), heroAdor:hasAdor(hero), h2Ador:hasAdor(sectionHeading),
+            loaded:document.fonts.check('700 16px "Ador"', sample), bodyReadable:bodyFamily.includes('Inter') && bodyFamily.includes('Noto Sans Bengali') };
         });
-        report(`width=${width} theme=${theme} lang=${language} logo-uses-Inter`,
-          logoFont.found && /^["']?Inter["']?,/.test(logoFont.family) && logoFont.checked && logoFont.loaded, JSON.stringify(logoFont));
+        report('width=' + width + ' theme=' + theme + ' lang=' + language + ' logo-hero-h2-Ador-loaded', typographyState.found && typographyState.logoAdor && typographyState.heroAdor && typographyState.h2Ador && typographyState.loaded, JSON.stringify(typographyState));
+        report('width=' + width + ' theme=' + theme + ' lang=' + language + ' body-uses-Inter-Noto', typographyState.found && typographyState.bodyReadable, JSON.stringify(typographyState));
       }
       report(`width=${width} theme=${theme} no-legacy-font-requests`, legacyFontRequests.length === 0, legacyFontRequests.join(", ") || "no legacy font requests");
       report(`width=${width} theme=${theme} console-errors`, errors.length === 0, errors.slice(0,8).join("; ") || "none");

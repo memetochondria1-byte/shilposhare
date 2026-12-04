@@ -16,3 +16,22 @@ button,input,select,textarea{
   font-family:inherit;
   font-synthesis:none;
 }
+
+
+/* Display typography: Ador Bold is isolated from regular body copy. */
+h1,h2,h3,h4,h5,h6,.brand-name,.brand-mark,.nav-cta,.btn,.btn-primary,button,[role="button"],
+strong,b,.eyebrow,.label,.badge,.ss-kicker,.price,.price-value,.price-amount,.metric-value,.number-highlight,
+.stat,.stat strong,.stat-card,.stat-card strong {
+  font-family:"Ador","Noto Sans Bengali","Inter",system-ui,sans-serif;
+  font-weight:700;
+  font-synthesis:none;
+}
+
+/* Readable regular typography for navigation, body copy, data and controls. */
+body,p,li,.nav-links a,.nav-link,table,thead,tbody,tr,th,td,input,select,textarea,
+small,.small,.muted,.ss-sub,.english {
+  font-family:"Inter","Noto Sans Bengali",system-ui,sans-serif;
+  font-weight:400;
+  font-synthesis:none;
+}
+th,td{font-weight:500}
