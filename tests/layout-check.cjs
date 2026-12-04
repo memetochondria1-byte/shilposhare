@@ -166,12 +166,33 @@ async function scrollLazy(page) {
       const height = width <= 767 ? 844 : 900;
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       const errors = [];
+      const fontResponses = [];
+      page.on("response", response => {
+        if (/fonts\\.(googleapis|gstatic)\\.com/.test(response.url())) {
+          fontResponses.push({ url: response.url(), status: response.status() });
+        }
+      });
+      page.on("requestfailed", request => {
+        if (/fonts\\.(googleapis|gstatic)\\.com/.test(request.url())) errors.push("font request failed: " + request.url());
+      });
       page.on("console", msg => { if (msg.type() === "error") errors.push("console: " + msg.text()); });
       page.on("pageerror", error => errors.push("pageerror: " + error.message));
       await page.addInitScript(t => localStorage.setItem("shilposhare-theme", t), theme);
       await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "domcontentloaded" });
       await waitFor3D(page);
       await page.evaluate(() => document.fonts.ready);
+      if (width === 1920 && theme === "dark") {
+        const fontState = await page.evaluate(() => ({
+          family: getComputedStyle(document.body).fontFamily,
+          interBold: document.fonts.check('700 16px "Inter"', "Escrow protected Verified factory Gazipur Narayanganj EN"),
+          bengaliBold: document.fonts.check('700 16px "Noto Sans Bengali"', "বাংলা শিল্প"),
+          loadedFaces: [...document.fonts].filter(face => face.status === "loaded").map(face => face.family)
+        }));
+        report("bold Latin font ready", fontState.interBold, fontState.family + "; loaded=" + fontState.loadedFaces.join(", "));
+        report("bold Bengali font ready", fontState.bengaliBold, "loaded=" + fontState.loadedFaces.join(", "));
+        report("Google Fonts CSS response 200", fontResponses.some(item => item.url.includes("fonts.googleapis.com") && item.status === 200), JSON.stringify(fontResponses.filter(item => item.url.includes("fonts.googleapis.com"))));
+        report("Google Fonts binary response 200", fontResponses.some(item => item.url.includes("fonts.gstatic.com") && item.status === 200), JSON.stringify(fontResponses.filter(item => item.url.includes("fonts.gstatic.com"))));
+      }
       await scrollLazy(page);
       if ([1440,390].includes(width)) {
         const file = path.join(outDir, `${width}-${theme}-bn.png`);
