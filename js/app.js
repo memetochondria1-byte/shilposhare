@@ -4,7 +4,7 @@ import { initI18n, t, language } from "./i18n.js?v=30";
 import { route, startRouter, navigate } from "./router.js?v=30";
 import { renderLogin, renderSignup, renderNavbar, requireUser } from "./auth-ui.js?v=30";
 import { el, toast, factoryImg } from "./ui.js?v=30";
-import { mountLayout } from "./layout.js?v=30";
+import { mountLayout } from "./layout.js?v=31";
 
 const $ = (selector, root=document) => root.querySelector(selector);
 function n(tag, attrs={}, children=[]) {
