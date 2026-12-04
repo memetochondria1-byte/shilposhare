@@ -167,6 +167,10 @@ async function scrollLazy(page) {
       const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
       const errors = [];
       const fontResponses = [];
+      const legacyFontRequests = [];
+      page.on("request", request => {
+        if (/li-ador-noirrit|ador-bold/i.test(request.url())) legacyFontRequests.push(request.url());
+      });
       page.on("response", response => {
         if (/fonts.*(googleapis|gstatic).*com/.test(response.url())) {
           fontResponses.push({ url: response.url(), status: response.status() });
@@ -205,7 +209,19 @@ async function scrollLazy(page) {
         await page.waitForFunction(lang => document.documentElement.lang === lang, language);
         await page.waitForTimeout(80);
         await inspect(page, width, theme, language);
+        const logoFont = await page.evaluate(async () => {
+          const logo = [...document.querySelectorAll(".brand-name")].find(el => el.textContent.includes("ShilpoShare"));
+          if (!logo) return { found:false, family:"", checked:false, loaded:false };
+          const text = logo.textContent.trim();
+          await document.fonts.load('800 16px "Inter"', text);
+          const family = getComputedStyle(logo).fontFamily;
+          const loaded = [...document.fonts].some(face => face.family.replace(/["']/g, "") === "Inter" && face.status === "loaded");
+          return { found:true, family, checked:document.fonts.check('800 16px "Inter"', text), loaded };
+        });
+        report(`width=${width} theme=${theme} lang=${language} logo-uses-Inter`,
+          logoFont.found && /^["']?Inter["']?,/.test(logoFont.family) && logoFont.checked && logoFont.loaded, JSON.stringify(logoFont));
       }
+      report(`width=${width} theme=${theme} no-legacy-font-requests`, legacyFontRequests.length === 0, legacyFontRequests.join(", ") || "no legacy font requests");
       report(`width=${width} theme=${theme} console-errors`, errors.length === 0, errors.slice(0,8).join("; ") || "none");
       await page.close();
     }
