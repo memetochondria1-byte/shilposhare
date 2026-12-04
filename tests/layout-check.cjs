@@ -168,12 +168,12 @@ async function scrollLazy(page) {
       const errors = [];
       const fontResponses = [];
       page.on("response", response => {
-        if (/fonts\\.(googleapis|gstatic)\\.com/.test(response.url())) {
+        if (/fonts.*(googleapis|gstatic).*com/.test(response.url())) {
           fontResponses.push({ url: response.url(), status: response.status() });
         }
       });
       page.on("requestfailed", request => {
-        if (/fonts\\.(googleapis|gstatic)\\.com/.test(request.url())) errors.push("font request failed: " + request.url());
+        if (/fonts.*(googleapis|gstatic).*com/.test(request.url())) errors.push("font request failed: " + request.url());
       });
       page.on("console", msg => { if (msg.type() === "error") errors.push("console: " + msg.text()); });
       page.on("pageerror", error => errors.push("pageerror: " + error.message));
