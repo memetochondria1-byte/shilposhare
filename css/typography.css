@@ -35,3 +35,22 @@ small,.small,.muted,.ss-sub,.english {
   font-synthesis:none;
 }
 th,td{font-weight:500}
+
+
+/* Use the Unicode Ador Bengali glyphs throughout Bangla mode.
+   The unicode-range keeps Latin letters on each element's existing Latin font. */
+@font-face{
+  font-family:"Ador Bengali";
+  src:url("../fonts/ador-bold.ttf") format("truetype");
+  font-style:normal;
+  font-weight:400 900;
+  font-display:swap;
+  unicode-range:U+0980-09FF;
+}
+html[lang="bn"] body *:not(svg):not(path):not(script):not(style):not([class*="icon"]):not([class*="fa-"]){
+  font-family:"Ador Bengali","Inter","Noto Sans Bengali",system-ui,sans-serif!important;
+  font-synthesis:none;
+}
+html[lang="bn"] body :is(h1,h2,h3,h4,h5,h6,.brand-name,.brand-mark,.nav-cta,.btn,.btn-primary,button,[role="button"],strong,b,.eyebrow,.label,.badge,.ss-kicker,.price,.price-value,.price-amount,.metric-value,.number-highlight,.stat,.stat-card){
+  font-family:"Ador Bengali","Ador","Inter","Noto Sans Bengali",system-ui,sans-serif!important;
+}
