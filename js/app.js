@@ -329,6 +329,12 @@ async function confirmationPage(root) {
     link(tr("কারখানা মালিক হিসেবে listing দিন","List a machine as an owner"),"/owner-listing","text-link")
   ]));
 }
+function ownerListingPage(root){
+  root.append(pageHead("FACTORY OWNERS",tr("কারখানা মালিকদের জন্য প্রিভিউ","Owner listing preview"),tr("এটি শুধু frontend preview। কোনো listing data সংরক্ষণ করা হয় না।","This is a frontend-only preview. No listing data is saved.")),
+    n("div",{class:"panel"},[n("p",{text:tr("কারখানা ও মেশিন পোস্ট করার সুবিধা পরবর্তী release-এ আসবে।","Factory and machine posting is planned for a later release.")}),
+      n("div",{class:"hero-actions"},[link(tr("কারখানা দেখুন","Browse factories"),"/factories","btn"),link(tr("হোমে ফিরুন","Back to home"),"/","btn btn-outline")])]));
+}
+
 function summary(label,value){return n("div",{class:"summary-item"},[n("span",{text:label}),n("strong",{text:String(value)})]);}
 
 async function ownerDashboard(root,user) {
