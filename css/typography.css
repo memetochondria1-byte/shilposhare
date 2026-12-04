@@ -1,0 +1,15 @@
+/* ShilpoShare — global Li Ador Noirrit typography */
+@font-face{
+  font-family:"Li Ador Noirrit";
+  src:url("../fonts/li-ador-noirrit-av2-basic.woff2") format("woff2");
+  font-style:normal;
+  font-weight:100 500;
+  font-display:swap;
+}
+/* The supplied Li Ador Noirrit file is Latin-only; Bengali glyphs fall back to Ador/Noto Sans Bengali. */
+html,body,body *{
+  font-family:"Li Ador Noirrit","Ador","Noto Sans Bengali","Space Grotesk",system-ui,sans-serif !important;
+}
+body *::before,body *::after{
+  font-family:"Li Ador Noirrit","Ador","Noto Sans Bengali","Space Grotesk",system-ui,sans-serif !important;
+}
