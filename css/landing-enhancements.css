@@ -74,8 +74,7 @@
 }
 
 
-/* Page-wide refinement for every section after the hero.
-   Keep the inherited Ador / Space Grotesk font stack; only tune scale and rhythm. */
+/* Page-wide refinement for every section after the hero; only tune scale and rhythm. */
 .ss-heading{
   font-size:clamp(32px,4.35vw,48px);
   line-height:1.16;
