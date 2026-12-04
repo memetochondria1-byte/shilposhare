@@ -3,8 +3,8 @@
    Inter for Latin; Noto Sans Bengali for Bengali. Both include real 400–900 weights
    and font-display: swap. System fonts remain the final offline fallback. */
 :root{
-  --ss-font-latin:"Inter",system-ui,sans-serif;
-  --ss-font-bengali:"Noto Sans Bengali",system-ui,sans-serif;
+  --ss-font-latin:"Inter";
+  --ss-font-bengali:"Noto Sans Bengali";
   --ss-font-body:var(--ss-font-latin),var(--ss-font-bengali),system-ui,sans-serif;
 }
 html,body{
