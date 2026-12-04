@@ -5,7 +5,7 @@ body.ss3d-ready .visual .machine-svg{opacity:0;visibility:hidden}
 body.ss3d-fallback .visual .machine-svg{opacity:1;visibility:visible;display:block}
 #ss3d-stage{position:fixed;z-index:1;right:0;top:12vh;width:50vw;height:74vh;max-height:780px;display:grid;place-items:center;pointer-events:none;isolation:isolate;background:radial-gradient(ellipse at 58% 58%,rgba(217,119,87,.1),transparent 66%);contain:layout paint}
 #ss3d-stage canvas{width:100%;height:100%;pointer-events:none;touch-action:pan-y}
-.ss3d-label{position:absolute;left:8%;bottom:7%;display:grid;gap:4px;max-width:78%;padding:10px 13px;border-left:2px solid #D97757;background:rgba(14,14,14,.72);color:#F4F1EC;font:500 11px/1.45 "Ador","Inter",sans-serif;pointer-events:none}
+.ss3d-label{position:absolute;left:8%;bottom:7%;display:grid;gap:4px;max-width:78%;padding:10px 13px;border-left:2px solid #D97757;background:rgba(14,14,14,.72);color:#F4F1EC;font:500 11px/1.45 "Inter","Noto Sans Bengali",system-ui,sans-serif;pointer-events:none}
 .ss3d-label strong{font-size:12px}.ss3d-label span{font:500 9px/1.4 "Space Grotesk","Inter",sans-serif;letter-spacing:.04em;color:#D8D2CA}
 html[data-theme="light"] .ss3d-label{background:rgba(244,241,236,.86);color:#171716}html[data-theme="light"] .ss3d-label span{color:#625A54}
 .ss3d-play{position:absolute;right:9%;bottom:8%;width:42px;height:42px;border:1px solid #D97757;border-radius:50%;background:#0E0E0E;color:#F4F1EC;pointer-events:auto}
