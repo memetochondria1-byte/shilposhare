@@ -7,7 +7,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font-sans);font-synthesis:weight style;text-rendering:optimizeLegibility}
+body{margin:0;font-family:var(--font-sans);font-synthesis:none;text-rendering:optimizeLegibility}
 img,svg,video,canvas{max-width:100%;height:auto}
 button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
