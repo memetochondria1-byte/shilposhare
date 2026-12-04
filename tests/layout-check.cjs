@@ -202,17 +202,17 @@ async function scrollLazy(page) {
         report("Google Fonts binary response 200", fontResponses.some(item => item.url.includes("fonts.gstatic.com") && item.status === 200), JSON.stringify(fontResponses.filter(item => item.url.includes("fonts.gstatic.com"))));
       }
       await scrollLazy(page);
-      if ([1440,390].includes(width)) {
-        const file = path.join(outDir, `${width}-${theme}-bn.png`);
-        await page.screenshot({ path:file, fullPage:true, animations:"disabled" });
-        report(`screenshot ${path.basename(file)}`, fs.existsSync(file), file);
-      }
       for (const language of ["bn","en"]) {
         const actual = await page.locator("html").getAttribute("lang");
         if (actual !== language) await page.locator("#langToggle").click();
         await page.waitForFunction(lang => document.documentElement.lang === lang, language);
         await page.waitForTimeout(80);
         await inspect(page, width, theme, language);
+        if ([1440,390].includes(width)) {
+          const file = path.join(outDir, `${width}-${theme}-${language}.png`);
+          await page.screenshot({ path:file, fullPage:true, animations:"disabled" });
+          report(`screenshot ${path.basename(file)}`, fs.existsSync(file), file);
+        }
         const typographyState = await page.evaluate(async () => {
           const logo = [...document.querySelectorAll('.brand-name')].find(el => el.textContent.includes('ShilpoShare'));
           const hero = document.querySelector('h1');
