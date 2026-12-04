@@ -1,11 +1,12 @@
-/* ShilpoShare — deterministic Latin + Bengali typography.
+/* Do not add legacy ANSI/Bijoy-style fonts; their Latin codepoints map to Bengali glyphs.
+   ShilpoShare — deterministic Latin + Bengali typography.
    Google Fonts serves separate @font-face files with unicode-range subsets:
    Inter for Latin; Noto Sans Bengali for Bengali. Both include real 400–900 weights
    and font-display: swap. System fonts remain the final offline fallback. */
 :root{
   --ss-font-latin:"Inter";
   --ss-font-bengali:"Noto Sans Bengali";
-  --ss-font-body:var(--ss-font-latin),var(--ss-font-bengali),system-ui,sans-serif;
+  --ss-font-body:var(--font-sans);
 }
 html,body{
   font-family:var(--ss-font-body);
