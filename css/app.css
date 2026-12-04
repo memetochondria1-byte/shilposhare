@@ -363,7 +363,7 @@ html[data-theme="light"] .filter-panel,html[data-theme="light"] .booking-form,ht
 
 
 /* Shared reference-matched language and theme controls */
-.app-nav .lang-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:126px;height:54px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(112deg,#D97757 0%,#E8956F 54%,#CC785C 100%);color:#fff;font-size:14px;font-weight:800;letter-spacing:0;line-height:1;box-shadow:0 9px 22px rgba(217,119,87,.22);transition:transform .22s,box-shadow .22s}
+.app-nav .lang-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:132px;height:54px;padding:0 20px;border:0;border-radius:999px;background:linear-gradient(112deg,#D97757 0%,#E8956F 54%,#CC785C 100%);color:#fff;font-size:14px;font-weight:800;letter-spacing:0;line-height:1;box-shadow:0 9px 22px rgba(217,119,87,.22);transition:transform .22s,box-shadow .22s}
 .app-nav .lang-toggle:hover{transform:translateY(-1px);box-shadow:0 11px 25px rgba(217,119,87,.3)}
 .app-nav .lang-toggle .lang-choice{padding:0;min-width:0;border-radius:0;background:none;color:#fff;box-shadow:none}
 .app-nav .lang-toggle .lang-choice.is-active{font-weight:900;color:#fff}
@@ -373,5 +373,5 @@ html[data-theme="light"] .filter-panel,html[data-theme="light"] .booking-form,ht
 .app-nav .theme-toggle .theme-label{display:none}
 html[data-theme="light"] .app-nav .theme-toggle{background:#F4F1EC;border-color:rgba(14,14,14,.12)}
 html[data-theme="light"] .app-nav .theme-toggle .theme-icon{border-color:#171716;background:linear-gradient(90deg,#171716 0 50%,transparent 50% 100%)}
-@media(max-width:700px){.app-nav .nav-right{gap:9px}.app-nav .lang-toggle{min-width:116px;height:48px;padding:0 16px;font-size:13px}.app-nav .theme-toggle{width:46px;min-width:46px;height:46px}}
-@media(max-width:390px){.app-nav .lang-toggle{min-width:108px;height:44px;font-size:12px}.app-nav .theme-toggle{width:42px;min-width:42px;height:42px}}
+@media(max-width:700px){.app-nav .nav-right{gap:9px}.app-nav .lang-toggle{min-width:122px;height:48px;padding:0 16px;font-size:13px}.app-nav .theme-toggle{width:46px;min-width:46px;height:46px}}
+@media(max-width:390px){.app-nav .lang-toggle{min-width:112px;height:44px;font-size:12px}.app-nav .theme-toggle{width:42px;min-width:42px;height:42px}}
